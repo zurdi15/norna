@@ -1,7 +1,7 @@
 /**
  * Flags icon-only buttons without an accessible name.
  *
- * A <button> or UiButton whose only content is an icon (UiIcon or svg) is
+ * A <button> or AuButton whose only content is an icon (AuIcon or svg) is
  * announced as just "button" (WCAG 1.1.1 / 4.1.2). UiIconButton is not checked:
  * its required `label` prop already names it. Visible text, {{ }} content,
  * sr-only spans, aria-label(ledby) or title all count as a name; unknown child
@@ -10,7 +10,7 @@
  */
 
 const NAME_ATTRS = new Set(['aria-label', 'aria-labelledby', 'title'])
-const ICON_ELEMENTS = new Set(['UiIcon', 'svg', 'i'])
+const ICON_ELEMENTS = new Set(['AuIcon', 'svg', 'i'])
 // Plain containers we can safely look through for text
 const TRANSPARENT_ELEMENTS = new Set(['span', 'div', 'template'])
 
@@ -73,7 +73,7 @@ export default {
 	meta: {
 		type: 'problem',
 		docs: {
-			description: 'require an accessible name on icon-only button/UiButton usages',
+			description: 'require an accessible name on icon-only button/AuButton usages',
 		},
 		messages: {
 			missingName: 'Icon-only <{{component}}> has no accessible name — screen readers announce it as just "button". Add aria-label (translated via $t) or visible/sr-only text.',
@@ -102,8 +102,8 @@ export default {
 			'VElement[rawName="button"]'(node) {
 				check(node, 'button')
 			},
-			'VElement[rawName="UiButton"]'(node) {
-				check(node, 'UiButton')
+			'VElement[rawName="AuButton"]'(node) {
+				check(node, 'AuButton')
 			},
 		})
 	},

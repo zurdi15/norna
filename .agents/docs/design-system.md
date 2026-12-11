@@ -6,36 +6,44 @@ runic radii (3/5/8/14px), and the Norns' captions (Urðr / Verðandi / Skuld) ov
 
 ## Tokens
 
-- `frontend/src/styles/tokens.css` is the only source of color, type, radius, elevation and motion.
-  It is a Tailwind `@theme` that wipes the default palette, so a utility can only use a Norna token.
-- Colors resolve per theme with `light-dark()`. `color-scheme` follows the OS until `useColorScheme()`
-  stamps `data-theme` on `<html>`. Never add a dark override by hand; change the token.
-- Utilities: `bg-canvas`, `bg-surface`, `border-line`, `text-ink`, `text-ink-muted`, `text-ink-faint`,
-  `bg-accent text-on-accent`, `text-danger`… Custom utilities in `styles/main.css`: `caption`
-  (mono uppercase label), `thread` (1px line filling a row), `pt-safe`/`pb-safe`/`ps-safe`/`pe-safe`.
+- Colors, type scale, radii, elevation and motion come from Audhumla's `norna` theme
+  (`audhumla/themes/norna.css`), bridged into Tailwind by `audhumla/tailwind.css`. Change them in
+  Audhumla, not here. `frontend/src/styles/tokens.css` only keeps what is Norna's own: IBM Plex as
+  the body font, the z-index scale of the overlays still drawn here, and `--size-touch`.
+- Colors resolve per scheme. `color-scheme` follows the OS until `useColorScheme()` stamps
+  `data-scheme` on `<html>`. Never add a dark override by hand; change the token.
+- Utilities: `bg-canvas`, `bg-surface`, `bg-surface-sunken`, `border-line`, `text-ink`,
+  `text-ink-muted`, `text-ink-faint`, `bg-accent text-on-accent`, `text-danger`… Radii are
+  `rounded-inner`, `rounded-ctl` (controls), `rounded-card` and `rounded-sheet`. Custom utilities in
+  `styles/main.css`: `caption` (mono uppercase label), `thread` (1px line filling a row),
+  `pt-safe`/`pb-safe`/`ps-safe`/`pe-safe`.
 - Text sizes: `3xs`(10) `2xs`(11) `xs`(12) `sm`(13) `base`(14, pointer body) `md`(15, touch body)
   `lg`(16, inputs on touch) `xl`(18) `2xl`(22) `3xl`(28).
 - Browser chrome (`theme-color`, PWA manifest) can't read tokens. Keep the hex copies in
-  `index.html`, `vite.config.ts` and `composables/useColorScheme.ts` in sync with `--color-canvas`.
+  `index.html`, `vite.config.ts` and `composables/useColorScheme.ts` in sync with `--au-canvas`.
 
 ## Components
 
-- `src/ui/`: domain-free primitives on Reka UI, prefixed `Ui*`. Classes are merged with `cn()`
-  (`src/ui/cn.ts`), which knows our custom scales. Variants use `cva`.
+- Primitives come from `audhumla` (`AuButton`, `AuInput`, `AuDialog`, `AuMenu`, `AuSelect`…):
+  import them by name, merge classes with its `cn()`. Audhumla's language follows Norna's through
+  `provideAudhumlaLocale()` in `App.vue`. If a primitive is missing or wrong, fix it in Audhumla.
+- `src/ui/` holds only what Audhumla has no equivalent for: `UiCalendar`, `UiColorDot`,
+  `UiColorSwatches`, `UiContextMenu` (+ `UiMenuItems`), `UiThreads`, `UiToaster` (vue-sonner) and
+  `UiIconButton` (an `AuIconButton` with a tooltip that shows the shortcut, and `bindShortcut`).
 - `src/features/<area>/`: domain components. `src/pages/`: thin route components.
-- Icons: Lucide via `UiIcon`. An icon-only `<button>`/`UiButton` needs an accessible name
+- Icons: Lucide via `AuIcon`. An icon-only `<button>`/`AuButton` needs an accessible name
   (`eslint-rules/icon-button-accessible-name.js`); `UiIconButton` requires a `label` prop.
 - Pickers and menus open as a popover or dropdown from `md` up and as a bottom sheet or action
   sheet below it, through one adaptive overlay. Don't build two versions of a picker.
 
 ## Overlays
 
-- Dialogs and drawers stack in the order they open (`ui/composables/useLayerStack.ts`): a
+- Dialogs and drawers stack in the order they open (Audhumla's `useLayerStack`): a
   confirmation or a picker sheet opened from a dialog covers it and its backdrop dims it.
-  Menus, popovers and selects use `--z-popover`, above every dialog. A new overlay uses the same.
-- `UiAdaptivePopover` opens from a `trigger`, or points at an `anchor` that doesn't open it (a text
+  Menus, popovers and selects use the popover layer, above every dialog. A new overlay uses the same.
+- `AuAdaptivePopover` opens from a `trigger`, or points at an `anchor` that doesn't open it (a text
   selection). Never fake an anchor with an invisible trigger: it gets button semantics.
-- `confirm()` (`ui/confirm.ts`) for destructive actions; toasts through `@/message`.
+- `confirm()` (from `audhumla`, rendered by `AuConfirmHost` in `App.vue`) for destructive actions; toasts through `@/message`.
 - On touch, row and card menus open with a long press as an action sheet (`UiContextMenu`).
 
 ## Pages, panels and dialogs
@@ -49,7 +57,7 @@ runic radii (3/5/8/14px), and the Norns' captions (Urðr / Verðandi / Skuld) ov
 - `meta.bare` renders a route without the shell but still needs a session (OAuth consent).
 - Settings pages are framed by `features/settings/`: `SettingsPage` (header, back on phones),
   `SettingsSection`, and `SettingsRow` (label and description left, control right; it names the kit
-  control inside, as `UiField` does). Settings save as they change, with one quiet toast.
+  control inside, as `AuField` does). Settings save as they change, with one quiet toast.
 
 ## Data on screen
 
