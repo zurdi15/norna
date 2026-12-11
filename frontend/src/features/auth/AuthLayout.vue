@@ -4,7 +4,6 @@ import {useI18n} from 'vue-i18n'
 
 import NornaMark from '@/features/shell/NornaMark.vue'
 import {useConfigStore} from '@/stores/config'
-import UiThreads from '@/ui/UiThreads.vue'
 
 // The frame of every signed-out screen: brand, one column of content, legal links.
 withDefaults(defineProps<{
@@ -27,7 +26,6 @@ const legal = computed(() => configStore.legal)
 			<div class="mb-10 flex items-center gap-3">
 				<NornaMark class="size-8 rounded-lg" />
 				<span class="text-xl font-semibold tracking-tight">Norna</span>
-				<UiThreads class="ms-auto h-8 w-18 opacity-70" />
 			</div>
 			<p
 				v-if="caption"

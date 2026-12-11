@@ -46,7 +46,6 @@ import {useConfigStore} from '@/stores/config'
 // Set on explicit logout so the login page won't immediately bounce the user
 // back to the OIDC provider. Lives in sessionStorage so it survives the
 // round-trip to the IdP within the tab and isn't wiped by localStorage.clear().
-export const JUST_LOGGED_OUT_KEY = 'justLoggedOut'
 
 // The signed-in identity: JWT claims, completed with the /user profile for users.
 export type CurrentUser = Omit<UserInfoBody, '$schema' | 'settings' | 'id' | 'username' | 'is_admin'> & SessionIdentity
@@ -541,13 +540,9 @@ export const useAuthStore = defineStore('auth', () => {
 		setUser(null)
 		window.localStorage.clear() // Clear all settings and history we might have saved in local storage.
 
-		sessionStorage.setItem(JUST_LOGGED_OUT_KEY, 'true')
-
 		// Redirect to the OIDC provider to end its session too. Prefer the
 		// server-built RP-Initiated Logout URL, falling back to the static one.
-		// These full-page redirects return the user to the login page, so we
-		// must not router.push there first — that would consume
-		// JUST_LOGGED_OUT_KEY before the round-trip lands.
+		// These full-page redirects return the user to the login page.
 		if (oidcLogoutUrl) {
 			window.location.href = oidcLogoutUrl
 			return

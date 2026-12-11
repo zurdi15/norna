@@ -782,6 +782,7 @@
       "tooLong": "Use at most 72 characters."
     },
     "login": {
+      "pageTitle": "Login",
       "title": "Welcome back",
       "description": "Sign in to pick up the threads.",
       "username": "Username",

@@ -8,20 +8,44 @@ const props = defineProps<{
 </script>
 
 <template>
-	<!-- The rune ᚾ (Naudiz, N): a stave crossed by one carved diagonal. Decorative next to the wordmark. -->
+	<!-- Three threads, one per Norn, woven at a single knot. Brand colors, the same in both themes. -->
 	<span
-		:class="cn('inline-grid size-6 shrink-0 place-items-center rounded-md bg-accent text-on-accent', props.class)"
+		:class="cn('inline-block size-6 shrink-0 overflow-hidden rounded-md', props.class)"
 		aria-hidden="true"
 	>
 		<svg
 			viewBox="0 0 24 24"
-			class="size-7/10"
+			class="block size-full"
 			fill="none"
-			stroke="currentColor"
-			stroke-width="2.4"
-			stroke-linecap="square"
 		>
-			<path d="M12 3.5v17M7.5 8.5l9 6.5" />
+			<rect
+				width="24"
+				height="24"
+				fill="#dbe6f0"
+			/>
+			<g
+				stroke-linecap="round"
+				stroke-width="1.2"
+			>
+				<path
+					d="M3 7C7.5 7 9.2 17 12 12S16.5 7 21 17M3 17C7.5 17 9.2 7 12 12S16.5 17 21 7"
+					stroke="#7d95ad"
+				/>
+				<path
+					d="M3 12H21"
+					stroke="#3c5e7e"
+					stroke-width="1.45"
+				/>
+			</g>
+			<rect
+				x="10.2"
+				y="10.2"
+				width="3.6"
+				height="3.6"
+				rx="0.55"
+				fill="#3c5e7e"
+				transform="rotate(45 12 12)"
+			/>
 		</svg>
 	</span>
 </template>

@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import {computed, nextTick, onBeforeMount, ref} from 'vue'
-import {useRoute, useRouter} from 'vue-router'
+import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {LogIn} from '@lucide/vue'
 
 import {useRedirectToLastVisited} from '@/composables/useRedirectToLastVisited'
 import {useTitle} from '@/composables/useTitle'
-import {REDIRECT_HASH_PREFIX} from '@/constants/redirectHash'
 import AuthLayout from '@/features/auth/AuthLayout.vue'
 import PasswordInput from '@/features/auth/PasswordInput.vue'
-import {isDesktopApp} from '@/helpers/desktopAuth'
-import {getAutoRedirectProvider, redirectToProvider} from '@/helpers/redirectToProvider'
+import SsoLoginScreen from '@/features/auth/SsoLoginScreen.vue'
+import {redirectToProvider} from '@/helpers/redirectToProvider'
 import {getErrorText} from '@/message'
 import {problemCode} from '@/modules/api/problem'
-import {JUST_LOGGED_OUT_KEY, useAuthStore} from '@/stores/auth'
+import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
 import UiAlert from '@/ui/UiAlert.vue'
 import UiButton from '@/ui/UiButton.vue'
@@ -24,9 +23,8 @@ import UiInput from '@/ui/UiInput.vue'
 const TOTP_REQUIRED = 1017
 
 const {t} = useI18n()
-useTitle(() => t('auth.login.title'))
+useTitle(() => t('auth.login.pageTitle'))
 
-const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 const configStore = useConfigStore()
@@ -66,23 +64,6 @@ onBeforeMount(() => {
 		router.push({name: 'home'})
 		return
 	}
-
-	// Consumed on read so the next visit can auto-redirect again.
-	const justLoggedOut = sessionStorage.getItem(JUST_LOGGED_OUT_KEY) !== null
-	sessionStorage.removeItem(JUST_LOGGED_OUT_KEY)
-
-	const provider = getAutoRedirectProvider({
-		localAuthEnabled: localAuth.value,
-		ldapAuthEnabled: ldapAuth.value,
-		openIdEnabled: configStore.auth.openid_connect.enabled,
-		providers: providers.value,
-		isDesktopApp: isDesktopApp(),
-		justLoggedOut,
-		hasCopyableRedirect: route.hash.startsWith(REDIRECT_HASH_PREFIX),
-	})
-	if (provider) {
-		redirectToProvider(provider)
-	}
 })
 
 async function submit() {
@@ -120,7 +101,13 @@ async function submit() {
 </script>
 
 <template>
+	<SsoLoginScreen
+		v-if="!passwordLogin && providers.length"
+		:providers="providers"
+		:error="errorMessage"
+	/>
 	<AuthLayout
+		v-else
 		:title="needsTotp ? t('auth.login.totpTitle') : t('auth.login.title')"
 		:description="needsTotp ? t('auth.login.totpDescription') : t('auth.login.description')"
 	>

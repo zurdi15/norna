@@ -572,6 +572,7 @@
 			"tooLong": "Usa como mucho 72 caracteres."
 		},
 		"login": {
+			"pageTitle": "Login",
 			"title": "Hola de nuevo",
 			"description": "Entra para retomar los hilos.",
 			"username": "Usuario",
