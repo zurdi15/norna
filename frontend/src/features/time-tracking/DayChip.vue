@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuChip} from 'audhumla'
+import {AuAdaptivePopover, AuCalendar, AuChip} from 'audhumla'
 import {ref} from 'vue'
 import {CalendarDays} from '@lucide/vue'
 
 import {useAuthStore} from '@/stores/auth'
-import UiCalendar from '@/ui/UiCalendar.vue'
 
 /** One end of a custom range: a chip that opens a calendar. */
 defineProps<{
@@ -44,7 +43,7 @@ function pick(day: Date | null) {
 			</AuChip>
 		</template>
 		<div class="p-3 pointer-coarse:px-4">
-			<UiCalendar
+			<AuCalendar
 				:model-value="model"
 				:week-starts-on="authStore.settings.week_start"
 				@update:modelValue="pick"

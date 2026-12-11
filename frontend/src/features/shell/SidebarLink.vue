@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import {AuIcon, AuTooltip, cn} from 'audhumla'
+import {AuColorDot, AuIcon, AuTooltip, cn} from 'audhumla'
 import type {Component, HTMLAttributes} from 'vue'
 import type {RouteLocationRaw} from 'vue-router'
 
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 const props = withDefaults(defineProps<{
 	to: RouteLocationRaw
@@ -59,7 +58,7 @@ const props = withDefaults(defineProps<{
 				)"
 				@click="navigate"
 			>
-				<UiColorDot
+				<AuColorDot
 					v-if="color !== undefined"
 					:color="color"
 					class="mx-1"

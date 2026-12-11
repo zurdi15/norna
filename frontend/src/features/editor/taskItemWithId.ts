@@ -7,7 +7,7 @@ const uniqueIdPluginKey = new PluginKey('taskItemUniqueId')
 
 /**
  * Custom TaskItem extension that adds a unique ID to each task item.
- * This fixes the checkbox persistence bug (GitHub #293, #563) by allowing
+ * This fixes the checkbox persistence bug by allowing
  * reliable identification of which checkbox was toggled.
  */
 export const TaskItemWithId = TaskItem.extend({

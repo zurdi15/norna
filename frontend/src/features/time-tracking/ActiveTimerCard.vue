@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuButton, AuSkeleton} from 'audhumla'
+import {AuAdaptivePopover, AuButton, AuColorDot, AuSkeleton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -13,7 +13,6 @@ import {useProjects} from '@/composables/useProjects'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import {useTaskLink} from '@/features/tasks/useTaskLink'
 import {isSameDay} from '@/helpers/time/dateMath'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 import {entrySeconds, formatElapsed} from './duration'
 import TaskPicker, {type TaskWithId} from './TaskPicker.vue'
@@ -98,7 +97,7 @@ function start(picked: TaskWithId) {
 					v-if="project && task"
 					class="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-ink-faint"
 				>
-					<UiColorDot :color="project.hex_color" />
+					<AuColorDot :color="project.hex_color" />
 					<span class="truncate">{{ project.title }}</span>
 				</p>
 			</div>

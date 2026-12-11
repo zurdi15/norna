@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {AuColorDot} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useProjects} from '@/composables/useProjects'
 import ProjectPicker from '@/features/tasks/properties/ProjectPicker.vue'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 import PickerField from './PickerField.vue'
 
@@ -45,7 +45,7 @@ function pick(id: number, close: () => void) {
 			v-if="project"
 			#leading
 		>
-			<UiColorDot :color="project.hex_color" />
+			<AuColorDot :color="project.hex_color" />
 		</template>
 		<template #default="{close}">
 			<ProjectPicker

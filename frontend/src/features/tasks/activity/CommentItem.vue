@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuMenu, confirm, type AuMenuEntry} from 'audhumla'
+import {AuIconButton, AuMenu, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, Link, Pencil, Trash2} from '@lucide/vue'
@@ -13,7 +13,6 @@ import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {error, success} from '@/message'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import ReactionBar from './ReactionBar.vue'
 
@@ -119,7 +118,8 @@ const menuItems = computed<AuMenuEntry[]>(() => [
 					:title="t('taskDetail.comments.actions')"
 				>
 					<template #trigger>
-						<UiIconButton
+						<AuIconButton
+							tooltip
 							:icon="Ellipsis"
 							:label="t('taskDetail.comments.actions')"
 							size="sm"

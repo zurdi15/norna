@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuEmptyState, AuIcon, AuSegmented, AuSeparator, AuSkeleton, AuSpinner, AuSwitch, useBreakpoints} from 'audhumla'
+import {AuButton, AuEmptyState, AuIcon, AuIconButton, AuSegmented, AuSeparator, AuSkeleton, AuSpinner, AuSwitch, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useStorage} from '@vueuse/core'
@@ -12,7 +12,6 @@ import {useGlobalNow} from '@/composables/useGlobalNow'
 import {success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import GanttChart from './GanttChart.vue'
@@ -122,7 +121,8 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 	<div class="@container">
 		<div class="flex items-center gap-1.5 px-3 py-2 @xl:px-5">
 			<div class="flex min-w-0 items-center gap-0.5">
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ChevronLeft"
 					:label="t('projectView.gantt.previous')"
 					size="sm"
@@ -152,7 +152,8 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 						</div>
 					</template>
 				</GanttRangeMenu>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ChevronRight"
 					:label="t('projectView.gantt.next')"
 					size="sm"

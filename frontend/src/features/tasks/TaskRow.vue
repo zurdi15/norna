@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon, AuMenu, cn, useBreakpoints} from 'audhumla'
+import {AuColorDot, AuContextMenu, AuIcon, AuIconButton, AuMenu, cn, useBreakpoints, useSwipeAction} from 'audhumla'
 import {computed, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {
@@ -21,10 +21,6 @@ import {getChecklistStatistics} from '@/helpers/checklistFromText'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {useSwipeAction} from '@/ui/composables/useSwipeAction'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiContextMenu from '@/ui/UiContextMenu.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import PriorityMark from './PriorityMark.vue'
 import TaskCheck from './TaskCheck.vue'
@@ -112,7 +108,7 @@ function onClickCapture(event: MouseEvent) {
 	selection.toggle(props.task)
 }
 
-const contextMenu = useTemplateRef<InstanceType<typeof UiContextMenu>>('contextMenu')
+const contextMenu = useTemplateRef<InstanceType<typeof AuContextMenu>>('contextMenu')
 const root = useTemplateRef<HTMLElement>('root')
 const swipe = useSwipeAction({
 	target: root,
@@ -130,14 +126,14 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 </script>
 
 <template>
-	<UiContextMenu
+	<AuContextMenu
 		ref="contextMenu"
 		:items="menuItems"
 		:title="task.title ?? ''"
 	>
 		<div
 			ref="root"
-			:class="cn('@container relative touch-pan-y overflow-hidden select-none touch-callout-none', props.class)"
+			:class="cn('@container relative touch-pan-y overflow-hidden select-none au-no-callout', props.class)"
 			@click.capture="onClickCapture"
 		>
 			<!-- What letting go will do, revealed under the row as it slides. -->
@@ -236,7 +232,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							v-if="project"
 							class="inline-flex max-w-40 items-center gap-1.5 whitespace-nowrap"
 						>
-							<UiColorDot :color="project.hex_color" />
+							<AuColorDot :color="project.hex_color" />
 							<span class="truncate">{{ project.title }}</span>
 						</span>
 						<span
@@ -244,7 +240,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:key="label.id"
 							class="inline-flex max-w-32 items-center gap-1.5 whitespace-nowrap"
 						>
-							<UiColorDot :color="label.hex_color" />
+							<AuColorDot :color="label.hex_color" />
 							<span class="truncate">{{ label.title }}</span>
 						</span>
 						<span
@@ -315,7 +311,8 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:title="task.title ?? ''"
 				>
 					<template #trigger>
-						<UiIconButton
+						<AuIconButton
+							tooltip
 							:icon="Ellipsis"
 							:label="t('tasks.row.actions')"
 							size="sm"
@@ -330,5 +327,5 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				</AuMenu>
 			</div>
 		</div>
-	</UiContextMenu>
+	</AuContextMenu>
 </template>

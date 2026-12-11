@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import {AuButton, AuSkeleton} from 'audhumla'
+import {AuButton, AuRadio, AuRadioGroup, AuSkeleton} from 'audhumla'
 import {computed, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
-import {RadioGroupIndicator, RadioGroupItem, RadioGroupRoot} from 'reka-ui'
 import {ImageUp} from '@lucide/vue'
 
 import {
@@ -139,43 +138,29 @@ watch(cropping, open => {
 				class="h-12"
 			/>
 		</div>
-		<RadioGroupRoot
+		<SettingsSection
 			v-else
-			as-child
-			:model-value="selected"
-			:aria-label="t('settingsAccount.avatar.source')"
-			@update:modelValue="pick"
+			:title="t('settingsAccount.avatar.source')"
 		>
-			<SettingsSection :title="t('settingsAccount.avatar.source')">
+			<AuRadioGroup
+				:model-value="selected"
+				:label="t('settingsAccount.avatar.source')"
+				hide-label
+				class="w-full"
+				@update:modelValue="pick"
+			>
 				<div
 					v-for="option in options"
 					:key="option.value"
-					class="flex items-center gap-3 py-3"
+					class="flex items-center gap-3 py-1.5"
 				>
-					<RadioGroupItem
-						:id="`avatar-provider-${option.value}`"
+					<AuRadio
 						:value="option.value"
-						:aria-describedby="`avatar-provider-${option.value}-description`"
-						class="
-							grid size-4 shrink-0 cursor-pointer place-items-center rounded-full border
-							border-line-strong bg-surface
-							focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent
-							data-[state=checked]:border-accent
-							pointer-coarse:size-5
-						"
-					>
-						<RadioGroupIndicator class="size-2 rounded-full bg-accent pointer-coarse:size-2.5" />
-					</RadioGroupItem>
-					<label
-						:for="`avatar-provider-${option.value}`"
-						class="min-w-0 flex-1 cursor-pointer"
+						class="min-w-0 flex-1"
 					>
 						<span class="block text-base text-ink pointer-coarse:text-md">{{ option.label }}</span>
-						<span
-							:id="`avatar-provider-${option.value}-description`"
-							class="mt-0.5 block text-sm text-pretty text-ink-muted"
-						>{{ option.description }}</span>
-					</label>
+						<span class="mt-0.5 block text-sm text-pretty text-ink-muted">{{ option.description }}</span>
+					</AuRadio>
 					<AuButton
 						v-if="option.value === 'upload' && selected === 'upload'"
 						:icon="ImageUp"
@@ -187,8 +172,8 @@ watch(cropping, open => {
 						{{ providerQuery.data.value === 'upload' ? t('settingsAccount.avatar.replace') : t('settingsAccount.avatar.choose') }}
 					</AuButton>
 				</div>
-			</SettingsSection>
-		</RadioGroupRoot>
+			</AuRadioGroup>
+		</SettingsSection>
 		<input
 			ref="fileInput"
 			type="file"

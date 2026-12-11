@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuDialog, AuSpinner} from 'audhumla'
+import {AuButton, AuDialog, AuIconButton, AuSpinner} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useEventListener} from '@vueuse/core'
@@ -8,7 +8,6 @@ import {ChevronLeft, ChevronRight, Download} from '@lucide/vue'
 import type {TaskAttachment} from '@/client/generated'
 import {getHumanSize} from '@/helpers/getHumanSize'
 import {attachmentKind} from '@/modules/task/attachmentKind'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {useAttachmentUrl} from './useAttachmentUrl'
 
@@ -107,13 +106,15 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 				<template v-if="previewable.length > 1">{{ index + 1 }} / {{ previewable.length }} · </template>{{ attachment?.file?.size ? getHumanSize(attachment.file.size) : '' }}
 			</span>
 			<template v-if="previewable.length > 1">
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ChevronLeft"
 					:label="t('taskDetail.attachments.previous')"
 					shortcut="ArrowLeft"
 					@click="step(-1)"
 				/>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ChevronRight"
 					:label="t('taskDetail.attachments.next')"
 					shortcut="ArrowRight"

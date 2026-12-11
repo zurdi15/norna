@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import {AuDialog, AuDrawer, useBreakpoints} from 'audhumla'
+import {AuDialog, AuDrawer, toast, useBreakpoints} from 'audhumla'
 import {computed, onBeforeUnmount, watch} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
-import {toast} from 'vue-sonner'
 import {useOnline} from '@vueuse/core'
 
 import {useNotifications} from '@/composables/useNotifications'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuDialog, AuEmptyState, AuIcon, AuSkeleton, confirm} from 'audhumla'
+import {AuButton, AuColorDot, AuDialog, AuEmptyState, AuIcon, AuSkeleton, confirm, toCssHex} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -13,10 +13,8 @@ import LabelForm, {type LabelFormValue} from '@/features/labels/LabelForm.vue'
 import MobileRootActions from '@/features/shell/MobileRootActions.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useBackdropLink} from '@/features/shell/useRouteBackdrop'
-import {toCssHex} from '@/helpers/color/toCssHex'
 import {error} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -155,7 +153,7 @@ async function deleteLabel() {
 					"
 					@click="isOwn(label) && edit(label)"
 				>
-					<UiColorDot
+					<AuColorDot
 						:color="label.hex_color"
 						class="size-2.5"
 					/>

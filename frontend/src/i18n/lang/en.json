@@ -112,7 +112,6 @@
     }
   },
   "label": {
-    "title": "Labels",
     "description": "Click on a label to edit it. You can edit all labels you created, you can use all labels which are associated with a task to whose project you have access.",
     "edit": {
       "success": "The label was successfully updated."
@@ -635,10 +634,7 @@
   },
   "ui": {
     "close": "Close",
-    "notifications": "Notifications",
     "color": {
-      "none": "No color",
-      "custom": "Custom color",
       "swatches": {
         "fjord": "Fjord",
         "glacier": "Glacier",
@@ -656,10 +652,6 @@
     },
     "listbox": {
       "empty": "Nothing found"
-    },
-    "calendar": {
-      "previous": "Previous month",
-      "next": "Next month"
     },
     "cancel": "Cancel"
   },

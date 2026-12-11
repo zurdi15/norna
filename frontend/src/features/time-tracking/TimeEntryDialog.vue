@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuDialog, AuField, AuInput} from 'audhumla'
+import {AuButton, AuCalendar, AuDialog, AuField, AuIconButton, AuInput} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -15,8 +15,6 @@ import {parseTimeOfDay, timeOfDayOf, withTimeOfDay, type TimeOfDay} from '@/help
 import {formatLongDate} from '@/modules/task/dueDate'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
-import UiCalendar from '@/ui/UiCalendar.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import ClockInput from './ClockInput.vue'
 import {formatDuration, parseDuration} from './duration'
@@ -266,8 +264,9 @@ function remove() {
 							/>
 						</PickerField>
 					</div>
-					<UiIconButton
+					<AuIconButton
 						v-if="pickedTask?.id"
+						tooltip
 						:icon="ArrowUpRight"
 						:label="t('timeTracking.form.openTask')"
 						@click="openTask"
@@ -286,7 +285,7 @@ function remove() {
 					:text="dayText"
 				>
 					<div class="p-3 pointer-coarse:px-4">
-						<UiCalendar
+						<AuCalendar
 							:model-value="day"
 							:week-starts-on="authStore.settings.week_start"
 							@update:modelValue="picked => {day = picked; close()}"

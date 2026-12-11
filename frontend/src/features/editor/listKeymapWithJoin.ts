@@ -45,7 +45,7 @@ function joinIntoPreviousListItem(editor: Editor, itemNames: string[]): boolean 
 /**
  * Backspace at the start of a list item merges it into the item above instead of lifting it out
  * of the list. Upstream ListKeymap always lifts, which splits the list in two and leaves a bare
- * paragraph wedged between the halves (#3480).
+ * paragraph wedged between the halves.
  */
 export const ListKeymapWithJoin = ListKeymap.extend({
 	addKeyboardShortcuts() {

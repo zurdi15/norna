@@ -24,4 +24,9 @@
 	--z-tooltip: 100;
 
 	--size-touch: 44px;
+
+	/* The Norna mark keeps its own steel blues on both schemes: it is a logo, not themed UI. */
+	--norna-mark-ground: oklch(0.9196 0.0180 245.40);
+	--norna-mark-thread: oklch(0.6597 0.0451 248.51);
+	--norna-mark-ink: oklch(0.4700 0.0655 247.93);
 }

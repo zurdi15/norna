@@ -338,7 +338,6 @@ export function createEditorExtensions(deps: EditorExtensionDeps): Extensions {
 				}
 
 				// Use taskId attribute to reliably find the correct node
-				// This fixes GitHub issues #293 and #563
 				const targetTaskId = node.attrs.taskId
 
 				if (!targetTaskId) {

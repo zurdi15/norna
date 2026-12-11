@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {AuMenu, confirm, type AuMenuEntry} from 'audhumla'
+import {AuIconButton, AuMenu, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowDownToLine, CheckCheck, Ellipsis, FoldHorizontal, Gauge, Pencil, Trash2} from '@lucide/vue'
 
 import {createProjectViewUpdate, useUpdateProjectViewMutation} from '@/client/queries/projectViews'
 import {useDeleteBucketMutation, type BoardBucket} from '@/client/queries/taskBoard'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import BucketLimitDialog from './BucketLimitDialog.vue'
 import {isDefaultBucket, isDoneBucket} from './kanban'
@@ -106,7 +105,8 @@ const items = computed<AuMenuEntry[]>(() => {
 			:title="bucket.title ?? ''"
 		>
 			<template #trigger>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="Ellipsis"
 					:label="t('kanban.columnOptions', {title: bucket.title})"
 					size="sm"

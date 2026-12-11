@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuIcon, AuSectionHeading, confirm} from 'audhumla'
+import {AuButton, AuIcon, AuIconButton, AuSectionHeading, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ExternalLink, KeyRound, Plus, Trash2} from '@lucide/vue'
@@ -15,7 +15,6 @@ import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {formatDisplayDate} from '@/helpers/time/formatDate'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiIconButton from '@/ui/UiIconButton.vue'
 import {CALDAV_DOCS} from '@/urls'
 
 /** Calendar and task apps that speak CalDAV: the address to give them and the tokens they sign in with. */
@@ -155,7 +154,8 @@ async function removeToken(token: ListedCaldavToken) {
 								class="font-mono text-2xs text-ink-faint"
 							>{{ t('settingsIntegrations.tokens.createdAgo', {ago: formatAgo(token.created, now)}) }}</time>
 						</div>
-						<UiIconButton
+						<AuIconButton
+							tooltip
 							:icon="Trash2"
 							:label="t('settingsIntegrations.caldav.deleteNamed', {id: token.id})"
 							class="-me-2 hover:text-danger"

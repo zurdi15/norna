@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuIcon, confirm} from 'audhumla'
+import {AuButton, AuIcon, AuIconButton, confirm} from 'audhumla'
 import {computed, ref, shallowRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {VueDraggable} from 'vue-draggable-plus'
@@ -21,7 +21,6 @@ import ViewForm from '@/features/project-views/ViewForm.vue'
 import {VIEW_ICONS, viewTitle} from '@/features/project-views/viewKinds'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {calculateItemPosition} from '@/helpers/calculateItemPosition'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /** The views of a project: their order, how each filters, and new ones. */
 const props = withDefaults(defineProps<{
@@ -146,13 +145,15 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 						v-if="view.filter?.filter"
 						class="hidden max-w-48 truncate font-mono text-2xs text-ink-faint sm:inline"
 					>{{ view.filter.filter }}</span>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Pencil"
 						:label="t('projectViews.edit', {view: viewTitle(view, t)})"
 						size="sm"
 						@click="editingId === view.id ? editingId = null : startEdit(view)"
 					/>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Trash2"
 						:label="t('projectViews.deleteNamed', {view: viewTitle(view, t)})"
 						size="sm"

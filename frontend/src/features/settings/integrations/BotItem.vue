@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuChip, AuMenu, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
+import {AuButton, AuChip, AuIconButton, AuMenu, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, Pencil, Plus, Power, PowerOff, Trash2} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {Ellipsis, Pencil, Plus, Power, PowerOff, Trash2} from '@lucide/vue'
 import type {ApiToken} from '@/client/generated'
 import {BOT_STATUS, useDeleteBotMutation, useUpdateBotMutation} from '@/client/queries/bots'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import ApiTokenDialog from './ApiTokenDialog.vue'
 import ApiTokenList from './ApiTokenList.vue'
@@ -94,7 +93,8 @@ const menu = computed<AuMenuEntry[]>(() => [
 				:title="bot.username"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Ellipsis"
 						:label="t('settingsIntegrations.bots.actionsFor', {username: bot.username})"
 						class="-me-2"

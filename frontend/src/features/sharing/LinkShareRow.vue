@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon} from 'audhumla'
+import {AuIcon, AuIconButton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check, Copy, Link2, Lock, Trash2} from '@lucide/vue'
@@ -8,7 +8,6 @@ import {useCopyFeedback} from '@/composables/useCopyToClipboard'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {getDisplayName} from '@/modules/user/displayName'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {usePermissions} from './permissions'
 import type {LinkShare} from './useProjectShares'
@@ -107,14 +106,16 @@ function copy() {
 			</p>
 		</div>
 		<div class="-me-2 flex shrink-0 items-start gap-0.5">
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="copied ? Check : Copy"
 				:label="copied ? t('tasks.actions.linkCopied') : t('tasks.actions.copyLink')"
 				:class="copied && 'text-success hover:text-success'"
 				@click="copy"
 			/>
-			<UiIconButton
+			<AuIconButton
 				v-if="removable"
+				tooltip
 				:icon="Trash2"
 				:label="t('projectShare.links.delete')"
 				class="hover:text-danger"

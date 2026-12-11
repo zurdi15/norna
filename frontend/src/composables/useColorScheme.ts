@@ -1,46 +1,29 @@
-import {computed, watch, readonly} from 'vue'
-import {createSharedComposable, usePreferredColorScheme, tryOnMounted} from '@vueuse/core'
-import type {BasicColorSchema} from '@vueuse/core'
+import {computed, readonly, ref, watch} from 'vue'
+import {createSharedComposable, tryOnMounted, usePreferredColorScheme} from '@vueuse/core'
+import {applyColorScheme, type ColorSchemePreference} from 'audhumla'
+
 import {useAuthStore} from '@/stores/auth'
 
-const DEFAULT_COLOR_SCHEME_SETTING: BasicColorSchema = 'light'
-
-// Browser chrome can't read CSS tokens; keep in sync with --au-canvas in styles/tokens.css.
-const THEME_COLOR = {
-	light: '#f9fafc',
-	dark: '#0b0e13',
-} as const
-
-// Resolves the user's setting (light/dark/auto) against the OS preference and pins the
-// result on <html data-scheme>, which sets color-scheme and so every light-dark() token.
+/**
+ * Applies the user's saved choice (light, dark or auto) to the page: Audhumla pins it on
+ * `<html data-scheme>` and syncs the browser chrome with the canvas token.
+ */
 export const useColorScheme = createSharedComposable(() => {
 	const authStore = useAuthStore()
 	const store = computed(() => authStore.settings.frontend_settings.color_schema)
+	const preference = computed<ColorSchemePreference>(() => store.value === 'auto' ? 'system' : store.value)
+	const isDark = ref(false)
 
-	const preferredColorScheme = usePreferredColorScheme()
-
-	const isDark = computed<boolean>(() => {
-		if (store.value !== 'auto') {
-			return store.value === 'dark'
-		}
-
-		const autoColorScheme = preferredColorScheme.value === 'no-preference'
-			? DEFAULT_COLOR_SCHEME_SETTING
-			: preferredColorScheme.value
-		return autoColorScheme === 'dark'
-	})
-
-	function onChanged(dark: boolean) {
-		const theme = dark ? 'dark' : 'light'
-		document.documentElement.dataset.scheme = theme
-		// index.html ships one meta per scheme for the first paint; an explicit choice overrides both.
-		document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-			.forEach(meta => meta.content = THEME_COLOR[theme])
+	function apply() {
+		isDark.value = applyColorScheme(preference.value) === 'dark'
 	}
 
-	watch(isDark, onChanged, {flush: 'post'})
+	watch(preference, apply, {flush: 'post'})
 
-	tryOnMounted(() => onChanged(isDark.value))
+	const systemScheme = usePreferredColorScheme()
+	watch(systemScheme, () => preference.value === 'system' && apply())
+
+	tryOnMounted(apply)
 
 	return {
 		store,

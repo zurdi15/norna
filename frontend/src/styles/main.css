@@ -5,8 +5,6 @@
 @import "./tokens.css";
 @import "./base.css";
 
-@custom-variant dark (&:where([data-scheme="dark"], [data-scheme="dark"] *));
-
 /* Mono, spaced, uppercase label that sits above a heading (the Norns' captions, section keys). */
 @utility caption {
 	font-family: var(--au-font-mono);
@@ -17,31 +15,16 @@
 	color: var(--au-ink-faint);
 }
 
-/* The thread: a 1px line that fills the remaining width after a heading. */
-@utility thread {
-	flex: 1 1 0%;
-	block-size: 1px;
-	min-inline-size: 1rem;
-	background-color: var(--au-line);
+/* Tabs and checks draw their line a hair thicker than 1px. */
+@utility border-hair {
+	border-width: 1.5px;
 }
 
-/* Long-press targets: keep iOS from showing its own link/image callout. */
-@utility touch-callout-none {
-	-webkit-touch-callout: none;
+@utility border-b-hair {
+	border-block-end-width: 1.5px;
 }
 
-@utility pt-safe {
-	padding-block-start: env(safe-area-inset-top, 0);
-}
-
-@utility pb-safe {
-	padding-block-end: env(safe-area-inset-bottom, 0);
-}
-
-@utility ps-safe {
-	padding-inline-start: env(safe-area-inset-left, 0);
-}
-
-@utility pe-safe {
-	padding-inline-end: env(safe-area-inset-right, 0);
+/* One-time codes: digits spread so each reads on its own. */
+@utility tracking-code {
+	letter-spacing: 0.3em;
 }

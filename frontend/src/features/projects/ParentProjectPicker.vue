@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {AuListbox} from 'audhumla'
+import {AuColorDot, AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {PERMISSIONS} from '@/constants/permissions'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** Where a project sits: at the top, or inside another project that isn't itself or one of its children. */
 const props = defineProps<{
@@ -71,7 +70,7 @@ function pick(id: number) {
 		@select="pick"
 	>
 		<template #item="{item}">
-			<UiColorDot
+			<AuColorDot
 				v-if="item.id"
 				:color="item.color"
 			/>

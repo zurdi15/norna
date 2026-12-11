@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon, cn} from 'audhumla'
+import {AuColorDot, AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Archive, ChevronRight} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {Archive, ChevronRight} from '@lucide/vue'
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {useExpandedProjects} from '@/features/shell/useExpandedProjects'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** A project in the projects page, with its sub-projects folded under it (shared with the sidebar). */
 const props = withDefaults(defineProps<{
@@ -61,7 +60,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 				class="w-8 shrink-0 pointer-coarse:w-10"
 				aria-hidden="true"
 			/>
-			<UiColorDot
+			<AuColorDot
 				:color="project.hex_color"
 				class="me-2 size-2.5"
 			/>

@@ -11,8 +11,7 @@ import {getPopupContainer} from '@/features/editor/popupContainer'
 import SuggestionList from '@/features/editor/SuggestionList.vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {getDisplayName} from '@/modules/user/displayName'
-import {cn, fieldBoxVariants, matchesSearch, normalizeForSearch} from 'audhumla'
-import UiColorDot from '@/ui/UiColorDot.vue'
+import {AuColorDot, cn, fieldBoxVariants, matchesSearch, normalizeForSearch} from 'audhumla'
 
 import {
 	applyFilterSuggestion,
@@ -452,7 +451,7 @@ defineExpose({
 							:name="item.title"
 							size="sm"
 						/>
-						<UiColorDot
+						<AuColorDot
 							v-else
 							:color="item.color ?? null"
 							class="mx-1.5"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon, AuMenu, cn, type AuMenuEntry} from 'audhumla'
+import {AuIcon, AuIconButton, AuMenu, cn, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Download, Ellipsis, File, FileAudio, FileText, FileVideo, ImageOff, ImageUp, Maximize2, Trash2} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {Download, Ellipsis, File, FileAudio, FileText, FileVideo, ImageOff, Imag
 import type {TaskAttachment} from '@/client/generated'
 import {getHumanSize} from '@/helpers/getHumanSize'
 import {attachmentExtension, attachmentKind} from '@/modules/task/attachmentKind'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {useAttachmentUrl} from './useAttachmentUrl'
 
@@ -107,7 +106,8 @@ function activate() {
 			:title="name"
 		>
 			<template #trigger>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="Ellipsis"
 					:label="t('taskDetail.attachments.actions', {name})"
 					size="sm"

@@ -11,7 +11,7 @@ const baseStore = useBaseStore()
 	<div class="min-h-dvh">
 		<div
 			v-if="baseStore.logoVisible"
-			class="flex h-12 items-center gap-2 px-4 pt-safe"
+			class="flex h-12 items-center gap-2 px-4 au-safe-top"
 		>
 			<NornaMark class="size-5" />
 			<span class="text-sm font-semibold tracking-tight">Norna</span>

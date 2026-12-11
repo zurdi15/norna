@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAlert, AuChip, AuEmptyState, AuIcon, AuInput, AuSkeleton, type AuMenuEntry} from 'audhumla'
+import {AuAlert, AuChip, AuColorDot, AuEmptyState, AuIcon, AuInput, AuSkeleton, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -14,7 +14,6 @@ import AdminListFooter from '@/features/admin/AdminListFooter.vue'
 import AdminMenuRow from '@/features/admin/AdminMenuRow.vue'
 import ChangeOwnerDialog from '@/features/admin/ChangeOwnerDialog.vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** Every project on the instance, archived and other people's too, and who owns it. */
 defineOptions({inheritAttrs: false})
@@ -113,7 +112,7 @@ function menuItems(project: AdminProject): AuMenuEntry[] {
 						:title="project.title ?? ''"
 						data-admin-project
 					>
-						<UiColorDot
+						<AuColorDot
 							:color="project.hex_color"
 							class="size-2.5"
 						/>

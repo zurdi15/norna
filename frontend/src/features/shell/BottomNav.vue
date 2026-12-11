@@ -74,7 +74,7 @@ const itemClass = 'flex flex-col items-center justify-center gap-0.5 text-3xs fo
 		v-show="visible"
 		:aria-label="t('shell.navigation')"
 		:class="cn(
-			'fixed inset-x-0 bottom-0 z-(--z-nav) border-t border-line pb-safe',
+			'fixed inset-x-0 bottom-0 z-(--z-nav) border-t border-line au-safe-bottom',
 			// A drawer covers the bar anyway, and a blur under one flickers while it animates.
 			covered ? 'bg-canvas' : 'bg-canvas/92 backdrop-blur-md',
 		)"

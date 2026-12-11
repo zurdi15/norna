@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {cn} from 'audhumla'
+import {AuColorDot, AuIconButton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Trash2} from '@lucide/vue'
@@ -10,8 +10,6 @@ import {useProjects} from '@/composables/useProjects'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import {startOfDay} from '@/helpers/time/dateMath'
 import {getTaskIdentifier} from '@/modules/task/task'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {entrySeconds, formatDuration} from './duration'
 
@@ -108,7 +106,7 @@ const comment = computed(() => props.entry.comment?.trim() ?? '')
 					v-if="project && (task || entry.task_id)"
 					class="hidden min-w-0 shrink items-center gap-1.5 truncate text-xs text-ink-faint @2xl:inline-flex"
 				>
-					<UiColorDot :color="project.hex_color" />
+					<AuColorDot :color="project.hex_color" />
 					<span class="truncate">{{ project.title }}</span>
 				</span>
 			</p>
@@ -166,8 +164,9 @@ const comment = computed(() => props.entry.comment?.trim() ?? '')
 			/>
 			{{ duration }}
 		</span>
-		<UiIconButton
+		<AuIconButton
 			v-if="editable"
+			tooltip
 			:icon="Trash2"
 			:label="t('timeTracking.deleteEntry')"
 			size="sm"

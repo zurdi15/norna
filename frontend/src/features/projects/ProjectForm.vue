@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuField, AuIcon, AuInput} from 'audhumla'
+import {AuAdaptivePopover, AuColorDot, AuColorSwatches, AuField, AuIcon, AuInput, toCssHex} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronsUpDown} from '@lucide/vue'
 
+import {useColorSwatches} from '@/composables/useColorSwatches'
 import {useProjects} from '@/composables/useProjects'
 import TaskEditor from '@/features/editor/TaskEditor.vue'
-import {toCssHex} from '@/helpers/color/toCssHex'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiColorSwatches from '@/ui/UiColorSwatches.vue'
 
 import ParentProjectPicker from './ParentProjectPicker.vue'
 
@@ -39,6 +37,7 @@ const emit = defineEmits<{
 const model = defineModel<ProjectFormValue>({required: true})
 
 const {t} = useI18n()
+const swatches = useColorSwatches()
 const projects = useProjects()
 
 const touched = ref(false)
@@ -99,7 +98,7 @@ function setParent(id: number) {
 								pointer-coarse:h-11 pointer-coarse:text-lg
 							"
 						>
-							<UiColorDot
+							<AuColorDot
 								v-if="parent"
 								:color="parent.hex_color"
 							/>
@@ -136,8 +135,9 @@ function setParent(id: number) {
 			</AuField>
 		</div>
 		<AuField :label="t('projectSettings.color')">
-			<UiColorSwatches
+			<AuColorSwatches
 				v-model="color"
+				:swatches="swatches"
 				:label="t('projectSettings.color')"
 			/>
 		</AuField>

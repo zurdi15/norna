@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAlert, AuButton, AuField, AuInput, AuSkeleton} from 'audhumla'
+import {AuAlert, AuButton, AuField, AuIconButton, AuInput, AuSkeleton} from 'audhumla'
 import {computed, onBeforeUnmount, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -7,7 +7,6 @@ import {Check, Copy, ShieldCheck} from '@lucide/vue'
 
 import {totpQrCodeQuery} from '@/client/queries/totp'
 import {useCopyFeedback} from '@/composables/useCopyToClipboard'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**
  * The second half of the setup: add Norna to an authenticator app (QR code or the key
@@ -87,7 +86,8 @@ function submit() {
 				</p>
 				<div class="flex items-center gap-1">
 					<code class="font-mono text-sm tracking-wide break-all text-ink select-all">{{ groupedSecret }}</code>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="copied ? Check : Copy"
 						:label="copied ? t('settingsAccount.totp.keyCopied') : t('settingsAccount.totp.copyKey')"
 						size="sm"

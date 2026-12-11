@@ -42,7 +42,7 @@ const tabs = computed(() => [
 					:key="tab.route"
 					:to="{name: tab.route}"
 					class="
-						flex h-10 shrink-0 items-center gap-1.5 border-b-[1.5px] border-transparent text-sm
+						flex h-10 shrink-0 items-center gap-1.5 border-b-hair border-transparent text-sm
 						whitespace-nowrap text-ink-muted transition-colors
 						hover:text-ink
 						aria-[current=page]:border-ink aria-[current=page]:text-ink

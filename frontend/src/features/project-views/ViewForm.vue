@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {AuButton, AuField, AuInput, AuSegmented} from 'audhumla'
+import {AuButton, AuField, AuIconButton, AuInput, AuSegmented} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus, X} from '@lucide/vue'
 
 import type {ProjectViewDraft} from '@/client/queries/projectViews'
 import FilterQueryField from '@/features/filters/FilterQueryField.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {VIEW_ICONS, type ViewKind} from './viewKinds'
 
@@ -148,7 +147,8 @@ function submit() {
 							class="flex-1"
 							@update:modelValue="value => setBucketTitle(index, String(value))"
 						/>
-						<UiIconButton
+						<AuIconButton
+							tooltip
 							:icon="X"
 							:label="t('projectViews.removeBucket')"
 							size="sm"

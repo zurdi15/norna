@@ -35,13 +35,6 @@ const router = createRouter({
 		return {left: 0, top: 0}
 	},
 	routes: [
-		// Design system catalog, dev builds only. Public so it can be checked without an account.
-		...(import.meta.env.DEV ? [{
-			path: '/_ui',
-			name: 'dev.ui',
-			component: () => import('@/pages/dev/PageUiCatalog.vue'),
-			meta: {public: true},
-		}] : []),
 		{
 			path: '/',
 			name: 'home',
@@ -518,7 +511,7 @@ export async function getAuthForRoute(to: RouteLocation, authStore: RouteAuthSta
 	if (authStore.authUser || authStore.authLinkShare) {
 		// An already-signed-in browser that opens a copied /login#redirect=<oauth.authorize> URL
 		// must run the OAuth flow with its existing session instead of short-circuiting to home.
-		// The destination has no redirect hash, so the second guard pass just early-returns (#2654).
+		// The destination has no redirect hash, so the second guard pass just early-returns.
 		if (redirectDest) {
 			return redirectDest
 		}
@@ -550,7 +543,7 @@ export async function getAuthForRoute(to: RouteLocation, authStore: RouteAuthSta
 
 	// Keep the destination in the address bar (not just per-browser localStorage) so a native
 	// client's /oauth/authorize URL stays copyable into another browser. Hash, not query, so the
-	// embedded OAuth params never reach access logs (#2654). Pass fullPath raw: vue-router encodes
+	// embedded OAuth params never reach access logs. Pass fullPath raw: vue-router encodes
 	// the hash itself, so an extra encodeURIComponent here would be double-encoded in the URL.
 	if (to.name === 'oauth.authorize') {
 		return {
@@ -657,7 +650,7 @@ router.beforeEach(async (to, from) => {
 
 	// to.fullPath keeps the redirect hash url-encoded while to.hash is decoded, so the endsWith
 	// check below never matches and would re-append the hash forever. The hash is already on the
-	// URL here, so skip the re-attach (#2654).
+	// URL here, so skip the re-attach.
 	if (to.hash.startsWith(REDIRECT_HASH_PREFIX)) {
 		return
 	}

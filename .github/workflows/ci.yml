@@ -83,6 +83,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm lint:styles
+      - run: pnpm guard
       - run: pnpm typecheck
 
   frontend-tests:
@@ -97,6 +98,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm vitest run --dir ./src
       - run: pnpm build
+      - run: pnpm guard:utilities
 
   image:
     name: Imagen

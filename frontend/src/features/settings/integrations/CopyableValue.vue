@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {cn} from 'audhumla'
+import {AuIconButton, cn} from 'audhumla'
 import {useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check, Copy} from '@lucide/vue'
 
 import {useCopyFeedback} from '@/composables/useCopyToClipboard'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**
  * A value to paste somewhere else (a url, a token, a command) in mono, with a copy
@@ -48,7 +47,8 @@ function copy() {
 					code ? 'overflow-x-auto whitespace-pre' : 'break-all',
 				)"
 			>{{ value }}</code>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="copied ? Check : Copy"
 				:label="copied ? t('settingsIntegrations.copied') : t('settingsIntegrations.copy')"
 				:aria-describedby="labelId"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuButton, AuField, AuIcon, AuSwitch} from 'audhumla'
+import {AuAdaptivePopover, AuButton, AuColorDot, AuField, AuIcon, AuSwitch} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -11,7 +11,6 @@ import {useProjects} from '@/composables/useProjects'
 import {useTitle} from '@/composables/useTitle'
 import ParentProjectPicker from '@/features/projects/ParentProjectPicker.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** Copies a project with its tasks and views, next to the original unless another parent is picked. */
 const props = withDefaults(defineProps<{
@@ -89,7 +88,7 @@ async function submit() {
 							pointer-coarse:h-11 pointer-coarse:text-lg
 						"
 					>
-						<UiColorDot
+						<AuColorDot
 							v-if="parent"
 							:color="parent.hex_color"
 						/>

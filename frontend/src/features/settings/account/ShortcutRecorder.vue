@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {AuKbd, cn} from 'audhumla'
+import {AuIconButton, AuKbd, cn} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {X} from '@lucide/vue'
 
 import {fieldBoxVariants} from 'audhumla'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {acceleratorToShortcut, eventToAccelerator} from './accelerator'
 
@@ -77,8 +76,9 @@ function onKeydown(event: KeyboardEvent) {
 				class="text-ink-faint"
 			>{{ t('settingsAccount.general.shortcutEmpty') }}</span>
 		</button>
-		<UiIconButton
+		<AuIconButton
 			v-if="accelerator"
+			tooltip
 			:icon="X"
 			:label="t('settingsAccount.general.shortcutClear')"
 			@click="set('')"

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {AuButton, AuMenu, cn, useKeyboardInset} from 'audhumla'
+import {AuButton, AuIconButton, AuMenu, cn, useKeyboardInset} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import type {Editor} from '@tiptap/core'
 import {AtSign, Check, Image, Link, Plus, Table2, TextCursorInput} from '@lucide/vue'
 
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {blockActions, headingActions, historyActions, insertActions, markActions, tableMenuEntries, type EditorAction} from './formatting'
 
@@ -63,7 +62,7 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 		:aria-label="t('input.editor.toolbarLabel')"
 		:class="cn(
 			'fixed inset-x-0 z-(--z-overlay) flex border-t border-line bg-surface-raised',
-			keyboardInset === 0 && 'pb-safe',
+			keyboardInset === 0 && 'au-safe-bottom',
 		)"
 		:style="{bottom: `${keyboardInset}px`}"
 		@mousedown.prevent
@@ -98,14 +97,16 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					</AuButton>
 				</template>
 			</AuMenu>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Plus"
 				:label="t('editor.insertBlock')"
 				size="lg"
 				@click="insertTrigger('/')"
 			/>
-			<UiIconButton
+			<AuIconButton
 				v-if="canMention"
+				tooltip
 				:icon="AtSign"
 				:label="t('editor.mention')"
 				size="lg"
@@ -119,9 +120,10 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					class="mx-1 h-5 w-px shrink-0 bg-line"
 					aria-hidden="true"
 				/>
-				<UiIconButton
+				<AuIconButton
 					v-for="action in group"
 					:key="action.id"
+					tooltip
 					:icon="action.icon"
 					:label="t(action.label)"
 					:aria-pressed="action.isActive ? action.isActive(editor) : undefined"
@@ -131,7 +133,8 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					@click="action.isDisabled?.(editor) || action.run(editor)"
 				/>
 				<template v-if="index === 0">
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Link"
 						:label="t('input.editor.link')"
 						:aria-pressed="editor.isActive('link')"
@@ -141,7 +144,8 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					/>
 				</template>
 				<template v-if="index === 3 && canInsertImage">
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Image"
 						:label="t('input.editor.image')"
 						size="lg"
@@ -151,7 +155,8 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 			</template>
 		</div>
 		<div class="flex shrink-0 items-center border-s border-line px-1.5">
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Check"
 				:label="t('editor.done')"
 				size="lg"

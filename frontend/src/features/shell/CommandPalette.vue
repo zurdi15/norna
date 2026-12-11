@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuDialog, AuIcon, AuKbd, cn, matchesSearch, useListNavigation} from 'audhumla'
+import {AuColorDot, AuDialog, AuIcon, AuKbd, cn, matchesSearch, useListNavigation} from 'audhumla'
 import {computed, ref, watch, type Component} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -31,7 +31,6 @@ import {useBackdropLink} from './useRouteBackdrop'
 import {useAuthStore} from '@/stores/auth'
 import {useShellStore} from '@/stores/shell'
 import {useColorScheme} from '@/composables/useColorScheme'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 interface Command {
 	key: string
@@ -225,7 +224,7 @@ const listNav = useListNavigation({
 					@click="run(command)"
 					@mousemove="listNav.setActive(commands.indexOf(command))"
 				>
-					<UiColorDot
+					<AuColorDot
 						v-if="command.color !== undefined"
 						:color="command.color"
 						class="mx-1"

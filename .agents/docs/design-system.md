@@ -10,29 +10,30 @@ runic radii (3/5/8/14px), and the Norns' captions (Urðr / Verðandi / Skuld) ov
   (`audhumla/themes/norna.css`), bridged into Tailwind by `audhumla/tailwind.css`. Change them in
   Audhumla, not here. `frontend/src/styles/tokens.css` only keeps what is Norna's own: IBM Plex as
   the body font, the z-index scale of the overlays still drawn here, and `--size-touch`.
-- Colors resolve per scheme. `color-scheme` follows the OS until `useColorScheme()` stamps
-  `data-scheme` on `<html>`. Never add a dark override by hand; change the token.
+- Colors resolve per scheme. `color-scheme` follows the OS until `useColorScheme()` (which
+  delegates to Audhumla's `applyColorScheme`) stamps `data-scheme` on `<html>`. Never add a dark override by hand; change the token.
 - Utilities: `bg-canvas`, `bg-surface`, `bg-surface-sunken`, `border-line`, `text-ink`,
   `text-ink-muted`, `text-ink-faint`, `bg-accent text-on-accent`, `text-danger`… Radii are
-  `rounded-inner`, `rounded-ctl` (controls), `rounded-card` and `rounded-sheet`. Custom utilities in
-  `styles/main.css`: `caption` (mono uppercase label), `thread` (1px line filling a row),
-  `pt-safe`/`pb-safe`/`ps-safe`/`pe-safe`.
+  `rounded-inner`, `rounded-ctl` (controls), `rounded-card` and `rounded-sheet`. Audhumla utilities: `au-thread` (1px line
+  filling a row), `au-no-callout`, `au-safe-top/bottom/start/end`. Norna's own, in `styles/main.css`:
+  `caption` (mono uppercase label), `border-hair`/`border-b-hair` (1.5px) and `tracking-code`.
 - Text sizes: `3xs`(10) `2xs`(11) `xs`(12) `sm`(13) `base`(14, pointer body) `md`(15, touch body)
   `lg`(16, inputs on touch) `xl`(18) `2xl`(22) `3xl`(28).
 - Browser chrome (`theme-color`, PWA manifest) can't read tokens. Keep the hex copies in
-  `index.html`, `vite.config.ts` and `composables/useColorScheme.ts` in sync with `--au-canvas`.
+  `index.html` and `vite.config.ts` in sync with `--au-canvas`; at runtime Audhumla updates the meta from the token.
 
 ## Components
 
 - Primitives come from `audhumla` (`AuButton`, `AuInput`, `AuDialog`, `AuMenu`, `AuSelect`…):
   import them by name, merge classes with its `cn()`. Audhumla's language follows Norna's through
   `provideAudhumlaLocale()` in `App.vue`. If a primitive is missing or wrong, fix it in Audhumla.
-- `src/ui/` holds only what Audhumla has no equivalent for: `UiCalendar`, `UiColorDot`,
-  `UiColorSwatches`, `UiContextMenu` (+ `UiMenuItems`), `UiThreads`, `UiToaster` (vue-sonner) and
-  `UiIconButton` (an `AuIconButton` with a tooltip that shows the shortcut, and `bindShortcut`).
+- There is no `src/ui/`: everything generic lives in Audhumla (`AuCalendar`, `AuColorSwatches`,
+  `AuColorDot`, `AuContextMenu`, `AuThreads`, `AuToaster` + `toast`, `AuIconButton` with `tooltip`,
+  `useSwipeAction`, `useLongPress`, `toCssHex`, `contrastInk`). Norna passes its own data: the label
+  palette in `constants/labelColors.json` through `useColorSwatches()`.
 - `src/features/<area>/`: domain components. `src/pages/`: thin route components.
 - Icons: Lucide via `AuIcon`. An icon-only `<button>`/`AuButton` needs an accessible name
-  (`eslint-rules/icon-button-accessible-name.js`); `UiIconButton` requires a `label` prop.
+  (`eslint-rules/icon-button-accessible-name.js`); `AuIconButton` requires a `label` prop and shows it as a tooltip with `tooltip`.
 - Pickers and menus open as a popover or dropdown from `md` up and as a bottom sheet or action
   sheet below it, through one adaptive overlay. Don't build two versions of a picker.
 
@@ -43,8 +44,8 @@ runic radii (3/5/8/14px), and the Norns' captions (Urðr / Verðandi / Skuld) ov
   Menus, popovers and selects use the popover layer, above every dialog. A new overlay uses the same.
 - `AuAdaptivePopover` opens from a `trigger`, or points at an `anchor` that doesn't open it (a text
   selection). Never fake an anchor with an invisible trigger: it gets button semantics.
-- `confirm()` (from `audhumla`, rendered by `AuConfirmHost` in `App.vue`) for destructive actions; toasts through `@/message`.
-- On touch, row and card menus open with a long press as an action sheet (`UiContextMenu`).
+- `confirm()` (from `audhumla`, rendered by `AuConfirmHost` in `App.vue`) for destructive actions; toasts through `@/message` (Audhumla's `toast`; the text is the toast id, so repeats replace).
+- On touch, row and card menus open with a long press as an action sheet (`AuContextMenu`).
 
 ## Pages, panels and dialogs
 
@@ -87,3 +88,9 @@ runic radii (3/5/8/14px), and the Norns' captions (Urðr / Verðandi / Skuld) ov
 Only the backend follows upstream. `mage dev:sync-upstream` merges `upstream/main`, restores
 `frontend/` from HEAD and regenerates the API client. Review the list of discarded upstream frontend
 changes it prints; `frontend/embed.go` and the e2e harness may still need a manual port.
+
+## Guards
+
+`pnpm guard` (CI, lint job) fails on raw hex colours, `cubic-bezier()`, arbitrary lengths like `w-[13px]` and
+`dark:` variants in `src`; `pnpm guard:utilities` (CI, after build) fails on utilities Tailwind dropped and
+CSS variables read but never declared. A line may opt out with `audhumla-guard-ignore` and a reason.

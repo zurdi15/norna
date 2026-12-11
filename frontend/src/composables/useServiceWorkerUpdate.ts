@@ -1,5 +1,5 @@
+import {toast} from 'audhumla'
 import {useI18n} from 'vue-i18n'
-import {toast} from 'vue-sonner'
 
 /**
  * Offers the new version when registerServiceWorker.ts reports an update. Only reloads

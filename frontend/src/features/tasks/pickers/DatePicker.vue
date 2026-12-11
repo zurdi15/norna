@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuChip, AuIcon, AuKbd, cn, useBreakpoints} from 'audhumla'
+import {AuButton, AuCalendar, AuChip, AuIcon, AuKbd, cn, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarX2, CornerDownRight, Sparkles} from '@lucide/vue'
@@ -12,7 +12,6 @@ import {buildDateShortcuts, type DateShortcut} from '@/helpers/time/dateShortcut
 import {defaultTimeOfDay, timeOfDayOf, withTimeOfDay, type TimeOfDay} from '@/helpers/time/timeOfDay'
 import {formatScheduleDate} from '@/modules/task/describe'
 import {useAuthStore} from '@/stores/auth'
-import UiCalendar from '@/ui/UiCalendar.vue'
 
 import {formatDayHint} from './format'
 import {parseNaturalDate} from '@/modules/quickAddMagic/naturalDate'
@@ -268,7 +267,7 @@ const section = 'px-3 pointer-coarse:px-4'
 		</div>
 
 		<div :class="cn('pt-3', section)">
-			<UiCalendar
+			<AuCalendar
 				v-model="calendarValue"
 				:week-starts-on="weekStart"
 			/>

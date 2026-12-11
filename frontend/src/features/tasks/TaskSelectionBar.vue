@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuMenu, type AuMenuEntry} from 'audhumla'
+import {AuAdaptivePopover, AuIconButton, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {onKeyStroke} from '@vueuse/core'
@@ -8,7 +8,6 @@ import {CalendarDays, CircleCheck, Flag, FolderInput, Trash2, X} from '@lucide/v
 import {getDateWithTime} from '@/helpers/time/getDateWithTime'
 import {addDays, startOfDay} from '@/helpers/time/dateMath'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {PRIORITY_LEVELS, priorityLabelKey} from './priority'
 import ProjectPicker from './properties/ProjectPicker.vue'
@@ -86,7 +85,8 @@ onKeyStroke('Escape', event => {
 				md:bottom-6
 			"
 		>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="X"
 				:label="t('tasks.bulk.clear')"
 				shortcut="Escape"
@@ -99,7 +99,8 @@ onKeyStroke('Escape', event => {
 				<span aria-hidden="true">{{ tasks.length }}</span>
 				<span class="sr-only">{{ t('tasks.bulk.selected', tasks.length) }}</span>
 			</span>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="CircleCheck"
 				:label="t('tasks.bulk.complete')"
 				@click="run(() => actions.bulkUpdate(tasks, {done: true}))"
@@ -110,7 +111,8 @@ onKeyStroke('Escape', event => {
 				side="top"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="CalendarDays"
 						:label="t('tasks.actions.dueHeading')"
 					/>
@@ -122,7 +124,8 @@ onKeyStroke('Escape', event => {
 				side="top"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Flag"
 						:label="t('taskDetail.properties.priority')"
 					/>
@@ -135,7 +138,8 @@ onKeyStroke('Escape', event => {
 				align="end"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="FolderInput"
 						:label="t('tasks.bulk.move')"
 					/>
@@ -145,7 +149,8 @@ onKeyStroke('Escape', event => {
 					@select="moveTo"
 				/>
 			</AuAdaptivePopover>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Trash2"
 				:label="t('tasks.actions.delete')"
 				class="text-danger"

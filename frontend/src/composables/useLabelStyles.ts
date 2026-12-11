@@ -1,5 +1,5 @@
 import type {Label} from '@/client/generated'
-import {getTextColor} from '@/helpers/color/getTextColor'
+import {contrastInk} from 'audhumla'
 
 export function getLabelColor(label: Label): string {
 	const color = label.hex_color ?? ''
@@ -14,8 +14,8 @@ export function useLabelStyles() {
 	function getLabelStyles(label: Label) {
 		const color = getLabelColor(label)
 		return {
-			'background': color || 'var(--grey-200)',
-			'color': color ? getTextColor(color) : 'var(--grey-800)',
+			'background': color || 'var(--au-line)',
+			'color': color ? contrastInk(color) : 'var(--au-ink)',
 		}
 	}
 

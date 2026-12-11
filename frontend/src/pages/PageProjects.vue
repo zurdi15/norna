@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuChip, AuEmptyState, AuSectionHeading, AuSkeleton, useBreakpoints} from 'audhumla'
+import {AuButton, AuChip, AuColorDot, AuEmptyState, AuSectionHeading, AuSkeleton, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -12,7 +12,6 @@ import ProjectTreeItem from '@/features/projects/ProjectTreeItem.vue'
 import MobileRootActions from '@/features/shell/MobileRootActions.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useBackdropLink} from '@/features/shell/useRouteBackdrop'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -125,7 +124,7 @@ const favorites = computed(() => projects.favoriteProjects)
 								pointer-coarse:min-h-13 pointer-coarse:text-md
 							"
 						>
-							<UiColorDot
+							<AuColorDot
 								:color="project.hex_color"
 								class="size-2.5"
 							/>
@@ -172,7 +171,7 @@ const favorites = computed(() => projects.favoriteProjects)
 								pointer-coarse:min-h-13 pointer-coarse:text-md
 							"
 						>
-							<UiColorDot
+							<AuColorDot
 								:color="filter.hex_color"
 								class="size-2.5"
 							/>

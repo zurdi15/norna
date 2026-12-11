@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, cn} from 'audhumla'
+import {AuButton, AuIconButton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {isTextSelection, type Editor} from '@tiptap/core'
@@ -8,7 +8,6 @@ import type {EditorView} from '@tiptap/pm/view'
 import {BubbleMenu} from '@tiptap/vue-3/menus'
 import {ArrowUpRight, Link, Pencil, TextCursorInput, Unlink} from '@lucide/vue'
 
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {blockActions, findTableDom, headingActions, markActions, tableActions, type EditorAction} from './formatting'
 
@@ -104,9 +103,10 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					class="mx-0.5 h-4 w-px bg-line"
 					aria-hidden="true"
 				/>
-				<UiIconButton
+				<AuIconButton
 					v-for="action in group"
 					:key="action.id"
+					tooltip
 					:icon="action.icon"
 					:label="t(action.label)"
 					:shortcut="action.shortcut"
@@ -115,8 +115,9 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					:class="toolClass"
 					@click="action.run(editor)"
 				/>
-				<UiIconButton
+				<AuIconButton
 					v-if="index === 0"
+					tooltip
 					:icon="Link"
 					:label="t('input.editor.link')"
 					:aria-pressed="editor.isActive('link')"
@@ -155,13 +156,15 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 				class="mx-0.5 h-4 w-px bg-line"
 				aria-hidden="true"
 			/>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Pencil"
 				:label="t('editor.link.edit')"
 				size="sm"
 				@click="emit('editLink')"
 			/>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Unlink"
 				:label="t('editor.link.remove')"
 				size="sm"
@@ -215,7 +218,8 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 					class="mx-0.5 h-4 w-px bg-line"
 					aria-hidden="true"
 				/>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="action.icon"
 					:label="t(action.label)"
 					:disabled="action.isDisabled?.(editor) ?? false"

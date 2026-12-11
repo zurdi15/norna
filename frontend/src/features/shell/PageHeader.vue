@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {useBreakpoints} from 'audhumla'
+import {AuIconButton, useBreakpoints} from 'audhumla'
 import type {RouteLocationRaw} from 'vue-router'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {ChevronLeft, Menu} from '@lucide/vue'
 
 import {useShellStore} from '@/stores/shell'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**
  * The sticky top of every page: back or menu button, title, actions.
@@ -42,16 +41,18 @@ function goBack() {
 </script>
 
 <template>
-	<header class="sticky top-0 z-(--z-sticky) border-b border-line bg-canvas/90 pt-safe backdrop-blur-md">
+	<header class="sticky top-0 z-(--z-sticky) border-b border-line bg-canvas/90 au-safe-top backdrop-blur-md">
 		<div class="flex h-13 items-center gap-1 px-2 md:h-14 md:px-4 lg:px-6">
-			<UiIconButton
+			<AuIconButton
 				v-if="isMd && !isLg"
+				tooltip
 				:icon="Menu"
 				:label="t('shell.openNavigation')"
 				@click="shell.drawerOpen = true"
 			/>
-			<UiIconButton
+			<AuIconButton
 				v-if="back"
+				tooltip
 				:icon="ChevronLeft"
 				:label="t('shell.back')"
 				class="-ms-1"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuChip, AuIcon, AuMenu, type AuMenuEntry} from 'audhumla'
+import {AuChip, AuIcon, AuIconButton, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, ListChecks, Trash2, Webhook} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {Ellipsis, ListChecks, Trash2, Webhook} from '@lucide/vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {getDisplayName} from '@/modules/user/displayName'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import type {ListedWebhook} from './useWebhooks'
 import WebhookEventsEditor from './WebhookEventsEditor.vue'
@@ -145,7 +144,8 @@ const menu = computed<AuMenuEntry[]>(() => [
 			:title="webhook.target_url"
 		>
 			<template #trigger>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="Ellipsis"
 					:label="t('projectWebhooks.actionsFor', {url: webhook.target_url})"
 					size="sm"

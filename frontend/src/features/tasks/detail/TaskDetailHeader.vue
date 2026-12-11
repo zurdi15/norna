@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuMenu, cn} from 'audhumla'
+import {AuColorDot, AuIconButton, AuMenu, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -10,8 +10,6 @@ import {useSetTaskSubscriptionMutation} from '@/client/queries/subscriptions'
 import {useProjects} from '@/composables/useProjects'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {useTaskMenu} from '../useTaskMenu'
 
@@ -61,11 +59,12 @@ function toggleSubscription() {
 	<header
 		:class="cn(
 			'sticky top-0 z-(--z-sticky) flex h-12 shrink-0 items-center gap-0.5 border-b border-line pe-2',
-			inPanel ? 'bg-surface/90 ps-5 backdrop-blur-md' : 'bg-canvas/90 ps-2 pt-safe backdrop-blur-md md:h-14 md:ps-4',
+			inPanel ? 'bg-surface/90 ps-5 backdrop-blur-md' : 'bg-canvas/90 ps-2 au-safe-top backdrop-blur-md md:h-14 md:ps-4',
 		)"
 	>
-		<UiIconButton
+		<AuIconButton
 			v-if="!inPanel"
+			tooltip
 			:icon="ChevronLeft"
 			:label="t('shell.back')"
 			@click="back"
@@ -79,7 +78,7 @@ function toggleSubscription() {
 				:to="{name: 'project.index', params: {projectId: project.id}}"
 				class="flex min-w-0 items-center gap-1.5 rounded-inner hover:text-ink"
 			>
-				<UiColorDot :color="project.hex_color" />
+				<AuColorDot :color="project.hex_color" />
 				<span class="truncate">{{ project.title }}</span>
 			</RouterLink>
 			<ChevronRight
@@ -89,14 +88,16 @@ function toggleSubscription() {
 			/>
 			<span class="shrink-0 text-ink-muted">{{ identifier }}</span>
 		</nav>
-		<UiIconButton
+		<AuIconButton
+			tooltip
 			:icon="Star"
 			:label="task.is_favorite ? t('tasks.actions.unfavorite') : t('tasks.actions.favorite')"
 			:aria-pressed="task.is_favorite"
 			:class="task.is_favorite && '[&_svg]:fill-warning [&_svg]:text-warning'"
 			@click="actions.toggleFavorite(task)"
 		/>
-		<UiIconButton
+		<AuIconButton
+			tooltip
 			:icon="subscribed ? Bell : BellOff"
 			:label="subscribed ? t('taskDetail.unsubscribe') : t('taskDetail.subscribe')"
 			:aria-pressed="subscribed"
@@ -108,14 +109,16 @@ function toggleSubscription() {
 			:title="task.title ?? ''"
 		>
 			<template #trigger>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="Ellipsis"
 					:label="t('tasks.row.actions')"
 				/>
 			</template>
 		</AuMenu>
-		<UiIconButton
+		<AuIconButton
 			v-if="inPanel"
+			tooltip
 			:icon="X"
 			:label="t('taskDetail.close')"
 			shortcut="Escape"

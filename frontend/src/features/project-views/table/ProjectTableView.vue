@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuEmptyState, AuIcon, AuProgress, AuSkeleton, cn} from 'audhumla'
+import {AuButton, AuColorDot, AuEmptyState, AuIcon, AuProgress, AuSkeleton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useStorage} from '@vueuse/core'
@@ -20,7 +20,6 @@ import {formatDateSince} from '@/helpers/time/formatDate'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import FeaturedLabelChips from '@/features/tasks/FeaturedLabelChips.vue'
@@ -205,7 +204,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								v-else-if="column.key === 'project' && projects.projects[task.project_id ?? 0]"
 								class="inline-flex items-center gap-1.5 text-sm text-ink-muted"
 							>
-								<UiColorDot :color="projects.projects[task.project_id ?? 0]?.hex_color" />
+								<AuColorDot :color="projects.projects[task.project_id ?? 0]?.hex_color" />
 								{{ projects.projects[task.project_id ?? 0]?.title }}
 							</span>
 							<span
@@ -227,7 +226,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 									:key="label.id"
 									class="inline-flex items-center gap-1.5 text-sm text-ink-muted"
 								>
-									<UiColorDot :color="label.hex_color" />
+									<AuColorDot :color="label.hex_color" />
 									{{ label.title }}
 								</span>
 							</span>

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuChip, AuListbox} from 'audhumla'
+import {AuAdaptivePopover, AuChip, AuColorDot, AuListbox} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {FolderKanban} from '@lucide/vue'
 
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** Narrows the entries to one project (its sub-projects included), or shows them all. */
 const projectId = defineModel<number>({required: true})
@@ -67,7 +66,7 @@ function pick(id: number) {
 			@select="pick"
 		>
 			<template #item="{item}">
-				<UiColorDot
+				<AuColorDot
 					v-if="item.id"
 					:color="item.color"
 				/>

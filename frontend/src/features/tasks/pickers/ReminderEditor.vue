@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuChip, AuField, AuIcon, AuInput, AuSegmented, AuSelect, cn} from 'audhumla'
+import {AuButton, AuChip, AuField, AuIcon, AuIconButton, AuInput, AuSegmented, AuSelect, cn} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowLeft, Bell, BellRing, CalendarClock, SlidersHorizontal, X} from '@lucide/vue'
@@ -19,7 +19,6 @@ import {
 	type TaskScheduleDates,
 } from '@/modules/task/describe'
 import type {IReminderPeriodRelativeTo} from '@/types/IReminderPeriodRelativeTo'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import DatePicker from './DatePicker.vue'
 import {
@@ -239,7 +238,8 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 							>{{ row.when }}</span>
 						</span>
 					</button>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="X"
 						:label="t('pickers.reminder.remove')"
 						size="sm"
@@ -312,7 +312,8 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 			data-view
 		>
 			<div class="flex items-center gap-1 border-b border-line px-1.5 py-1 pointer-coarse:px-2">
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ArrowLeft"
 					:label="t('pickers.reminder.back')"
 					size="sm"

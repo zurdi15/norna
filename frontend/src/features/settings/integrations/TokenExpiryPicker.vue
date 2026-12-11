@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuIcon, AuSegmented, cn} from 'audhumla'
+import {AuAdaptivePopover, AuCalendar, AuIcon, AuSegmented, cn} from 'audhumla'
 import {computed, ref, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarDays} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {CalendarDays} from '@lucide/vue'
 import {addDays} from '@/helpers/time/dateMath'
 import {useAuthStore} from '@/stores/auth'
 import {fieldBoxVariants} from 'audhumla'
-import UiCalendar from '@/ui/UiCalendar.vue'
 
 import {formatDay, NEVER_EXPIRES} from './format'
 
@@ -98,7 +97,7 @@ const calendarDay = computed({
 				</button>
 			</template>
 			<div class="p-3 pointer-coarse:px-4">
-				<UiCalendar
+				<AuCalendar
 					v-model="calendarDay"
 					:week-starts-on="authStore.settings.week_start"
 					:min-value="tomorrow"

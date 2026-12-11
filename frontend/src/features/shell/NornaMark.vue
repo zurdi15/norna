@@ -21,7 +21,7 @@ const props = defineProps<{
 			<rect
 				width="24"
 				height="24"
-				fill="#dbe6f0"
+				class="fill-(--norna-mark-ground)"
 			/>
 			<g
 				stroke-linecap="round"
@@ -29,11 +29,11 @@ const props = defineProps<{
 			>
 				<path
 					d="M3 7C7.5 7 9.2 17 12 12S16.5 7 21 17M3 17C7.5 17 9.2 7 12 12S16.5 17 21 7"
-					stroke="#7d95ad"
+					class="stroke-(--norna-mark-thread)"
 				/>
 				<path
 					d="M3 12H21"
-					stroke="#3c5e7e"
+					class="stroke-(--norna-mark-ink)"
 					stroke-width="1.45"
 				/>
 			</g>
@@ -43,7 +43,7 @@ const props = defineProps<{
 				width="3.6"
 				height="3.6"
 				rx="0.55"
-				fill="#3c5e7e"
+				class="fill-(--norna-mark-ink)"
 				transform="rotate(45 12 12)"
 			/>
 		</svg>

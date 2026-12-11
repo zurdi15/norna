@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {cn} from 'audhumla'
+import {AuIconButton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {X} from '@lucide/vue'
@@ -8,7 +8,6 @@ import type {Task} from '@/client/generated'
 import {useProjects} from '@/composables/useProjects'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import TaskCheck from '../TaskCheck.vue'
 import {useTaskLink} from '../useTaskLink'
@@ -68,8 +67,9 @@ const otherProject = computed(() => props.task.project_id !== props.projectId
 			v-if="otherProject"
 			class="max-w-32 shrink-0 truncate text-xs text-ink-faint"
 		>{{ otherProject.title }}</span>
-		<UiIconButton
+		<AuIconButton
 			v-if="editable"
+			tooltip
 			:icon="X"
 			:label="t('taskDetail.relations.remove', {title: task.title})"
 			size="sm"

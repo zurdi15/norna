@@ -1,5 +1,5 @@
 import {translate} from '@/i18n'
-import {toast, type ExternalToast} from 'vue-sonner'
+import {toast, type ToastOptions} from 'audhumla'
 
 interface ErrorBody {
 	code?: number
@@ -62,20 +62,19 @@ export interface Action {
 	callback: () => void,
 }
 
-// Sonner renders one primary action and one secondary (cancel) button.
-function toastOptions(text: string, actions: Action[]): ExternalToast {
-	const [primary, secondary] = actions
+// A toast carries one action: the first of the list.
+function toastOptions(text: string, actions: Action[]): Omit<ToastOptions, 'title'> {
+	const [primary] = actions
 	return {
-		// Same text, same id: sonner updates the visible toast instead of stacking a duplicate.
+		// Same text, same id: the visible toast is replaced instead of stacking a duplicate.
 		id: text,
 		action: primary ? {label: primary.title, onClick: primary.callback} : undefined,
-		cancel: secondary ? {label: secondary.title, onClick: secondary.callback} : undefined,
 	}
 }
 
 export function error(e: unknown, actions: Action[] = []) {
 	const text = getErrorText(e)
-	toast.error(text, toastOptions(text, actions))
+	toast.danger(text, toastOptions(text, actions))
 }
 
 export function success(e: unknown, actions: Action[] = []) {

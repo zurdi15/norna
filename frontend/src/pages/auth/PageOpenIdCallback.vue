@@ -101,7 +101,7 @@ onMounted(authenticate)
 						autocomplete="one-time-code"
 						pattern="[0-9]*"
 						maxlength="6"
-						class="font-mono tracking-[0.3em]"
+						class="font-mono tracking-code"
 						autofocus
 					/>
 				</AuField>

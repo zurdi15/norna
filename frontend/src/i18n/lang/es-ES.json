@@ -112,7 +112,6 @@
 		}
 	},
 	"label": {
-		"title": "Etiquetas",
 		"description": "Haz clic en una etiqueta para editarla. Puedes editar todas las etiquetas que hayas creado, puedes usar todas las etiquetas que estén asociadas con una tarea a cuyo proyecto tengas acceso.",
 		"edit": {
 			"success": "La etiqueta se ha actualizado correctamente."
@@ -425,10 +424,7 @@
 	},
 	"ui": {
 		"close": "Cerrar",
-		"notifications": "Notificaciones",
 		"color": {
-			"none": "Sin color",
-			"custom": "Color personalizado",
 			"swatches": {
 				"fjord": "Fiordo",
 				"glacier": "Glaciar",
@@ -446,10 +442,6 @@
 		},
 		"listbox": {
 			"empty": "Sin resultados"
-		},
-		"calendar": {
-			"previous": "Mes anterior",
-			"next": "Mes siguiente"
 		},
 		"cancel": "Cancelar"
 	},

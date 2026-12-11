@@ -40,7 +40,7 @@ const BAR_HEIGHTS = ['h-1.25', 'h-2', 'h-3'] as const
 			urgent
 				? [
 					'inline-grid size-4 place-items-center rounded-inner font-mono text-2xs/none font-bold',
-					priority >= PRIORITIES.DO_NOW ? 'bg-danger text-on-state' : 'text-warning ring-[1.5px] ring-warning ring-inset',
+					priority >= PRIORITIES.DO_NOW ? 'bg-danger text-on-state' : 'text-warning ring-2 ring-warning ring-inset',
 				]
 				: 'inline-flex h-3 items-end gap-px',
 			props.class,

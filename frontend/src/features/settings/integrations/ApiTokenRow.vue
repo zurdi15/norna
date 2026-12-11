@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuChip, AuIcon, cn} from 'audhumla'
+import {AuChip, AuIcon, AuIconButton, cn} from 'audhumla'
 import {computed, ref, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronDown, KeyRound, Trash2} from '@lucide/vue'
@@ -7,7 +7,6 @@ import {ChevronDown, KeyRound, Trash2} from '@lucide/vue'
 import {normalizePermissions, type TokenPermissions} from '@/client/queries/apiTokens'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {formatAgo, formatDay, hasExpired, neverExpires} from './format'
 import {isFullAccess} from './tokenPermissions'
@@ -170,7 +169,8 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 				>{{ t('settingsIntegrations.tokens.createdAgo', {ago: formatAgo(token.created, now)}) }}</time>
 			</p>
 		</div>
-		<UiIconButton
+		<AuIconButton
+			tooltip
 			:icon="Trash2"
 			:label="t('settingsIntegrations.tokens.deleteNamed', {title: token.title})"
 			class="-me-2 hover:text-danger"

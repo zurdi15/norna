@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuButton, AuChip} from 'audhumla'
+import {AuAdaptivePopover, AuButton, AuChip, AuColorDot, AuIconButton} from 'audhumla'
 import {computed, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -14,8 +14,6 @@ import {success} from '@/message'
 import {highlightMagic} from '@/modules/quickAddMagic/highlight'
 import {parseTaskText, PREFIXES} from '@/modules/quickAddMagic'
 import {resolveQuickAddProjectId} from '@/modules/task/quickAdd'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import PriorityMark from '../PriorityMark.vue'
 import {priorityLabelKey} from '../priority'
@@ -281,7 +279,7 @@ defineExpose({focus})
 						:icon="targetProject ? undefined : FolderClosed"
 						:aria-label="t('quickAdd.project', {project: targetProject?.title ?? ''})"
 					>
-						<UiColorDot
+						<AuColorDot
 							v-if="targetProject"
 							:color="targetProject.hex_color"
 						/>
@@ -295,7 +293,8 @@ defineExpose({focus})
 			</AuAdaptivePopover>
 			<span class="flex-1" />
 			<span class="hidden font-mono text-2xs text-ink-faint pointer-fine:inline">{{ t('quickAdd.newLineHint') }}</span>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="ArrowUp"
 				:label="lines.length > 1 ? t('quickAdd.submitMany', {count: lines.length}) : t('quickAdd.submit')"
 				variant="primary"

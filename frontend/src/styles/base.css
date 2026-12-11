@@ -1,17 +1,4 @@
 @layer base {
-	/* Before JS runs the OS decides; useColorScheme() then pins the resolved scheme. */
-	:root {
-		color-scheme: light dark;
-	}
-
-	:root[data-scheme="light"] {
-		color-scheme: light;
-	}
-
-	:root[data-scheme="dark"] {
-		color-scheme: dark;
-	}
-
 	html {
 		text-size-adjust: 100%;
 	}

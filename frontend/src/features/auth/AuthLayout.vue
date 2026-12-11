@@ -21,7 +21,7 @@ const legal = computed(() => configStore.legal)
 </script>
 
 <template>
-	<div class="grid min-h-dvh grid-rows-[1fr_auto] px-4 pt-safe pb-safe">
+	<div class="grid min-h-dvh grid-rows-[1fr_auto] px-4 au-safe-top au-safe-bottom">
 		<main class="mx-auto flex w-full max-w-sm flex-col justify-center py-10">
 			<div class="mb-10 flex items-center gap-3">
 				<NornaMark class="size-8 rounded-card" />

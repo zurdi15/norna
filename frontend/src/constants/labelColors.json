@@ -1,0 +1,67 @@
+{
+  "swatches": [
+    {
+      "value": "#418ad1",
+      "name": "fjord"
+    },
+    {
+      "value": "#1f93b8",
+      "name": "glacier"
+    },
+    {
+      "value": "#1d9999",
+      "name": "sound"
+    },
+    {
+      "value": "#249c74",
+      "name": "aurora"
+    },
+    {
+      "value": "#5d9850",
+      "name": "moss"
+    },
+    {
+      "value": "#9f8400",
+      "name": "birch"
+    },
+    {
+      "value": "#c06f0a",
+      "name": "ember"
+    },
+    {
+      "value": "#cf6139",
+      "name": "rust"
+    },
+    {
+      "value": "#d95256",
+      "name": "lingon"
+    },
+    {
+      "value": "#c35f92",
+      "name": "heather"
+    },
+    {
+      "value": "#9a6ec9",
+      "name": "violet"
+    },
+    {
+      "value": "#7a8798",
+      "name": "slate"
+    }
+  ],
+  "random": [
+    "#ffbe0b",
+    "#fd8a09",
+    "#fb5607",
+    "#ff006e",
+    "#efbdeb",
+    "#8338ec",
+    "#5f5ff6",
+    "#3a86ff",
+    "#4c91ff",
+    "#0ead69",
+    "#25be8b",
+    "#073b4c",
+    "#373f47"
+  ]
+}

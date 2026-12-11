@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import {AuField, AuInput, AuTextarea} from 'audhumla'
+import {AuColorSwatches, AuField, AuInput, AuTextarea, toCssHex} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 
-import {toCssHex} from '@/helpers/color/toCssHex'
-import UiColorSwatches from '@/ui/UiColorSwatches.vue'
+import {useColorSwatches} from '@/composables/useColorSwatches'
 
 export interface LabelFormValue {
 	title: string
@@ -24,6 +23,7 @@ const emit = defineEmits<{
 const model = defineModel<LabelFormValue>({required: true})
 
 const {t} = useI18n()
+const swatches = useColorSwatches()
 const touched = ref(false)
 const titleError = computed(() => touched.value && model.value.title.trim() === '' ? t('labels.titleRequired') : undefined)
 
@@ -60,8 +60,9 @@ function submit() {
 			/>
 		</AuField>
 		<AuField :label="t('labels.color')">
-			<UiColorSwatches
+			<AuColorSwatches
 				v-model="color"
+				:swatches="swatches"
 				:label="t('labels.color')"
 			/>
 		</AuField>

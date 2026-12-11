@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAlert, AuButton, AuChip, AuEmptyState, AuIcon, AuSkeleton, confirm} from 'audhumla'
+import {AuAlert, AuButton, AuChip, AuEmptyState, AuIcon, AuIconButton, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -13,7 +13,6 @@ import InviteLinkDialog from '@/features/admin/InviteLinkDialog.vue'
 import {hasExpired} from '@/features/settings/integrations/format'
 import NewSecretNotice from '@/features/settings/integrations/NewSecretNotice.vue'
 import {useConfigStore} from '@/stores/config'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /** Links that let people register without public sign-up; each link's secret shows only once. */
 defineOptions({inheritAttrs: false})
@@ -161,7 +160,8 @@ async function deleteLink(link: UserInviteLink) {
 						</template>
 					</p>
 				</div>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="Trash2"
 					:label="t('admin.invites.deleteNamed', {name: link.name})"
 					class="shrink-0 text-ink-faint hover:text-danger"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon, AuMenu, cn, type AuMenuEntry, useBreakpoints} from 'audhumla'
+import {AuColorDot, AuContextMenu, AuIcon, AuIconButton, AuMenu, cn, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {computed, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Columns3, Ellipsis, ListChecks, ListTree, MessageSquare, Paperclip, Repeat} from '@lucide/vue'
@@ -20,9 +20,6 @@ import {attachmentKind} from '@/modules/task/attachmentKind'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiContextMenu from '@/ui/UiContextMenu.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {withMoveEntry} from './kanban'
 import {useKanbanBoard} from './useKanbanBoard'
@@ -90,7 +87,7 @@ const menuItems = computed<AuMenuEntry[]>(() => {
 	})
 })
 
-const contextMenu = useTemplateRef<InstanceType<typeof UiContextMenu>>('contextMenu')
+const contextMenu = useTemplateRef<InstanceType<typeof AuContextMenu>>('contextMenu')
 
 function setDone(value: boolean) {
 	actions.setDone(props.task, value)
@@ -113,7 +110,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 
 <template>
 	<!-- On touch screens with dragging on, the column turns a long press into this menu. -->
-	<UiContextMenu
+	<AuContextMenu
 		ref="contextMenu"
 		:items="menuItems"
 		:title="task.title ?? ''"
@@ -123,7 +120,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 			:data-done="done || undefined"
 			:class="cn(
 				'group/card relative flex flex-col gap-1.5 overflow-hidden rounded-card border border-line bg-surface',
-				'px-3 pt-2.5 pb-3 transition-[border-color,box-shadow] duration-150 select-none touch-callout-none',
+				'px-3 pt-2.5 pb-3 transition-[border-color,box-shadow] duration-150 select-none au-no-callout',
 				'hover:border-line-strong',
 				'in-[.kanban-lift]:border-accent/40 in-[.kanban-lift]:shadow-overlay',
 				'pointer-coarse:in-[.kanban-chosen]:border-accent/40 pointer-coarse:in-[.kanban-chosen]:shadow-overlay',
@@ -198,7 +195,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					v-if="otherProject"
 					class="inline-flex max-w-36 items-center gap-1.5 whitespace-nowrap"
 				>
-					<UiColorDot :color="otherProject.hex_color" />
+					<AuColorDot :color="otherProject.hex_color" />
 					<span class="truncate">{{ otherProject.title }}</span>
 				</span>
 				<span
@@ -206,7 +203,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:key="label.id"
 					class="inline-flex max-w-32 items-center gap-1.5 whitespace-nowrap"
 				>
-					<UiColorDot :color="label.hex_color" />
+					<AuColorDot :color="label.hex_color" />
 					<span class="truncate">{{ label.title }}</span>
 				</span>
 				<span
@@ -275,7 +272,8 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				:title="task.title ?? ''"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Ellipsis"
 						:label="t('tasks.row.actions')"
 						size="sm"
@@ -290,5 +288,5 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				</template>
 			</AuMenu>
 		</article>
-	</UiContextMenu>
+	</AuContextMenu>
 </template>

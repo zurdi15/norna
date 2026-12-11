@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuMenu, AuProgress, cn, type AuMenuEntry} from 'audhumla'
+import {AuButton, AuColorDot, AuColorSwatches, AuMenu, type AuMenuEntry, AuProgress, cn, toCssHex} from 'audhumla'
 import {computed, reactive, ref, watch, type Component, type Ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {
@@ -17,19 +17,17 @@ import {
 	Users,
 } from '@lucide/vue'
 
+import {useColorSwatches} from '@/composables/useColorSwatches'
 import type {TaskReminder} from '@/client/generated'
 import type {TaskDetail} from '@/client/queries/tasks'
 import {useMoveTaskToProjectMutation} from '@/client/queries/tasks'
 import {useProjects} from '@/composables/useProjects'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import {toCssHex} from '@/helpers/color/toCssHex'
 import {describeReminder, describeRepeat, type RepeatSettings, type Translate} from '@/modules/task/describe'
 import {getTaskDate, type TaskDateField} from '@/modules/task/task'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiColorSwatches from '@/ui/UiColorSwatches.vue'
 
 import PriorityMark from '../PriorityMark.vue'
 import DatePicker from '../pickers/DatePicker.vue'
@@ -53,6 +51,7 @@ const props = defineProps<{
 }>()
 
 const {t} = useI18n()
+const swatches = useColorSwatches()
 const projects = useProjects()
 const dates = useTaskDateFormat()
 const actions = useTaskActionsStore()
@@ -238,7 +237,7 @@ defineExpose({openProperty})
 			:editable="editable"
 		>
 			<template #value>
-				<UiColorDot :color="project?.hex_color" />
+				<AuColorDot :color="project?.hex_color" />
 				<span class="truncate">{{ project?.title ?? t('taskDetail.unknownProject') }}</span>
 			</template>
 			<template #picker>
@@ -355,7 +354,7 @@ defineExpose({openProperty})
 					:key="label.id"
 					class="inline-flex h-6 items-center gap-1.5 rounded-inner border border-line bg-surface px-2 text-sm"
 				>
-					<UiColorDot :color="label.hex_color" />
+					<AuColorDot :color="label.hex_color" />
 					{{ label.title }}
 				</span>
 				<span
@@ -435,7 +434,7 @@ defineExpose({openProperty})
 			:editable="editable"
 		>
 			<template #value>
-				<UiColorDot
+				<AuColorDot
 					:color="color"
 					class="size-3"
 				/>
@@ -443,7 +442,8 @@ defineExpose({openProperty})
 			</template>
 			<template #picker>
 				<div class="p-3">
-					<UiColorSwatches
+					<AuColorSwatches
+						:swatches="swatches"
 						:model-value="color"
 						:label="t('taskDetail.properties.color')"
 						@update:modelValue="setColor"

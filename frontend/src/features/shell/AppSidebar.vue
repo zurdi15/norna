@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuIcon, AuKbd, AuTooltip, cn} from 'audhumla'
+import {AuIcon, AuIconButton, AuKbd, AuTooltip, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Bell, CalendarDays, FolderKanban, House, ListFilter, PanelLeft, Plus, Search, Star, Tag, Timer, Users} from '@lucide/vue'
@@ -11,7 +11,6 @@ import {useProjects} from '@/composables/useProjects'
 import {useBaseStore} from '@/stores/base'
 import {useConfigStore} from '@/stores/config'
 import {useShellStore} from '@/stores/shell'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import NornaMark from './NornaMark.vue'
 import NotificationsPopover from './NotificationsPopover.vue'
@@ -54,11 +53,11 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 		)"
 	>
 		<div :class="cn('flex h-14 shrink-0 items-center gap-2 px-3', collapsed && 'justify-center px-0')">
-			<UiIconButton
+			<AuIconButton
 				v-if="collapsed"
+				tooltip
 				:icon="PanelLeft"
 				:label="t('shell.expandSidebar')"
-				bind-shortcut
 				:shortcut="SHORTCUTS.toggleMenu"
 				tooltip-side="right"
 				@click="shell.toggleSidebar()"
@@ -72,11 +71,11 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 					<span class="text-md font-semibold tracking-tight">Norna</span>
 				</RouterLink>
 				<span class="flex-1" />
-				<UiIconButton
+				<AuIconButton
 					v-if="!inDrawer"
+					tooltip
 					:icon="PanelLeft"
 					:label="t('shell.collapseSidebar')"
-					bind-shortcut
 					:shortcut="SHORTCUTS.toggleMenu"
 					size="sm"
 					tooltip-side="right"
@@ -173,7 +172,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 		>
 			<template v-if="favorites.length">
 				<p :class="sectionTitle">
-					{{ t('shell.nav.favorites') }}<span class="thread" />
+					{{ t('shell.nav.favorites') }}<span class="au-thread" />
 				</p>
 				<ul class="grid gap-px">
 					<li
@@ -199,7 +198,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 				>
 					{{ t('shell.nav.projects') }}
 				</RouterLink>
-				<span class="thread" />
+				<span class="au-thread" />
 				<RouterLink
 					:to="backdropLink({name: 'project.create'})"
 					class="grid size-5 place-items-center rounded-inner text-ink-faint hover:bg-surface hover:text-ink"
@@ -221,7 +220,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 
 			<template v-if="savedFilters.length">
 				<p :class="sectionTitle">
-					{{ t('shell.nav.filters') }}<span class="thread" />
+					{{ t('shell.nav.filters') }}<span class="au-thread" />
 				</p>
 				<ul class="grid gap-px">
 					<li
@@ -243,7 +242,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 			class="flex-1"
 		/>
 
-		<div :class="cn('grid shrink-0 gap-px border-t border-line p-2 pb-safe', collapsed && 'justify-items-center')">
+		<div :class="cn('grid shrink-0 gap-px border-t border-line p-2 au-safe-bottom', collapsed && 'justify-items-center')">
 			<SidebarLink
 				:to="{name: 'labels.index'}"
 				:icon="Tag"

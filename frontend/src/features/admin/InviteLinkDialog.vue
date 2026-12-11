@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuCheckbox, AuDialog, AuField, AuInput, AuListbox, AuSelect} from 'audhumla'
+import {AuButton, AuCalendar, AuCheckbox, AuDialog, AuField, AuInput, AuListbox, AuSelect} from 'audhumla'
 import {computed, reactive, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -10,7 +10,6 @@ import PickerField from '@/features/settings/account/PickerField.vue'
 import {formatDay} from '@/features/settings/integrations/format'
 import {addDays} from '@/helpers/time/dateMath'
 import {useAuthStore} from '@/stores/auth'
-import UiCalendar from '@/ui/UiCalendar.vue'
 
 /**
  * A link that lets people register, even with public registration off: how many may use it,
@@ -169,7 +168,7 @@ async function submit() {
 					:text="formatDay(form.expiresOn, locale)"
 				>
 					<div class="p-3 pointer-coarse:px-4">
-						<UiCalendar
+						<AuCalendar
 							:model-value="form.expiresOn"
 							:week-starts-on="authStore.settings.week_start"
 							:min-value="tomorrow"

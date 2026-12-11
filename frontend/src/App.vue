@@ -1,9 +1,8 @@
 <script lang="ts" setup>
-import {AuConfirmHost, provideAudhumlaLocale} from 'audhumla'
+import {AuConfirmHost, AuToaster, provideAudhumlaLocale} from 'audhumla'
 import {computed, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
-import {TooltipProvider} from 'reka-ui'
 
 import {userDeletionConfirm} from '@/client/generated'
 import {useColorScheme} from '@/composables/useColorScheme'
@@ -18,7 +17,6 @@ import LinkShareShell from '@/features/shell/LinkShareShell.vue'
 import {DEFAULT_LANGUAGE, setLanguage, type SupportedLocale} from '@/i18n'
 import {error, success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import UiToaster from '@/ui/UiToaster.vue'
 
 const authStore = useAuthStore()
 const route = useRoute()
@@ -61,14 +59,13 @@ useServiceWorkerUpdate()
 </script>
 
 <template>
-	<TooltipProvider :delay-duration="400">
-		<AppReady>
-			<QuickEntry v-if="isQuickAddMode" />
-			<RouterView v-else-if="standalone" />
-			<AppShell v-else-if="authStore.authUser" />
-			<LinkShareShell v-else-if="authStore.authLinkShare" />
-		</AppReady>
-		<AuConfirmHost />
-	</TooltipProvider>
-	<UiToaster />
+	<AppReady>
+		<QuickEntry v-if="isQuickAddMode" />
+		<RouterView v-else-if="standalone" />
+		<AppShell v-else-if="authStore.authUser" />
+		<LinkShareShell v-else-if="authStore.authLinkShare" />
+	</AppReady>
+	<AuConfirmHost />
+	
+	<AuToaster />
 </template>

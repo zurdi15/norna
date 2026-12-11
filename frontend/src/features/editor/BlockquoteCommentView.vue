@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIconButton} from 'audhumla'
 import {computed, inject} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {nodeViewProps, NodeViewContent, NodeViewWrapper} from '@tiptap/vue-3'
@@ -6,7 +7,6 @@ import {ArrowUp} from '@lucide/vue'
 
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {getDisplayName} from '@/modules/user/displayName'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {commentReplyContextKey} from './commentReplyContext'
 
@@ -49,7 +49,8 @@ function jump() {
 					size="sm"
 				/>
 				<span class="min-w-0 truncate font-medium text-ink">{{ authorName }}</span>
-				<UiIconButton
+				<AuIconButton
+					tooltip
 					:icon="ArrowUp"
 					:label="t('task.comment.jumpToOriginal')"
 					size="sm"

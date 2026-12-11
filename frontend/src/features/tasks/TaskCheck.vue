@@ -48,7 +48,7 @@ const tone = computed(() => {
 		:aria-label="label"
 		:disabled="disabled"
 		:class="cn(
-			'relative grid shrink-0 cursor-pointer place-items-center rounded-inner border-[1.5px] text-transparent',
+			'relative grid shrink-0 cursor-pointer place-items-center rounded-inner border-hair text-transparent',
 			'transition-[background-color,border-color,color] duration-150',
 			'before:absolute before:-inset-2 pointer-coarse:before:-inset-3',
 			'hover:border-accent disabled:cursor-not-allowed disabled:opacity-60',

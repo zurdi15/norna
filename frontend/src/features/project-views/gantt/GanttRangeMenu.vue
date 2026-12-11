@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuIcon, AuSegmented, AuSeparator, cn} from 'audhumla'
+import {AuAdaptivePopover, AuCalendar, AuIcon, AuSegmented, AuSeparator, cn} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarRange, Check, ChevronDown} from '@lucide/vue'
 
 import {useAuthStore} from '@/stores/auth'
-import UiCalendar from '@/ui/UiCalendar.vue'
 
 import {
 	GANTT_RANGE_PRESETS,
@@ -139,7 +138,7 @@ const calendarDay = computed<Date | null>({
 					size="sm"
 					class="grid grid-cols-2"
 				/>
-				<UiCalendar
+				<AuCalendar
 					v-model="calendarDay"
 					:week-starts-on="authStore.settings.week_start"
 				/>

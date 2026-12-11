@@ -180,7 +180,7 @@ async function submit() {
 						autocomplete="one-time-code"
 						pattern="[0-9]*"
 						maxlength="6"
-						class="font-mono tracking-[0.3em]"
+						class="font-mono tracking-code"
 						autofocus
 					/>
 				</AuField>
@@ -201,7 +201,7 @@ async function submit() {
 					v-if="passwordLogin"
 					class="flex items-center gap-3 caption"
 				>
-					<span class="thread" />{{ t('auth.or') }}<span class="thread" />
+					<span class="au-thread" />{{ t('auth.or') }}<span class="au-thread" />
 				</div>
 				<div class="grid gap-2">
 					<AuButton

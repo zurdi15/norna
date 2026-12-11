@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import {AuListbox} from 'audhumla'
+import {AuColorDot, AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {PERMISSIONS} from '@/constants/permissions'
-import UiColorDot from '@/ui/UiColorDot.vue'
 
 /** Projects a task can move to: real, not archived, and writable. Sub-projects show their parent. */
 const emit = defineEmits<{
@@ -50,7 +49,7 @@ function pick(id: number) {
 		@select="pick"
 	>
 		<template #item="{item}">
-			<UiColorDot :color="item.color" />
+			<AuColorDot :color="item.color" />
 			<span class="min-w-0 flex-1 truncate">
 				<span
 					v-if="item.path"

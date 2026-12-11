@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuEmptyState, AuSectionHeading, useBreakpoints} from 'audhumla'
+import {AuButton, AuColorDot, AuEmptyState, AuSectionHeading, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
@@ -16,7 +16,6 @@ import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {getHistory} from '@/modules/projectHistory'
 import {useAuthStore} from '@/stores/auth'
-import UiColorDot from '@/ui/UiColorDot.vue'
 import {isoWeek} from '@/modules/task/dueDate'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import {useShellStore} from '@/stores/shell'
@@ -155,7 +154,7 @@ const nothingAtAll = computed(() => groups.value.every(group => group.tasks.leng
 								pointer-coarse:h-11 pointer-coarse:text-md
 							"
 						>
-							<UiColorDot :color="project.hex_color" />
+							<AuColorDot :color="project.hex_color" />
 							{{ project.title }}
 						</RouterLink>
 					</li>

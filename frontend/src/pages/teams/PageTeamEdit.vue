@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuAdaptivePopover, AuAlert, AuButton, AuListbox, AuMenu, AuSectionHeading, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
+import {AuAdaptivePopover, AuAlert, AuButton, AuIconButton, AuListbox, AuMenu, AuSectionHeading, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -23,7 +23,6 @@ import UserAvatar from '@/features/shell/UserAvatar.vue'
 import TeamForm, {type TeamFormValue} from '@/features/teams/TeamForm.vue'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /** One team: its details, its members and, for admins, the controls over both. */
 const props = defineProps<{
@@ -259,7 +258,8 @@ async function deleteTeam() {
 							:title="getDisplayName(member)"
 						>
 							<template #trigger>
-								<UiIconButton
+								<AuIconButton
+									tooltip
 									:icon="Ellipsis"
 									:label="t('teams.memberActions', {user: getDisplayName(member)})"
 									size="sm"

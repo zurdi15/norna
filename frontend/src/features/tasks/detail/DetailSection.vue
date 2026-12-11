@@ -17,7 +17,7 @@ defineProps<{
 				class="font-mono text-2xs text-ink-faint tabular-nums"
 			>{{ count }}</span>
 			<span
-				class="thread"
+				class="au-thread"
 				aria-hidden="true"
 			/>
 			<slot name="actions" />

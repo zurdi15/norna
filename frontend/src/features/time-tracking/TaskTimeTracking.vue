@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton} from 'audhumla'
+import {AuButton, AuIconButton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -12,7 +12,6 @@ import {useActiveTimer, useTimerEvents} from '@/composables/useActiveTimer'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import DetailSection from '@/features/tasks/detail/DetailSection.vue'
 import {useAuthStore} from '@/stores/auth'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {entrySeconds, formatDuration, formatElapsed, totalSeconds} from './duration'
 import TimeEntryDialog from './TimeEntryDialog.vue'
@@ -112,7 +111,8 @@ const isOwn = (entry: TimeEntry) => entry.user_id === authStore.info?.id
 			>
 				{{ t('timeTracking.start') }}
 			</AuButton>
-			<UiIconButton
+			<AuIconButton
+				tooltip
 				:icon="Plus"
 				:label="t('timeTracking.logTime')"
 				size="sm"

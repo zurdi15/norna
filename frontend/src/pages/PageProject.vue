@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {AuButton, AuEmptyState, AuIcon, AuMenu, AuSkeleton, type AuMenuEntry, useBreakpoints} from 'audhumla'
+import {AuButton, AuColorDot, AuEmptyState, AuIcon, AuIconButton, AuMenu, AuSkeleton, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -28,8 +28,6 @@ import {useAuthStore} from '@/stores/auth'
 import {useBaseStore} from '@/stores/base'
 import {useConfigStore} from '@/stores/config'
 import {useShellStore} from '@/stores/shell'
-import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**
  * A project (or saved filter) through one of its views. The page owns the header,
@@ -155,7 +153,7 @@ const VIEW_COMPONENTS = {
 	>
 		<template #title>
 			<span class="flex min-w-0 items-center gap-2">
-				<UiColorDot
+				<AuColorDot
 					:color="project.hex_color"
 					class="size-2.5"
 				/>
@@ -163,8 +161,9 @@ const VIEW_COMPONENTS = {
 			</span>
 		</template>
 		<template #actions>
-			<UiIconButton
+			<AuIconButton
 				v-if="project.id > 0"
+				tooltip
 				:icon="Star"
 				:label="project.is_favorite ? t('projectView.unfavorite') : t('projectView.favorite')"
 				:aria-pressed="project.is_favorite"
@@ -177,7 +176,8 @@ const VIEW_COMPONENTS = {
 				:title="project.title"
 			>
 				<template #trigger>
-					<UiIconButton
+					<AuIconButton
+						tooltip
 						:icon="Ellipsis"
 						:label="t('projectView.menu.title')"
 					/>
