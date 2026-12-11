@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.4.0 - 2026-12-11
+
+### Cambiado
+- Icono nuevo: los tres hilos entrelazados, sobre fondo azul claro.
+- Con SSO como única forma de entrar, el login es una tarjeta con un botón y ya no te redirige solo: recargar la página te deja donde estás.
+
 ## 0.3.0 - 2026-09-22
 
 ### Cambiado
