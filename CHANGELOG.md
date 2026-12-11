@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.4.1 - 2026-12-11
+
+### Arreglado
+- La pantalla de login queda igual que la del resto de apps: el icono ya no deja un hueco de más y el título no sale apretado.
+
 ## 0.4.0 - 2026-12-11
 
 ### Cambiado
