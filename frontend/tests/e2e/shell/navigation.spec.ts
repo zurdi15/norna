@@ -55,7 +55,7 @@ test.describe('Shell navigation', () => {
 	test('switches the theme from the account menu and keeps it after a reload', async ({authenticatedPage: page, currentUser}) => {
 		await openShell(page)
 		await page.getByRole('button', {name: currentUser.username}).click()
-		await page.getByRole('menuitem', {name: 'Dark'}).click()
+		await page.getByRole('menuitemradio', {name: 'Dark'}).click()
 
 		await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
 		await page.reload()

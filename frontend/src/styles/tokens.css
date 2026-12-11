@@ -7,6 +7,9 @@
 	--au-font-body: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
 	--au-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", menlo, monospace;
 
+	/* Light only: Audhumla's value reads 4.39:1 on the sunken sidebar, short of AA. */
+	--au-ink-faint: oklch(0.53 0.015 255);
+
 	/* Stacking for the overlays still drawn by src/ui. */
 	--z-sticky: 10;
 	--z-nav: 20;

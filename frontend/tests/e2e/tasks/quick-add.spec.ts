@@ -64,20 +64,22 @@ test.describe('Quick add on a phone @mobile', () => {
 
 		await page.getByRole('navigation', {name: 'Navigation'}).last().getByRole('button', {name: 'New task'}).click()
 		const dialog = page.getByRole('dialog')
-		const empty = (await dialog.boundingBox())!.height
+		// The <dialog> itself covers the screen; the sheet is its panel.
+		const sheet = dialog.locator(':scope > div[tabindex="-1"]')
+		const empty = (await sheet.boundingBox())!.height
 
 		await dialog.getByRole('textbox', {name: 'New task, with quick add magic'}).fill('Water the plants')
 		await expect(dialog.getByText('Water the plants')).toBeVisible()
-		expect((await dialog.boundingBox())!.height).toBe(empty)
+		expect((await sheet.boundingBox())!.height).toBe(empty)
 
 		// A title too long for the box scrolls inside it instead of growing the drawer.
 		await dialog.getByRole('textbox', {name: 'New task, with quick add magic'}).fill('Water all the plants on the balcony and the ones in the living room as well')
 		await expect(dialog.getByText('Water all the plants')).toBeVisible()
-		expect((await dialog.boundingBox())!.height).toBe(empty)
+		expect((await sheet.boundingBox())!.height).toBe(empty)
 
 		// What the magic understood still gets its row, which does make the drawer taller.
 		await dialog.getByRole('textbox', {name: 'New task, with quick add magic'}).fill('Water the plants tomorrow')
-		await expect.poll(async () => (await dialog.boundingBox())!.height).toBeGreaterThan(empty)
+		await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(empty)
 	})
 
 	test('shows a word while the keyboard is still composing it', async ({authenticatedPage: page, currentUser}) => {

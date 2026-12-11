@@ -26,7 +26,7 @@ test.describe('Project sharing', () => {
 		const access = dialog.getByRole('button', {name: 'Access for Ops: Read only'})
 		await expect(access).toBeVisible()
 		await access.click()
-		await page.getByRole('menuitem', {name: 'Read & write'}).click()
+		await page.getByRole('menuitemradio', {name: 'Read & write'}).click()
 		await expect(dialog.getByRole('button', {name: 'Access for Ops: Read & write'})).toBeVisible()
 		await expect(page.getByText('Access changed')).toBeVisible()
 	})
