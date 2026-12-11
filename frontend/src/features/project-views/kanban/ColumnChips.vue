@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {nextTick, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {BoardBucket} from '@/client/queries/taskBoard'
-import {cn} from '@/ui/cn'
 
 import {bucketCountLabel, isBucketFull} from './kanban'
 

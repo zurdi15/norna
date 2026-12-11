@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {onKeyStroke} from '@vueuse/core'
@@ -7,10 +8,7 @@ import {CalendarDays, CircleCheck, Flag, FolderInput, Trash2, X} from '@lucide/v
 import {getDateWithTime} from '@/helpers/time/getDateWithTime'
 import {addDays, startOfDay} from '@/helpers/time/dateMath'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {PRIORITY_LEVELS, priorityLabelKey} from './priority'
 import ProjectPicker from './properties/ProjectPicker.vue'
@@ -38,7 +36,7 @@ function dueIn(days: number | null) {
 	}))
 }
 
-const dueItems = computed<UiMenuEntry[]>(() => [
+const dueItems = computed<AuMenuEntry[]>(() => [
 	{label: t('tasks.actions.dueToday'), onSelect: () => dueIn(0)},
 	{label: t('tasks.actions.dueTomorrow'), onSelect: () => dueIn(1)},
 	{label: t('tasks.actions.dueNextWeek'), onSelect: () => dueIn(7)},
@@ -46,7 +44,7 @@ const dueItems = computed<UiMenuEntry[]>(() => [
 	{label: t('tasks.actions.dueRemove'), onSelect: () => dueIn(null)},
 ])
 
-const priorityItems = computed<UiMenuEntry[]>(() => PRIORITY_LEVELS.map(level => ({
+const priorityItems = computed<AuMenuEntry[]>(() => PRIORITY_LEVELS.map(level => ({
 	label: t(priorityLabelKey(level)),
 	onSelect: () => void run(() => actions.bulkUpdate(tasks.value, {priority: level})),
 })))
@@ -106,7 +104,7 @@ onKeyStroke('Escape', event => {
 				:label="t('tasks.bulk.complete')"
 				@click="run(() => actions.bulkUpdate(tasks, {done: true}))"
 			/>
-			<UiMenu
+			<AuMenu
 				:items="dueItems"
 				:title="t('tasks.actions.dueHeading')"
 				side="top"
@@ -117,8 +115,8 @@ onKeyStroke('Escape', event => {
 						:label="t('tasks.actions.dueHeading')"
 					/>
 				</template>
-			</UiMenu>
-			<UiMenu
+			</AuMenu>
+			<AuMenu
 				:items="priorityItems"
 				:title="t('taskDetail.properties.priority')"
 				side="top"
@@ -129,8 +127,8 @@ onKeyStroke('Escape', event => {
 						:label="t('taskDetail.properties.priority')"
 					/>
 				</template>
-			</UiMenu>
-			<UiAdaptivePopover
+			</AuMenu>
+			<AuAdaptivePopover
 				v-model:open="moveOpen"
 				:title="t('tasks.bulk.move')"
 				side="top"
@@ -146,7 +144,7 @@ onKeyStroke('Escape', event => {
 					:model-value="0"
 					@select="moveTo"
 				/>
-			</UiAdaptivePopover>
+			</AuAdaptivePopover>
 			<UiIconButton
 				:icon="Trash2"
 				:label="t('tasks.actions.delete')"

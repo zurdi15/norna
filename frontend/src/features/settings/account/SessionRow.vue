@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuButton, AuChip, AuIcon} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Globe, LogOut, Monitor, Smartphone, Tablet} from '@lucide/vue'
 
 import type {UserSession} from '@/client/queries/sessions'
 import {formatDateLong, formatDateSince} from '@/helpers/time/formatDate'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {describeUserAgent, deviceName} from './userAgent'
 
@@ -36,7 +34,7 @@ const name = computed(() => deviceName(props.session.device_info, t))
 <template>
 	<div class="flex items-center gap-3 py-3">
 		<span class="grid size-8 shrink-0 place-items-center rounded-ctl bg-surface-sunken text-ink-muted">
-			<UiIcon :icon="ICONS[device.kind]" />
+			<AuIcon :icon="ICONS[device.kind]" />
 		</span>
 		<div class="min-w-0 flex-1">
 			<p class="flex min-w-0 items-center gap-2">
@@ -44,14 +42,14 @@ const name = computed(() => deviceName(props.session.device_info, t))
 					class="truncate text-base text-ink pointer-coarse:text-md"
 					:title="session.device_info"
 				>{{ name }}</span>
-				<UiChip
+				<AuChip
 					v-if="current"
 					tone="accent"
 					size="sm"
 					class="shrink-0"
 				>
 					{{ t('settingsAccount.sessions.thisDevice') }}
-				</UiChip>
+				</AuChip>
 			</p>
 			<p class="mt-0.5 flex min-w-0 flex-wrap gap-x-2 font-mono text-2xs text-ink-faint">
 				<span v-if="session.ip_address">{{ session.ip_address }}</span>
@@ -62,7 +60,7 @@ const name = computed(() => deviceName(props.session.device_info, t))
 				>{{ t('settingsAccount.sessions.lastActive', {time: formatDateSince(session.last_active)}) }}</time>
 			</p>
 		</div>
-		<UiButton
+		<AuButton
 			v-if="!current"
 			variant="ghost"
 			size="sm"
@@ -73,6 +71,6 @@ const name = computed(() => deviceName(props.session.device_info, t))
 			@click="emit('revoke')"
 		>
 			{{ t('settingsAccount.sessions.revoke') }}
-		</UiButton>
+		</AuButton>
 	</div>
 </template>

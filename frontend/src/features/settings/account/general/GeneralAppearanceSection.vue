@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuSegmented, AuSelect, AuSwitch} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ListStart, Monitor, Moon, Sun} from '@lucide/vue'
@@ -9,9 +10,6 @@ import {VIEW_ICONS} from '@/features/project-views/viewKinds'
 import SettingsRow from '@/features/settings/SettingsRow.vue'
 import SettingsSection from '@/features/settings/SettingsSection.vue'
 import {priorityLabelKey} from '@/features/tasks/priority'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSelect from '@/ui/UiSelect.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import {useAccountSettings} from '../useAccountSettings'
 
@@ -45,7 +43,7 @@ const commentOrderItems = computed(() => [
 			:label="t('shell.user.theme')"
 			stack
 		>
-			<UiSegmented
+			<AuSegmented
 				:items="themeItems"
 				:label="t('shell.user.theme')"
 				:model-value="frontend.color_schema"
@@ -57,7 +55,7 @@ const commentOrderItems = computed(() => [
 			:description="t('settingsAccount.general.defaultViewDescription')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="viewItems"
 				:model-value="frontend.default_view"
 				@update:modelValue="view => view && saveFrontend({default_view: view})"
@@ -68,7 +66,7 @@ const commentOrderItems = computed(() => [
 			:description="t('settingsAccount.general.minimumPriorityDescription')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="priorityItems"
 				:model-value="frontend.minimum_priority"
 				@update:modelValue="priority => priority !== undefined && saveFrontend({minimum_priority: priority})"
@@ -78,7 +76,7 @@ const commentOrderItems = computed(() => [
 			:label="t('settingsAccount.general.commentOrder')"
 			stack
 		>
-			<UiSegmented
+			<AuSegmented
 				:items="commentOrderItems"
 				:label="t('settingsAccount.general.commentOrder')"
 				:model-value="frontend.comment_sort_order"
@@ -90,7 +88,7 @@ const commentOrderItems = computed(() => [
 			:label="t('settingsAccount.general.showLastViewed')"
 			:description="t('settingsAccount.general.showLastViewedDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="frontend.show_last_viewed"

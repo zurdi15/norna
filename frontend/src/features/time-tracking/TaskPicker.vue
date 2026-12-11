@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {keepPreviousData, useQuery} from '@tanstack/vue-query'
@@ -8,7 +9,6 @@ import type {Task} from '@/client/generated'
 import {taskListQuery} from '@/client/queries/tasks'
 import {useProjects} from '@/composables/useProjects'
 import {getTaskIdentifier} from '@/modules/task/task'
-import UiListbox from '@/ui/UiListbox.vue'
 
 export type TaskWithId = Task & {id: number}
 
@@ -56,7 +56,7 @@ function pick(id: number) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		v-model:query="query"
 		:model-value="selectedId"
 		:items="items"
@@ -80,5 +80,5 @@ function pick(id: number) {
 				class="max-w-28 shrink-0 truncate text-xs text-ink-faint"
 			>{{ projects.projects[item.project_id]?.title }}</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 
-import {cn} from './cn'
 import {toCssHex} from '@/helpers/color/toCssHex'
 
 const props = withDefaults(defineProps<{

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSkeleton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 
@@ -8,8 +9,6 @@ import {useSavedFilter} from '@/composables/useSavedFilter'
 import {useTitle} from '@/composables/useTitle'
 import SavedFilterForm from '@/features/filters/SavedFilterForm.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 const props = withDefaults(defineProps<{
 	projectId: number
@@ -68,17 +67,17 @@ async function submit() {
 			class="grid gap-4"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-16" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-16" />
 		</div>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="leave"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="saved-filter-edit"
 				variant="primary"
@@ -86,7 +85,7 @@ async function submit() {
 				:loading="update.isPending.value"
 			>
 				{{ t('projectSettings.save') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

@@ -1,14 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuCheckbox, AuDialog, AuField, AuInput} from 'audhumla'
 import {computed, reactive, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useCreateAdminUserMutation} from '@/client/queries/admin'
 import PasswordInput from '@/features/auth/PasswordInput.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 /** Creates a local account, even with public registration off. */
 const open = defineModel<boolean>('open', {default: false})
@@ -64,7 +60,7 @@ async function submit() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('admin.users.new')"
 	>
@@ -74,41 +70,41 @@ async function submit() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiField
+			<AuField
 				:label="t('admin.users.form.username')"
 				:error="errors.username"
 				required
 			>
-				<UiInput
+				<AuInput
 					v-model="form.username"
 					type="text"
 					autocomplete="off"
 					autocapitalize="none"
 					spellcheck="false"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('admin.users.form.email')"
 				:error="errors.email"
 				required
 			>
-				<UiInput
+				<AuInput
 					v-model="form.email"
 					type="email"
 					autocomplete="off"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('admin.users.form.name')"
 				:hint="t('admin.users.form.optional')"
 			>
-				<UiInput
+				<AuInput
 					v-model="form.name"
 					type="text"
 					autocomplete="off"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('admin.users.form.password')"
 				:error="errors.password"
 				required
@@ -117,31 +113,31 @@ async function submit() {
 					v-model="form.password"
 					autocomplete="new-password"
 				/>
-			</UiField>
+			</AuField>
 			<div class="grid gap-3 pt-1">
-				<UiCheckbox v-model="form.skipEmailConfirm">
+				<AuCheckbox v-model="form.skipEmailConfirm">
 					{{ t('admin.users.form.skipEmailConfirm') }}
-				</UiCheckbox>
-				<UiCheckbox v-model="form.isAdmin">
+				</AuCheckbox>
+				<AuCheckbox v-model="form.isAdmin">
 					{{ t('admin.users.form.isAdmin') }}
-				</UiCheckbox>
+				</AuCheckbox>
 			</div>
 		</form>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('admin.users.form.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

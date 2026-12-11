@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -9,7 +10,6 @@ import LabelForm, {type LabelFormValue} from '@/features/labels/LabelForm.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {getRandomColorHex} from '@/helpers/color/randomColor'
 import {error} from '@/message'
-import UiButton from '@/ui/UiButton.vue'
 
 const props = withDefaults(defineProps<{
 	inModal?: boolean
@@ -60,20 +60,20 @@ async function submit() {
 			@submit="submit"
 		/>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="leave"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="label-create"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('labels.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

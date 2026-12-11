@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuChip} from 'audhumla'
 import {ref} from 'vue'
 import {CalendarDays} from '@lucide/vue'
 
 import {useAuthStore} from '@/stores/auth'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiChip from '@/ui/UiChip.vue'
 
 /** One end of a custom range: a chip that opens a calendar. */
 defineProps<{
@@ -29,20 +28,20 @@ function pick(day: Date | null) {
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="title"
 		class="w-72"
 	>
 		<template #trigger>
-			<UiChip
+			<AuChip
 				as="button"
 				pressed
 				:icon="CalendarDays"
 				class="shrink-0 tabular-nums pointer-coarse:h-10 pointer-coarse:px-3"
 			>
 				{{ text }}
-			</UiChip>
+			</AuChip>
 		</template>
 		<div class="p-3 pointer-coarse:px-4">
 			<UiCalendar
@@ -51,5 +50,5 @@ function pick(day: Date | null) {
 				@update:modelValue="pick"
 			/>
 		</div>
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

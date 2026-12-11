@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuField, AuInput} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -8,9 +9,6 @@ import {useProject} from '@/composables/useProject'
 import {useProjects} from '@/composables/useProjects'
 import {useTitle} from '@/composables/useTitle'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 /** Deleting takes the tasks and sub-projects with it, so the name has to be typed to confirm. */
 const props = withDefaults(defineProps<{
@@ -74,31 +72,32 @@ async function submit() {
 					{{ t('projectSettings.deleteSubprojects', subprojects) }}
 				</template>
 			</p>
-			<UiField :label="t('projectSettings.deleteConfirm', {project: project.title})">
-				<UiInput
+			<AuField :label="t('projectSettings.deleteConfirm', {project: project.title})">
+				<AuInput
 					v-model="typed"
 					data-autofocus
 					autocomplete="off"
 					spellcheck="false"
 				/>
-			</UiField>
+			</AuField>
 		</form>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="project-delete"
-				variant="danger"
+				variant="secondary"
+				tone="danger"
 				:disabled="!confirmed"
 				:loading="remove.isPending.value"
 			>
 				{{ t('projectSettings.delete') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

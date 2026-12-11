@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useProject} from '@/composables/useProject'
 import TaskEditor from '@/features/editor/TaskEditor.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** A project's description, to read. */
 const props = withDefaults(defineProps<{
@@ -27,7 +27,7 @@ const title = computed(() => project.value.title || t('projectView.menu.info'))
 		:title="title"
 		:in-modal="inModal"
 	>
-		<UiSkeleton
+		<AuSkeleton
 			v-if="!isLoaded && !project.description"
 			class="h-20"
 		/>

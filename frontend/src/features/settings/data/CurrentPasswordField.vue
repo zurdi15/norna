@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {AuField} from 'audhumla'
 import {useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import PasswordInput from '@/features/auth/PasswordInput.vue'
-import UiField from '@/ui/UiField.vue'
 
 /** The account's password, asked before a request that must come from its owner. Attributes go to the input. */
 withDefaults(defineProps<{
@@ -28,7 +28,7 @@ defineExpose({
 </script>
 
 <template>
-	<UiField
+	<AuField
 		:label="t('settingsData.password.label')"
 		:hint="hint"
 		:error="error"
@@ -39,5 +39,5 @@ defineExpose({
 			v-model="model"
 			autocomplete="current-password"
 		/>
-	</UiField>
+	</AuField>
 </template>

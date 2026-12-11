@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuDialog, AuDrawer, useBreakpoints} from 'audhumla'
 import {computed, onBeforeUnmount, watch} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -12,9 +13,6 @@ import TaskDetailPanel from '@/features/tasks/detail/TaskDetailPanel.vue'
 import QuickAddDialog from '@/features/tasks/quick-add/QuickAddDialog.vue'
 import {useBaseStore} from '@/stores/base'
 import {useShellStore} from '@/stores/shell'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiDrawer from '@/ui/UiDrawer.vue'
 
 import AppSidebar from './AppSidebar.vue'
 import BottomNav from './BottomNav.vue'
@@ -109,13 +107,13 @@ function focusMain() {
 		>
 			<AppSidebar />
 		</div>
-		<UiDrawer
+		<AuDrawer
 			v-else
 			v-model:open="shell.drawerOpen"
 			:title="t('shell.navigation')"
 		>
 			<AppSidebar in-drawer />
-		</UiDrawer>
+		</AuDrawer>
 
 		<main
 			id="main-content"
@@ -137,7 +135,7 @@ function focusMain() {
 				/>
 			</RouterView>
 		</TaskDetailPanel>
-		<UiDialog
+		<AuDialog
 			v-if="routeDialog"
 			v-model:open="dialogOpen"
 			:title="shell.dialogTitle || (route.meta.title ? t(route.meta.title) : '')"
@@ -150,7 +148,7 @@ function focusMain() {
 					@close="closeBackdrop"
 				/>
 			</RouterView>
-		</UiDialog>
+		</AuDialog>
 	</div>
 	<BottomNav v-if="!isMd" />
 	<CommandPalette />

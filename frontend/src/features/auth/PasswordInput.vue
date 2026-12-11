@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, AuInput} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Eye, EyeOff} from '@lucide/vue'
 
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -12,7 +11,7 @@ const model = defineModel<string>({default: ''})
 
 const {t} = useI18n()
 const visible = ref(false)
-const field = ref<InstanceType<typeof UiInput> | null>(null)
+const field = ref<InstanceType<typeof AuInput> | null>(null)
 
 defineExpose({
 	// Autofill can fill the field without firing input events in some browsers.
@@ -22,7 +21,7 @@ defineExpose({
 </script>
 
 <template>
-	<UiInput
+	<AuInput
 		ref="field"
 		v-model="model"
 		v-bind="$attrs"
@@ -40,8 +39,8 @@ defineExpose({
 				:aria-pressed="visible"
 				@click="visible = !visible"
 			>
-				<UiIcon :icon="visible ? EyeOff : Eye" />
+				<AuIcon :icon="visible ? EyeOff : Eye" />
 			</button>
 		</template>
-	</UiInput>
+	</AuInput>
 </template>

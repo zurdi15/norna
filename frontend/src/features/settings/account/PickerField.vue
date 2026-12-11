@@ -1,11 +1,9 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuIcon, cn} from 'audhumla'
 import {ref} from 'vue'
 import {ChevronsUpDown} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import {fieldBoxVariants} from '@/ui/field'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiIcon from '@/ui/UiIcon.vue'
+import {fieldBoxVariants} from 'audhumla'
 
 /**
  * A setting picked from a long, searchable list: looks like a select, opens the list
@@ -30,7 +28,7 @@ const open = ref(false)
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="title"
 		class="w-80"
@@ -49,7 +47,7 @@ const open = ref(false)
 						:class="!text && 'text-ink-faint'"
 					>{{ text || placeholder }}</span>
 				</span>
-				<UiIcon
+				<AuIcon
 					:icon="ChevronsUpDown"
 					size="sm"
 					class="text-ink-faint"
@@ -57,5 +55,5 @@ const open = ref(false)
 			</button>
 		</template>
 		<slot :close="() => open = false" />
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

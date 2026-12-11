@@ -1,14 +1,12 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuChip, AuListbox} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {FolderKanban} from '@lucide/vue'
 
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiListbox from '@/ui/UiListbox.vue'
 
 /** Narrows the entries to one project (its sub-projects included), or shows them all. */
 const projectId = defineModel<number>({required: true})
@@ -43,12 +41,12 @@ function pick(id: number) {
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="t('timeTracking.filters.project')"
 	>
 		<template #trigger>
-			<UiChip
+			<AuChip
 				as="button"
 				:pressed="projectId > 0"
 				:icon="selected ? undefined : FolderKanban"
@@ -56,9 +54,9 @@ function pick(id: number) {
 				class="shrink-0 pointer-coarse:h-10 pointer-coarse:px-3"
 			>
 				{{ selected?.title ?? t('timeTracking.filters.allProjects') }}
-			</UiChip>
+			</AuChip>
 		</template>
-		<UiListbox
+		<AuListbox
 			:model-value="projectId"
 			:items="items"
 			:item-key="item => item.id"
@@ -83,6 +81,6 @@ function pick(id: number) {
 					>{{ item.path }} / </span>{{ item.title }}
 				</span>
 			</template>
-		</UiListbox>
-	</UiAdaptivePopover>
+		</AuListbox>
+	</AuAdaptivePopover>
 </template>

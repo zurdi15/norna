@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuListbox, AuSectionHeading, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {refDebounced} from '@vueuse/core'
@@ -16,12 +17,6 @@ import {useUserSearch} from '@/composables/useUserSearch'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import {confirm} from '@/ui/confirm'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import ShareRow from './ShareRow.vue'
 import {useProjectUserShares, type UserShare} from './useProjectShares'
@@ -91,7 +86,7 @@ async function removeShare(share: UserShare) {
 
 <template>
 	<section class="grid gap-1">
-		<UiSectionHeading
+		<AuSectionHeading
 			:title="t('projectShare.people.title')"
 			:count="shares.length + (owner ? 1 : 0) || undefined"
 		>
@@ -99,22 +94,22 @@ async function removeShare(share: UserShare) {
 				v-if="canManage"
 				#actions
 			>
-				<UiAdaptivePopover
+				<AuAdaptivePopover
 					v-model:open="addOpen"
 					:title="t('projectShare.people.add')"
 					align="end"
 				>
 					<template #trigger>
-						<UiButton
+						<AuButton
 							variant="ghost"
 							size="sm"
 							:icon="UserPlus"
 							class="-me-2 pointer-coarse:h-11"
 						>
 							{{ t('projectShare.people.add') }}
-						</UiButton>
+						</AuButton>
 					</template>
-					<UiListbox
+					<AuListbox
 						v-model:query="query"
 						:items="candidates"
 						:item-key="user => user.id"
@@ -139,10 +134,10 @@ async function removeShare(share: UserShare) {
 								class="truncate font-mono text-2xs text-ink-faint"
 							>{{ item.username }}</span>
 						</template>
-					</UiListbox>
-				</UiAdaptivePopover>
+					</AuListbox>
+				</AuAdaptivePopover>
 			</template>
-		</UiSectionHeading>
+		</AuSectionHeading>
 		<ul role="list">
 			<ShareRow
 				v-if="owner"
@@ -188,7 +183,7 @@ async function removeShare(share: UserShare) {
 			class="grid gap-2 py-1"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-8" />
+			<AuSkeleton class="h-8" />
 		</div>
 		<p
 			v-else-if="!shares.length"

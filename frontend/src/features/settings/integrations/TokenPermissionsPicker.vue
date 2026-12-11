@@ -1,15 +1,10 @@
 <script setup lang="ts">
+import {AuCheckbox, AuChip, AuIcon, AuInput, AuSkeleton, matchesSearch} from 'audhumla'
 import {computed, ref, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronDown, Search} from '@lucide/vue'
 
 import type {TokenPermissions} from '@/client/queries/apiTokens'
-import {matchesSearch} from '@/ui/search'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import {countPermissions, expandPreset, mergePermissions, restrictToRoutes, samePermissions, type TokenPreset} from './tokenPermissions'
 
@@ -97,7 +92,7 @@ const total = computed(() => countPermissions(model.value))
 			:aria-label="t('settingsIntegrations.tokens.presets')"
 		>
 			<span class="me-1 caption">{{ t('settingsIntegrations.tokens.presets') }}</span>
-			<UiChip
+			<AuChip
 				v-for="preset in presetSelections"
 				:key="preset.id"
 				as="button"
@@ -106,12 +101,12 @@ const total = computed(() => countPermissions(model.value))
 				@click="commit(preset.permissions)"
 			>
 				{{ preset.label }}
-			</UiChip>
+			</AuChip>
 		</div>
 		<div class="grid">
 			<!-- Stays in reach while the long list scrolls under it. -->
 			<div class="sticky top-0 z-10 flex items-center gap-3 bg-surface-raised pb-2">
-				<UiInput
+				<AuInput
 					:id="`${baseId}-search`"
 					v-model="query"
 					type="search"
@@ -124,9 +119,9 @@ const total = computed(() => countPermissions(model.value))
 					class="flex-1"
 				>
 					<template #leading>
-						<UiIcon :icon="Search" />
+						<AuIcon :icon="Search" />
 					</template>
-				</UiInput>
+				</AuInput>
 				<span
 					class="shrink-0 font-mono text-2xs text-ink-faint tabular-nums"
 					aria-live="polite"
@@ -137,7 +132,7 @@ const total = computed(() => countPermissions(model.value))
 				class="grid gap-2 py-2"
 				aria-hidden="true"
 			>
-				<UiSkeleton
+				<AuSkeleton
 					v-for="n in 5"
 					:key="n"
 					class="h-8"
@@ -153,14 +148,14 @@ const total = computed(() => countPermissions(model.value))
 					:key="group"
 				>
 					<div class="flex items-center">
-						<UiCheckbox
+						<AuCheckbox
 							:model-value="groupState(group, groupTotal)"
 							:disabled="isGroupLocked(group)"
 							class="self-stretch ps-1 pe-3"
 							@update:modelValue="checked => setGroup(group, checked)"
 						>
 							<span class="sr-only">{{ t('settingsIntegrations.tokens.allOf', {group}) }}</span>
-						</UiCheckbox>
+						</AuCheckbox>
 						<button
 							type="button"
 							class="
@@ -174,7 +169,7 @@ const total = computed(() => countPermissions(model.value))
 						>
 							<span class="min-w-0 flex-1 truncate font-mono text-sm text-ink">{{ group }}</span>
 							<span class="font-mono text-2xs text-ink-faint tabular-nums">{{ pickedIn(group) }}/{{ groupTotal }}</span>
-							<UiIcon
+							<AuIcon
 								:icon="ChevronDown"
 								size="sm"
 								class="text-ink-faint transition-transform duration-150"
@@ -187,7 +182,7 @@ const total = computed(() => countPermissions(model.value))
 						:id="`${baseId}-${group}`"
 						class="grid gap-x-4 ps-8 pb-2 sm:grid-cols-2"
 					>
-						<UiCheckbox
+						<AuCheckbox
 							v-for="permission in permissions"
 							:key="permission"
 							:model-value="model[group]?.includes(permission) ?? false"
@@ -196,7 +191,7 @@ const total = computed(() => countPermissions(model.value))
 							@update:modelValue="checked => setPermission(group, permission, checked)"
 						>
 							{{ permission }}
-						</UiCheckbox>
+						</AuCheckbox>
 					</div>
 				</li>
 			</ul>

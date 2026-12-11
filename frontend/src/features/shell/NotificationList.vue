@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuSkeleton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -11,10 +12,6 @@ import {formatDateSince} from '@/helpers/time/formatDate'
 import {describeNotification} from '@/modules/notifications/describe'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import UserAvatar from './UserAvatar.vue'
 
@@ -57,7 +54,7 @@ function open(notification: DatabaseNotification, to: ReturnType<typeof describe
 				{{ t('notifications.title') }}
 			</p>
 			<span class="flex-1 md:hidden" />
-			<UiButton
+			<AuButton
 				v-if="unreadCount > 0"
 				variant="ghost"
 				size="sm"
@@ -66,19 +63,19 @@ function open(notification: DatabaseNotification, to: ReturnType<typeof describe
 				@click="markAllRead()"
 			>
 				{{ t('notifications.markAllRead') }}
-			</UiButton>
+			</AuButton>
 		</div>
 		<div
 			v-if="isPending"
 			class="grid gap-3 p-4"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="i in 3"
 				:key="i"
 				class="h-10"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="notifications.length === 0"
 			:title="t('notifications.emptyTitle')"
 			:description="t('notifications.emptyDescription')"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSkeleton} from 'audhumla'
 import {computed, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -17,8 +18,6 @@ import SettingsSection from '@/features/settings/SettingsSection.vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {error, success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /**
  * Where the avatar comes from. A provider saves as soon as it is picked; "your picture"
@@ -133,8 +132,8 @@ watch(cropping, open => {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-4 w-32" />
-			<UiSkeleton
+			<AuSkeleton class="h-4 w-32" />
+			<AuSkeleton
 				v-for="n in 5"
 				:key="n"
 				class="h-12"
@@ -177,7 +176,7 @@ watch(cropping, open => {
 							class="mt-0.5 block text-sm text-pretty text-ink-muted"
 						>{{ option.description }}</span>
 					</label>
-					<UiButton
+					<AuButton
 						v-if="option.value === 'upload' && selected === 'upload'"
 						:icon="ImageUp"
 						:loading="upload.isPending.value"
@@ -186,7 +185,7 @@ watch(cropping, open => {
 						@click="fileInput?.click()"
 					>
 						{{ providerQuery.data.value === 'upload' ? t('settingsAccount.avatar.replace') : t('settingsAccount.avatar.choose') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</SettingsSection>
 		</RadioGroupRoot>

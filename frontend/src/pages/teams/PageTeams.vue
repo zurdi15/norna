@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuIcon, AuSkeleton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
 import {Plus, UsersRound} from '@lucide/vue'
@@ -8,10 +9,6 @@ import {useTitle} from '@/composables/useTitle'
 import MobileRootActions from '@/features/shell/MobileRootActions.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useBackdropLink} from '@/features/shell/useRouteBackdrop'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -29,7 +26,7 @@ const backdropLink = useBackdropLink()
 		large
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="primary"
 				size="sm"
 				:icon="Plus"
@@ -37,7 +34,7 @@ const backdropLink = useBackdropLink()
 				:to="backdropLink({name: 'teams.create'})"
 			>
 				{{ t('teams.new') }}
-			</UiButton>
+			</AuButton>
 			<MobileRootActions />
 		</template>
 	</PageHeader>
@@ -48,26 +45,26 @@ const backdropLink = useBackdropLink()
 			class="grid gap-3 p-6"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 4"
 				:key="index"
 				class="h-6 w-1/3"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!teams.length"
 			:title="t('teams.emptyTitle')"
 			:description="t('teams.emptyDescription')"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="UsersRound"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<ul
 			v-else
 			role="list"

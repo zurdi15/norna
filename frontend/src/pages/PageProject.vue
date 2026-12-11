@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuIcon, AuMenu, AuSkeleton, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -27,15 +28,8 @@ import {useAuthStore} from '@/stores/auth'
 import {useBaseStore} from '@/stores/base'
 import {useConfigStore} from '@/stores/config'
 import {useShellStore} from '@/stores/shell'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /**
  * A project (or saved filter) through one of its views. The page owns the header,
@@ -109,7 +103,7 @@ const filterValue = computed({
 })
 
 // Settings open as their own pages; a saved filter only has edit and delete.
-const menuItems = computed<UiMenuEntry[]>(() => {
+const menuItems = computed<AuMenuEntry[]>(() => {
 	const params = {projectId: project.value.id}
 	const go = (name: string) => () => void router.push(backdropLink({name, params}))
 	if (isSavedFilterProject(project.value)) {
@@ -124,7 +118,7 @@ const menuItems = computed<UiMenuEntry[]>(() => {
 	const permission = project.value.max_permission ?? PERMISSIONS.READ
 	const write = permission >= PERMISSIONS.READ_WRITE
 	const admin = permission >= PERMISSIONS.ADMIN
-	const entries: (UiMenuEntry | false)[] = [
+	const entries: (AuMenuEntry | false)[] = [
 		project.value.description !== '' && {label: t('projectView.menu.info'), icon: Info, onSelect: go('project.info')},
 		write && {label: t('projectView.menu.edit'), icon: Pencil, onSelect: go('project.settings.edit')},
 		admin && {label: t('projectView.menu.views'), icon: LayoutGrid, onSelect: go('project.settings.views')},
@@ -177,7 +171,7 @@ const VIEW_COMPONENTS = {
 				:class="project.is_favorite && '[&_svg]:fill-warning [&_svg]:text-warning'"
 				@click="favorite.mutate({id: project.id, isFavorite: !project.is_favorite})"
 			/>
-			<UiMenu
+			<AuMenu
 				v-if="project.id !== -1"
 				:items="menuItems"
 				:title="project.title"
@@ -188,8 +182,8 @@ const VIEW_COMPONENTS = {
 						:label="t('projectView.menu.title')"
 					/>
 				</template>
-			</UiMenu>
-			<UiButton
+			</AuMenu>
+			<AuButton
 				v-if="canWrite && isMd"
 				variant="primary"
 				size="sm"
@@ -198,7 +192,7 @@ const VIEW_COMPONENTS = {
 				@click="shell.quickAddOpen = true"
 			>
 				{{ t('agenda.newTask') }}
-			</UiButton>
+			</AuButton>
 		</template>
 		<template #below>
 			<div class="flex items-end gap-3 px-2 md:px-4 lg:px-6">
@@ -215,7 +209,7 @@ const VIEW_COMPONENTS = {
 				/>
 				<div class="flex shrink-0 items-center gap-1 pb-2">
 					<label class="relative hidden items-center md:flex">
-						<UiIcon
+						<AuIcon
 							:icon="Search"
 							size="sm"
 							class="pointer-events-none absolute inset-s-2 text-ink-faint"
@@ -244,7 +238,7 @@ const VIEW_COMPONENTS = {
 				class="px-4 pb-3"
 			>
 				<label class="relative flex items-center">
-					<UiIcon
+					<AuIcon
 						:icon="Search"
 						size="sm"
 						class="pointer-events-none absolute inset-s-3 text-ink-faint"
@@ -268,14 +262,14 @@ const VIEW_COMPONENTS = {
 						:aria-label="t('projectView.clearSearch')"
 						@click="searchText = ''"
 					>
-						<UiIcon :icon="X" />
+						<AuIcon :icon="X" />
 					</button>
 				</label>
 			</div>
 		</template>
 	</PageHeader>
 
-	<UiEmptyState
+	<AuEmptyState
 		v-if="error && !isLoaded"
 		:title="t('projectView.notFound')"
 		:description="t('projectView.notFoundDescription')"
@@ -286,7 +280,7 @@ const VIEW_COMPONENTS = {
 		class="grid gap-3 p-6"
 		aria-hidden="true"
 	>
-		<UiSkeleton
+		<AuSkeleton
 			v-for="index in 5"
 			:key="index"
 			class="h-5 w-3/4"

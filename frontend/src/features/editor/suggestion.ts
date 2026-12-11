@@ -1,3 +1,4 @@
+import {matchesSearch} from 'audhumla'
 import type {Component} from 'vue'
 import type {Editor, Range} from '@tiptap/core'
 import {
@@ -15,7 +16,6 @@ import {
 	Type,
 } from '@lucide/vue'
 
-import {matchesSearch} from '@/ui/search'
 
 import CommandsList from './CommandsList.vue'
 import {createSuggestionRenderer, type SuggestionRenderProps} from './suggestionRenderer'

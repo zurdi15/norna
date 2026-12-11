@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, cn} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {SmilePlus} from '@lucide/vue'
@@ -12,8 +13,6 @@ import {
 import {filterEmojis, loadEmojis, type EmojiEntry} from '@/features/editor/emoji/emojiData'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 /** Emoji reactions on a task or a comment: tap one to join it, or add another. */
@@ -94,7 +93,7 @@ const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-ctl t
 			<span class="text-base leading-none">{{ entry.value }}</span>
 			<span class="font-mono text-2xs text-ink-muted tabular-nums">{{ entry.count }}</span>
 		</button>
-		<UiAdaptivePopover
+		<AuAdaptivePopover
 			v-if="editable"
 			v-model:open="pickerOpen"
 			:title="t('taskDetail.reactions.add')"
@@ -151,6 +150,6 @@ const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-ctl t
 					</button>
 				</div>
 			</div>
-		</UiAdaptivePopover>
+		</AuAdaptivePopover>
 	</div>
 </template>

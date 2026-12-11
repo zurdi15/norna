@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
+import {AuSkeleton} from 'audhumla'
 import LoadFailedAlert from './LoadFailedAlert.vue'
 
 /** A list while it loads, when it fails, when it's empty, and otherwise the list itself (default slot). */
@@ -23,7 +23,7 @@ const emit = defineEmits<{
 		class="grid gap-3 py-3"
 		aria-hidden="true"
 	>
-		<UiSkeleton
+		<AuSkeleton
 			v-for="n in 2"
 			:key="n"
 			class="h-12"

@@ -1,15 +1,12 @@
 <script setup lang="ts">
+import {AuButton, AuField, AuInput, AuSegmented} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus, X} from '@lucide/vue'
 
 import type {ProjectViewDraft} from '@/client/queries/projectViews'
 import FilterQueryField from '@/features/filters/FilterQueryField.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
 
 import {VIEW_ICONS, type ViewKind} from './viewKinds'
 
@@ -89,30 +86,30 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('projectViews.titleLabel')"
 			:error="titleError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="model.title"
 				data-autofocus
 				autocomplete="off"
 				@blur="touched = true"
 			/>
-		</UiField>
-		<UiField
+		</AuField>
+		<AuField
 			v-if="!kindLocked"
 			:label="t('projectViews.kind')"
 		>
-			<UiSegmented
+			<AuSegmented
 				v-model="model.view_kind"
 				:items="kindItems"
 				:label="t('projectViews.kind')"
 				class="justify-self-start"
 			/>
-		</UiField>
-		<UiField
+		</AuField>
+		<AuField
 			:label="t('projectViews.filter')"
 			:hint="t('projectViews.filterHint')"
 		>
@@ -121,16 +118,16 @@ function submit() {
 				:label="t('projectViews.filter')"
 				:project-id="projectId"
 			/>
-		</UiField>
+		</AuField>
 		<template v-if="model.view_kind === 'kanban'">
-			<UiField :label="t('projectViews.buckets')">
-				<UiSegmented
+			<AuField :label="t('projectViews.buckets')">
+				<AuSegmented
 					v-model="model.bucket_configuration_mode"
 					:items="bucketModes"
 					:label="t('projectViews.buckets')"
 					class="justify-self-start"
 				/>
-			</UiField>
+			</AuField>
 			<div
 				v-if="model.bucket_configuration_mode === 'filter'"
 				class="grid gap-3"
@@ -144,7 +141,7 @@ function submit() {
 					class="grid gap-2 rounded-ctl border border-line p-3"
 				>
 					<div class="flex items-center gap-2">
-						<UiInput
+						<AuInput
 							:model-value="bucket.title ?? ''"
 							:aria-label="t('projectViews.bucketTitle')"
 							:placeholder="t('projectViews.bucketTitle')"
@@ -166,7 +163,7 @@ function submit() {
 						@update:modelValue="value => setBucketFilter(index, value)"
 					/>
 				</div>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					:icon="Plus"
@@ -174,7 +171,7 @@ function submit() {
 					@click="addBucket"
 				>
 					{{ t('projectViews.addBucket') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</template>
 	</form>

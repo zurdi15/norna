@@ -1,14 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuIcon, AuSpinner, cn, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {FileText, FileUp} from '@lucide/vue'
 
 import {getHumanSize} from '@/helpers/getHumanSize'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 /** One file to import: picked with the button or, with a mouse, dropped on the box. */
 const props = withDefaults(defineProps<{
@@ -86,12 +82,12 @@ function onDrop(event: DragEvent) {
 				text-start
 			"
 		>
-			<UiSpinner
+			<AuSpinner
 				v-if="busy"
 				class="size-5 text-accent"
 				:label="busyLabel"
 			/>
-			<UiIcon
+			<AuIcon
 				v-else
 				:icon="FileText"
 				size="lg"
@@ -105,7 +101,7 @@ function onDrop(event: DragEvent) {
 					{{ busy && busyLabel ? busyLabel : getHumanSize(file.size) }}
 				</p>
 			</div>
-			<UiButton
+			<AuButton
 				v-if="!busy"
 				variant="ghost"
 				size="sm"
@@ -113,18 +109,18 @@ function onDrop(event: DragEvent) {
 				@click="input?.click()"
 			>
 				{{ t('migration.file.change') }}
-			</UiButton>
+			</AuButton>
 		</div>
 		<template v-else>
-			<UiIcon
+			<AuIcon
 				:icon="FileUp"
 				size="xl"
 				class="text-ink-faint"
 			/>
 			<div class="grid justify-items-center gap-1.5">
-				<UiButton @click="input?.click()">
+				<AuButton @click="input?.click()">
 					{{ t('migration.file.choose') }}
-				</UiButton>
+				</AuButton>
 				<p
 					v-if="hasFinePointer"
 					class="text-xs text-ink-faint"

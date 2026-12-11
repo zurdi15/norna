@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import NornaMark from '@/features/shell/NornaMark.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {useConfigStore} from '@/stores/config'
-import UiButton from '@/ui/UiButton.vue'
 import {SOURCE_CODE} from '@/urls'
 import {VERSION as frontendVersion} from '@/version.json'
 
@@ -95,12 +95,12 @@ const legal = computed(() => configStore.legal)
 			v-if="inModal"
 			#actions
 		>
-			<UiButton
+			<AuButton
 				variant="secondary"
 				@click="emit('close')"
 			>
 				{{ t('ui.close') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

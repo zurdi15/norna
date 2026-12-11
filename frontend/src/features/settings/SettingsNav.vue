@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {RouterLink, useRoute} from 'vue-router'
 import {ChevronRight, ExternalLink} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {useSettingsNav, type SettingsNavItem} from './settingsNav'
 
@@ -75,13 +74,13 @@ function isCurrent(item: SettingsNavItem, isActive: boolean): boolean {
 							)"
 							@click="navigate"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="item.icon"
 								:size="variant === 'aside' ? 'sm' : 'md'"
 								:class="variant === 'list' && item.tone !== 'danger' && 'text-ink-muted'"
 							/>
 							<span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
-							<UiIcon
+							<AuIcon
 								v-if="variant === 'list'"
 								:icon="ChevronRight"
 								size="sm"
@@ -110,7 +109,7 @@ function isCurrent(item: SettingsNavItem, isActive: boolean): boolean {
 						variant === 'aside' ? 'h-8 rounded-ctl px-2 text-sm hover:bg-surface-sunken' : 'h-12 px-4 text-md',
 					)"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="ExternalLink"
 						:size="variant === 'aside' ? 'sm' : 'md'"
 					/>

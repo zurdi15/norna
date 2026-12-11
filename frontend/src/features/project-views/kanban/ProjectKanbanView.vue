@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, cn, useBreakpoints} from 'audhumla'
 import {computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useEventListener, useResizeObserver, useScroll} from '@vueuse/core'
@@ -17,10 +18,6 @@ import {useTaskBoard} from '@/composables/useTaskBoard'
 import {getCollapsedBucketState, saveCollapsedBucketState, type CollapsedBuckets} from '@/helpers/saveCollapsedBucketState'
 import {success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import AddColumn from './AddColumn.vue'
@@ -230,20 +227,20 @@ const state = computed(() => {
 	>
 		<KanbanSkeleton v-if="state === 'loading'" />
 
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="state === 'error'"
 			:title="t('kanban.loadFailed')"
 			:description="t('kanban.loadFailedDescription')"
 			class="py-20"
 		>
 			<template #actions>
-				<UiButton @click="board.refetch()">
+				<AuButton @click="board.refetch()">
 					{{ t('agenda.retry') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="state === 'empty'"
 			:title="t('kanban.empty')"
 			:description="canEditBuckets ? t('kanban.emptyDescription') : t('kanban.emptyReadOnly')"
@@ -257,7 +254,7 @@ const state = computed(() => {
 					<AddColumn prominent />
 				</div>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 
 		<template v-else>
 			<ColumnChips

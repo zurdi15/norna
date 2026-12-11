@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuSectionHeading, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
@@ -16,13 +17,9 @@ import {useProjects} from '@/composables/useProjects'
 import {getHistory} from '@/modules/projectHistory'
 import {useAuthStore} from '@/stores/auth'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 import {isoWeek} from '@/modules/task/dueDate'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import {useShellStore} from '@/stores/shell'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
 
 // Receives no route props, but a fragment root must not inherit stray attributes.
 defineOptions({inheritAttrs: false})
@@ -91,7 +88,7 @@ const nothingAtAll = computed(() => groups.value.every(group => group.tasks.leng
 			</p>
 		</template>
 		<template #actions>
-			<UiButton
+			<AuButton
 				v-if="isMd"
 				variant="primary"
 				size="sm"
@@ -100,23 +97,23 @@ const nothingAtAll = computed(() => groups.value.every(group => group.tasks.leng
 				@click="shell.quickAddOpen = true"
 			>
 				{{ t('agenda.newTask') }}
-			</UiButton>
+			</AuButton>
 			<MobileRootActions />
 		</template>
 	</PageHeader>
 
 	<div class="pb-10">
 		<TaskListSkeleton v-if="agenda.isPending.value" />
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="agenda.isError.value"
 			:title="t('agenda.loadFailed')"
 		>
 			<template #actions>
-				<UiButton @click="agenda.refetch()">
+				<AuButton @click="agenda.refetch()">
 					{{ t('agenda.retry') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<template v-else>
 			<TaskList :groups="groups">
 				<template #group-empty="{group}">
@@ -135,7 +132,7 @@ const nothingAtAll = computed(() => groups.value.every(group => group.tasks.leng
 				v-if="recentProjects.length"
 				class="@container pt-6"
 			>
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t('agenda.recentProjects')"
 					class="px-4 pb-2 @xl:px-6"
 				/>

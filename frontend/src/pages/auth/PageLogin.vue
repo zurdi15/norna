@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuCheckbox, AuField, AuInput} from 'audhumla'
 import {computed, nextTick, onBeforeMount, ref} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -14,11 +15,6 @@ import {getErrorText} from '@/message'
 import {problemCode} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 const TOTP_REQUIRED = 1017
 
@@ -45,9 +41,9 @@ const emailConfirmed = ref(false)
 const usernameError = ref('')
 const passwordError = ref('')
 
-const usernameInput = ref<InstanceType<typeof UiInput> | null>(null)
+const usernameInput = ref<InstanceType<typeof AuInput> | null>(null)
 const passwordInput = ref<InstanceType<typeof PasswordInput> | null>(null)
-const totpInput = ref<InstanceType<typeof UiInput> | null>(null)
+const totpInput = ref<InstanceType<typeof AuInput> | null>(null)
 
 const needsTotp = computed(() => authStore.needsTotpPasscode)
 const loading = computed(() => authStore.isLoading)
@@ -112,18 +108,18 @@ async function submit() {
 		:description="needsTotp ? t('auth.login.totpDescription') : t('auth.login.description')"
 	>
 		<div class="grid gap-5">
-			<UiAlert
+			<AuAlert
 				v-if="emailConfirmed"
 				tone="success"
 			>
 				{{ t('auth.login.emailConfirmed') }}
-			</UiAlert>
-			<UiAlert
+			</AuAlert>
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
+			</AuAlert>
 
 			<form
 				v-if="passwordLogin"
@@ -132,11 +128,11 @@ async function submit() {
 				@submit.prevent="submit"
 			>
 				<template v-if="!needsTotp">
-					<UiField
+					<AuField
 						:label="ldapAuth && !localAuth ? t('auth.login.username') : t('auth.login.usernameOrEmail')"
 						:error="usernameError || undefined"
 					>
-						<UiInput
+						<AuInput
 							ref="usernameInput"
 							v-model="username"
 							name="username"
@@ -146,8 +142,8 @@ async function submit() {
 							required
 							autofocus
 						/>
-					</UiField>
-					<UiField
+					</AuField>
+					<AuField
 						:label="t('auth.password')"
 						:error="passwordError || undefined"
 					>
@@ -158,11 +154,11 @@ async function submit() {
 							autocomplete="current-password"
 							required
 						/>
-					</UiField>
+					</AuField>
 					<div class="flex items-center justify-between gap-3">
-						<UiCheckbox v-model="rememberMe">
+						<AuCheckbox v-model="rememberMe">
 							{{ t('auth.login.remember') }}
-						</UiCheckbox>
+						</AuCheckbox>
 						<RouterLink
 							v-if="localAuth"
 							:to="{name: 'user.password-reset.request'}"
@@ -172,11 +168,11 @@ async function submit() {
 						</RouterLink>
 					</div>
 				</template>
-				<UiField
+				<AuField
 					v-else
 					:label="t('auth.login.totpCode')"
 				>
-					<UiInput
+					<AuInput
 						ref="totpInput"
 						v-model="totpPasscode"
 						name="totp"
@@ -187,8 +183,8 @@ async function submit() {
 						class="font-mono tracking-[0.3em]"
 						autofocus
 					/>
-				</UiField>
-				<UiButton
+				</AuField>
+				<AuButton
 					type="submit"
 					variant="primary"
 					size="lg"
@@ -197,7 +193,7 @@ async function submit() {
 					:icon="LogIn"
 				>
 					{{ needsTotp ? t('auth.login.verify') : t('auth.login.submit') }}
-				</UiButton>
+				</AuButton>
 			</form>
 
 			<template v-if="providers.length && !needsTotp">
@@ -208,7 +204,7 @@ async function submit() {
 					<span class="thread" />{{ t('auth.or') }}<span class="thread" />
 				</div>
 				<div class="grid gap-2">
-					<UiButton
+					<AuButton
 						v-for="provider in providers"
 						:key="provider.key"
 						block
@@ -216,7 +212,7 @@ async function submit() {
 						@click="redirectToProvider(provider)"
 					>
 						{{ t('auth.login.withProvider', {provider: provider.name}) }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</template>
 

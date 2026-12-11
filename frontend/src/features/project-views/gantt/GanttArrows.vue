@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {useId} from 'vue'
 
 import {arrowPath, type GanttArrow} from '@/helpers/ganttRelationArrows'
-import {cn} from '@/ui/cn'
 
 /** Dependency arrows over the rows: blocking in the danger tone, precedes as a dashed thread. */
 defineProps<{

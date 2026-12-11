@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import {AuField, AuInput, AuSwitch, AuTextarea} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useConfigStore} from '@/stores/config'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
-import UiTextarea from '@/ui/UiTextarea.vue'
 
 export interface TeamFormValue {
 	name: string
@@ -48,26 +45,26 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('teams.nameLabel')"
 			:error="nameError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="model.name"
 				:disabled="disabled"
 				data-autofocus
 				autocomplete="off"
 				@blur="touched = true"
 			/>
-		</UiField>
-		<UiField :label="t('teams.description')">
-			<UiTextarea
+		</AuField>
+		<AuField :label="t('teams.description')">
+			<AuTextarea
 				v-model="model.description"
 				:disabled="disabled"
 				rows="2"
 			/>
-		</UiField>
+		</AuField>
 		<label
 			v-if="configStore.public_teams_enabled"
 			class="flex cursor-pointer items-start justify-between gap-4 text-base"
@@ -76,7 +73,7 @@ function submit() {
 				{{ t('teams.public') }}
 				<span class="text-sm text-ink-faint">{{ t('teams.publicHint') }}</span>
 			</span>
-			<UiSwitch
+			<AuSwitch
 				v-model="model.is_public"
 				:disabled="disabled"
 			/>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -10,9 +11,6 @@ import ShareTeams from '@/features/sharing/ShareTeams.vue'
 import ShareUsers from '@/features/sharing/ShareUsers.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** Who can open a project: people, teams and, when the server allows it, public links. */
 const props = withDefaults(defineProps<{
@@ -48,20 +46,20 @@ const canManage = computed(() => project.value.max_permission === PERMISSIONS.AD
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-6 w-32" />
-			<UiSkeleton class="h-10" />
-			<UiSkeleton class="h-10" />
+			<AuSkeleton class="h-6 w-32" />
+			<AuSkeleton class="h-10" />
+			<AuSkeleton class="h-10" />
 		</div>
 		<div
 			v-else
 			class="grid gap-7"
 		>
-			<UiAlert
+			<AuAlert
 				v-if="!canManage"
 				tone="info"
 			>
 				{{ t('projectShare.readOnly') }}
-			</UiAlert>
+			</AuAlert>
 			<ShareUsers
 				:project-id="projectId"
 				:project-title="project.title"
@@ -82,12 +80,12 @@ const canManage = computed(() => project.value.max_permission === PERMISSIONS.AD
 			v-if="inModal"
 			#actions
 		>
-			<UiButton
+			<AuButton
 				variant="secondary"
 				@click="emit('close')"
 			>
 				{{ t('ui.close') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

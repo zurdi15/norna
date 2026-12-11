@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuChip} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {RELATIVE_REMINDER_PRESETS} from '@/features/tasks/pickers/reminders'
 import {describeReminderPeriod} from '@/modules/task/describe'
 import type {QuickAddDefaultReminder} from '@/modules/settings/userSettings'
-import UiChip from '@/ui/UiChip.vue'
 
 /**
  * The reminders quick add gives a task that gets a due date: one toggle per usual
@@ -41,7 +41,7 @@ function toggle(seconds: number) {
 		:aria-label="label"
 		class="flex flex-wrap gap-1.5"
 	>
-		<UiChip
+		<AuChip
 			v-for="seconds in periods"
 			:key="seconds"
 			as="button"
@@ -50,6 +50,6 @@ function toggle(seconds: number) {
 			@click="toggle(seconds)"
 		>
 			{{ describeReminderPeriod(seconds, 'due_date', t, true) }}
-		</UiChip>
+		</AuChip>
 	</div>
 </template>

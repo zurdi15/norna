@@ -1,14 +1,11 @@
 <script setup lang="ts">
+import {AuButton, AuMenu, cn, useKeyboardInset} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import type {Editor} from '@tiptap/core'
 import {AtSign, Check, Image, Link, Plus, Table2, TextCursorInput} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import {useKeyboardInset} from '@/ui/composables/useKeyboardInset'
-import UiButton from '@/ui/UiButton.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {blockActions, headingActions, historyActions, insertActions, markActions, tableMenuEntries, type EditorAction} from './formatting'
 
@@ -72,7 +69,7 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 		@mousedown.prevent
 	>
 		<div class="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto overscroll-x-contain px-1.5 py-2">
-			<UiButton
+			<AuButton
 				v-if="editor.isActive('image')"
 				variant="ghost"
 				size="lg"
@@ -81,8 +78,8 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 				@click="emit('editAlt')"
 			>
 				{{ t('input.editor.altText') }}
-			</UiButton>
-			<UiMenu
+			</AuButton>
+			<AuMenu
 				v-if="editor.isActive('table')"
 				v-model:open="tableMenuOpen"
 				:items="tableItems"
@@ -91,16 +88,16 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 				side="top"
 			>
 				<template #trigger>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="lg"
 						:icon="Table2"
 						class="px-3"
 					>
 						{{ t('input.editor.table.title') }}
-					</UiButton>
+					</AuButton>
 				</template>
-			</UiMenu>
+			</AuMenu>
 			<UiIconButton
 				:icon="Plus"
 				:label="t('editor.insertBlock')"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuSectionHeading} from 'audhumla'
 import {provide, ref} from 'vue'
 
 import type {Label, User} from '@/client/generated'
@@ -6,7 +7,6 @@ import type {ProjectResponse} from '@/client/queries/projects'
 import {filterDataKey, useFilterConversion, type FilterData} from '@/features/filters/filterData'
 import FilterInput from '@/features/filters/FilterInput.vue'
 import TaskFilterButton, {type TaskFilterValue} from '@/features/filters/TaskFilterButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 // Dev-only section: the copy is sample content, not translated UI. It brings its own labels,
 // projects and people so it works without an account.
@@ -58,7 +58,7 @@ const panel = 'grid content-start gap-3 rounded-card border border-line bg-surfa
 
 <template>
 	<section class="grid gap-4">
-		<UiSectionHeading
+		<AuSectionHeading
 			title="Filtros"
 			caption="Consulta · autocompletado · botón"
 		/>

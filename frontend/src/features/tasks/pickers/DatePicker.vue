@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuChip, AuIcon, AuKbd, cn, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarX2, CornerDownRight, Sparkles} from '@lucide/vue'
@@ -11,13 +12,7 @@ import {buildDateShortcuts, type DateShortcut} from '@/helpers/time/dateShortcut
 import {defaultTimeOfDay, timeOfDayOf, withTimeOfDay, type TimeOfDay} from '@/helpers/time/timeOfDay'
 import {formatScheduleDate} from '@/modules/task/describe'
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiKbd from '@/ui/UiKbd.vue'
 
 import {formatDayHint} from './format'
 import {parseNaturalDate} from '@/modules/quickAddMagic/naturalDate'
@@ -182,7 +177,7 @@ const section = 'px-3 pointer-coarse:px-4'
 		:class="cn('flex flex-col focus:outline-none', props.class)"
 	>
 		<div :class="cn('flex items-center gap-2 border-b border-line', section)">
-			<UiIcon
+			<AuIcon
 				:icon="Sparkles"
 				class="text-ink-faint"
 			/>
@@ -222,14 +217,14 @@ const section = 'px-3 pointer-coarse:px-4'
 					:aria-label="t('pickers.date.apply', {date: formatScheduleDate(parsedDate, now, format)})"
 					@click="applyQuery"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="CornerDownRight"
 						class="text-accent"
 					/>
 					<span class="min-w-0 flex-1 truncate font-mono text-xs pointer-coarse:text-sm">
 						{{ formatScheduleDate(parsedDate, now, format) }}
 					</span>
-					<UiKbd
+					<AuKbd
 						shortcut="Enter"
 						class="hidden pointer-fine:inline-flex"
 					/>
@@ -255,7 +250,7 @@ const section = 'px-3 pointer-coarse:px-4'
 			)"
 			@keydown="onChipsKeydown"
 		>
-			<UiChip
+			<AuChip
 				v-for="shortcut in shortcuts"
 				:key="shortcut.key"
 				as="button"
@@ -269,7 +264,7 @@ const section = 'px-3 pointer-coarse:px-4'
 						isSameDay(shortcut.date, model) ? 'text-accent' : 'text-ink-faint',
 					)"
 				>{{ shortcut.hint }}</span>
-			</UiChip>
+			</AuChip>
 		</div>
 
 		<div :class="cn('pt-3', section)">
@@ -288,7 +283,7 @@ const section = 'px-3 pointer-coarse:px-4'
 		</div>
 
 		<div :class="cn('flex items-center gap-2 border-t border-line py-2', section)">
-			<UiButton
+			<AuButton
 				v-if="clearable && model"
 				variant="ghost"
 				size="sm"
@@ -297,8 +292,8 @@ const section = 'px-3 pointer-coarse:px-4'
 				@click="commit(null)"
 			>
 				{{ t('pickers.date.clear') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				size="sm"
 				:disabled="!clearable && !model"
@@ -306,7 +301,7 @@ const section = 'px-3 pointer-coarse:px-4'
 				@click="emit('select', model)"
 			>
 				{{ confirmLabel ?? t('pickers.date.done') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</div>
 </template>

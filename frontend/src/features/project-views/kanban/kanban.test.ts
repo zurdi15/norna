@@ -1,6 +1,6 @@
+import {type AuMenuEntry} from 'audhumla'
 import {describe, expect, it} from 'vitest'
 
-import type {UiMenuEntry} from '@/ui/menu'
 
 import {
 	bottomPosition,
@@ -128,13 +128,13 @@ describe('parseLimit', () => {
 })
 
 describe('withMoveEntry', () => {
-	const move: UiMenuEntry = {label: 'Move to…', onSelect: () => {}}
-	const open: UiMenuEntry = {label: 'Open', onSelect: () => {}}
-	const complete: UiMenuEntry = {label: 'Complete', onSelect: () => {}}
-	const remove: UiMenuEntry = {label: 'Delete', onSelect: () => {}}
+	const move: AuMenuEntry = {label: 'Move to…', onSelect: () => {}}
+	const open: AuMenuEntry = {label: 'Open', onSelect: () => {}}
+	const complete: AuMenuEntry = {label: 'Complete', onSelect: () => {}}
+	const remove: AuMenuEntry = {label: 'Delete', onSelect: () => {}}
 
 	it('goes at the end of the first block', () => {
-		const entries: UiMenuEntry[] = [open, complete, {type: 'separator'}, remove]
+		const entries: AuMenuEntry[] = [open, complete, {type: 'separator'}, remove]
 		expect(withMoveEntry(entries, move)).toEqual([open, complete, move, {type: 'separator'}, remove])
 	})
 

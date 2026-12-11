@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField} from 'audhumla'
 import {computed, ref} from 'vue'
 import {RouterLink, useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -10,9 +11,6 @@ import AuthLayout from '@/features/auth/AuthLayout.vue'
 import PasswordInput from '@/features/auth/PasswordInput.vue'
 import {validatePassword} from '@/helpers/validatePassword'
 import {getErrorText} from '@/message'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
 
 const {t} = useI18n()
 useTitle(() => t('auth.reset.title'))
@@ -59,10 +57,10 @@ async function submit() {
 		:description="done ? undefined : t('auth.reset.description')"
 	>
 		<template v-if="done">
-			<UiAlert tone="success">
+			<AuAlert tone="success">
 				{{ t('auth.reset.done') }}
-			</UiAlert>
-			<UiButton
+			</AuAlert>
+			<AuButton
 				:as="RouterLink"
 				:to="{name: 'user.login'}"
 				variant="primary"
@@ -71,7 +69,7 @@ async function submit() {
 				class="mt-5"
 			>
 				{{ t('auth.reset.backToLogin') }}
-			</UiButton>
+			</AuButton>
 		</template>
 		<form
 			v-else
@@ -79,13 +77,13 @@ async function submit() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiAlert
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
-			<UiField
+			</AuAlert>
+			<AuField
 				:label="t('auth.reset.newPassword')"
 				:hint="t('auth.register.passwordHint')"
 				:error="passwordError"
@@ -97,8 +95,8 @@ async function submit() {
 					autofocus
 					@blur="touched = true"
 				/>
-			</UiField>
-			<UiButton
+			</AuField>
+			<AuButton
 				type="submit"
 				variant="primary"
 				size="lg"
@@ -107,7 +105,7 @@ async function submit() {
 				:icon="KeyRound"
 			>
 				{{ t('auth.reset.save') }}
-			</UiButton>
+			</AuButton>
 		</form>
 	</AuthLayout>
 </template>

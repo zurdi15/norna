@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuField, AuIcon, AuSwitch} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -10,12 +11,7 @@ import {useProjects} from '@/composables/useProjects'
 import {useTitle} from '@/composables/useTitle'
 import ParentProjectPicker from '@/features/projects/ParentProjectPicker.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiField from '@/ui/UiField.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 /** Copies a project with its tasks and views, next to the original unless another parent is picked. */
 const props = withDefaults(defineProps<{
@@ -78,8 +74,8 @@ async function submit() {
 		<p class="text-base text-pretty text-ink-muted">
 			{{ t('projectSettings.duplicateDescription', {project: project.title}) }}
 		</p>
-		<UiField :label="t('projectSettings.duplicateParent')">
-			<UiAdaptivePopover
+		<AuField :label="t('projectSettings.duplicateParent')">
+			<AuAdaptivePopover
 				v-model:open="parentOpen"
 				:title="t('projectSettings.duplicateParent')"
 			>
@@ -101,7 +97,7 @@ async function submit() {
 							class="min-w-0 flex-1 truncate"
 							:class="!parent && 'text-ink-faint'"
 						>{{ parent?.title ?? t('projectSettings.noParent') }}</span>
-						<UiIcon
+						<AuIcon
 							:icon="ChevronsUpDown"
 							size="sm"
 							class="text-ink-faint"
@@ -112,27 +108,27 @@ async function submit() {
 					:model-value="parentId"
 					@select="id => { parentId = id; parentOpen = false }"
 				/>
-			</UiAdaptivePopover>
-		</UiField>
+			</AuAdaptivePopover>
+		</AuField>
 		<label class="flex cursor-pointer items-center justify-between gap-4 text-base">
 			{{ t('projectSettings.duplicateShares') }}
-			<UiSwitch v-model="withShares" />
+			<AuSwitch v-model="withShares" />
 		</label>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				:disabled="!isLoaded"
 				:loading="duplicate.isPending.value"
 				@click="submit"
 			>
 				{{ t('projectSettings.duplicate') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

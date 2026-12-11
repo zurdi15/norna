@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuEmptyState, AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -15,10 +16,6 @@ import ModalPage from '@/features/shell/ModalPage.vue'
 import {useProjectWebhooks, useWebhookEvents, type ListedWebhook} from '@/features/webhooks/useWebhooks'
 import WebhookTargets from '@/features/webhooks/WebhookTargets.vue'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** HTTP callbacks for a project: other services hear about its changes as they happen. */
 const props = withDefaults(defineProps<{
@@ -72,7 +69,7 @@ function removeWebhook(webhook: ListedWebhook) {
 		:title="t('projectView.menu.webhooks')"
 		:in-modal="inModal"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			v-if="!enabled"
 			:title="t('projectWebhooks.disabledTitle')"
 			:description="t('projectWebhooks.disabledDescription')"
@@ -83,9 +80,9 @@ function removeWebhook(webhook: ListedWebhook) {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-4 w-3/4" />
-			<UiSkeleton class="h-14" />
-			<UiSkeleton class="h-14" />
+			<AuSkeleton class="h-4 w-3/4" />
+			<AuSkeleton class="h-14" />
+			<AuSkeleton class="h-14" />
 		</div>
 		<div
 			v-else
@@ -94,12 +91,12 @@ function removeWebhook(webhook: ListedWebhook) {
 			<p class="text-base text-pretty text-ink-muted">
 				{{ t('projectWebhooks.description', {project: project.title}) }}
 			</p>
-			<UiAlert
+			<AuAlert
 				v-if="!canWrite"
 				tone="info"
 			>
 				{{ t('projectWebhooks.readOnly') }}
-			</UiAlert>
+			</AuAlert>
 			<!-- A secret typed for one project must not follow the user to another. -->
 			<WebhookTargets
 				:key="projectId"
@@ -119,12 +116,12 @@ function removeWebhook(webhook: ListedWebhook) {
 			v-if="inModal"
 			#actions
 		>
-			<UiButton
+			<AuButton
 				variant="secondary"
 				@click="emit('close')"
 			>
 				{{ t('ui.close') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

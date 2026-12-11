@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuIcon} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {FileArchive} from '@lucide/vue'
 
 import {dataExportFileName, type DataExport} from '@/client/queries/dataExport'
 import {getHumanSize} from '@/helpers/getHumanSize'
 import {formatDate, formatDateLong, formatDateShort} from '@/helpers/time/formatDate'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** The export ready to download: when it was made, its size and until when it stays. */
 defineProps<{
@@ -21,7 +21,7 @@ const {t} = useI18n()
 			class="grid size-9 shrink-0 place-items-center rounded-ctl bg-accent-subtle text-accent"
 			aria-hidden="true"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="FileArchive"
 				size="lg"
 			/>

@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuDialog} from 'audhumla'
 import {onBeforeUnmount, ref, shallowRef, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Cropper, Preview, type CropperResult} from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
 
 /**
  * Crops a picked image to a square before it becomes the avatar, with a round preview
@@ -68,7 +67,7 @@ async function save() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('settingsAccount.avatar.cropTitle')"
 		:description="t('settingsAccount.avatar.cropDescription')"
@@ -101,20 +100,20 @@ async function save() {
 			</div>
 		</div>
 		<template #footer>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="open = false"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				:disabled="!ready"
 				:loading="saving"
 				@click="save"
 			>
 				{{ t('settingsAccount.avatar.usePicture') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

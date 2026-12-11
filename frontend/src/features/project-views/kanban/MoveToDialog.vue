@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuDialog, AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check, CheckCheck} from '@lucide/vue'
 
 import type {Task} from '@/client/generated'
 import type {BoardBucket} from '@/client/queries/taskBoard'
-import {cn} from '@/ui/cn'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {bucketCountLabel, canDropInBucket, isDoneBucket} from './kanban'
 import {useKanbanBoard} from './useKanbanBoard'
@@ -46,7 +44,7 @@ function pick(option: typeof options.value[number]) {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('kanban.moveToTitle')"
 		:description="task?.title"
@@ -73,7 +71,7 @@ function pick(option: typeof options.value[number]) {
 					@click="pick(option)"
 				>
 					<span class="min-w-0 flex-1 truncate">{{ option.bucket.title }}</span>
-					<UiIcon
+					<AuIcon
 						v-if="option.done"
 						:icon="CheckCheck"
 						:label="t('kanban.doneColumn')"
@@ -86,7 +84,7 @@ function pick(option: typeof options.value[number]) {
 					>{{ t('kanban.full') }}</span>
 					<span class="min-w-8 text-end font-mono text-2xs text-ink-faint tabular-nums">{{ bucketCountLabel(option.bucket) }}</span>
 					<span class="grid w-5 place-items-center">
-						<UiIcon
+						<AuIcon
 							v-if="option.current"
 							:icon="Check"
 							class="text-accent"
@@ -95,5 +93,5 @@ function pick(option: typeof options.value[number]) {
 				</button>
 			</li>
 		</ul>
-	</UiDialog>
+	</AuDialog>
 </template>

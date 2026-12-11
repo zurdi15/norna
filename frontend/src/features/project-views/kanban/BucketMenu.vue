@@ -1,14 +1,12 @@
 <script setup lang="ts">
+import {AuMenu, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowDownToLine, CheckCheck, Ellipsis, FoldHorizontal, Gauge, Pencil, Trash2} from '@lucide/vue'
 
 import {createProjectViewUpdate, useUpdateProjectViewMutation} from '@/client/queries/projectViews'
 import {useDeleteBucketMutation, type BoardBucket} from '@/client/queries/taskBoard'
-import {confirm} from '@/ui/confirm'
-import type {UiMenuEntry} from '@/ui/menu'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import BucketLimitDialog from './BucketLimitDialog.vue'
 import {isDefaultBucket, isDoneBucket} from './kanban'
@@ -61,8 +59,8 @@ async function remove() {
 	}
 }
 
-const items = computed<UiMenuEntry[]>(() => {
-	const editable: UiMenuEntry[] = board.canEditBuckets.value
+const items = computed<AuMenuEntry[]>(() => {
+	const editable: AuMenuEntry[] = board.canEditBuckets.value
 		? [
 			{label: t('kanban.rename'), icon: Pencil, onSelect: () => emit('rename')},
 			{label: t('kanban.setLimit'), icon: Gauge, onSelect: () => limitOpen.value = true},
@@ -81,10 +79,10 @@ const items = computed<UiMenuEntry[]>(() => {
 			},
 		]
 		: []
-	const layout: UiMenuEntry[] = props.collapsible
+	const layout: AuMenuEntry[] = props.collapsible
 		? [{label: t('kanban.collapse'), icon: FoldHorizontal, onSelect: () => emit('collapse')}]
 		: []
-	const destructive: UiMenuEntry[] = board.canEditBuckets.value
+	const destructive: AuMenuEntry[] = board.canEditBuckets.value
 		? [{
 			label: t('misc.delete'),
 			icon: Trash2,
@@ -102,7 +100,7 @@ const items = computed<UiMenuEntry[]>(() => {
 
 <template>
 	<template v-if="items.length">
-		<UiMenu
+		<AuMenu
 			v-model:open="menuOpen"
 			:items="items"
 			:title="bucket.title ?? ''"
@@ -116,7 +114,7 @@ const items = computed<UiMenuEntry[]>(() => {
 					class="pointer-coarse:size-11"
 				/>
 			</template>
-		</UiMenu>
+		</AuMenu>
 		<BucketLimitDialog
 			v-model:open="limitOpen"
 			:bucket="bucket"

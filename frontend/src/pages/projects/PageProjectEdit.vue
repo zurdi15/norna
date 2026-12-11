@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSkeleton} from 'audhumla'
 import {ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -8,8 +9,6 @@ import {useProject} from '@/composables/useProject'
 import {useTitle} from '@/composables/useTitle'
 import ProjectForm, {type ProjectFormValue} from '@/features/projects/ProjectForm.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 const props = withDefaults(defineProps<{
 	projectId: number
@@ -86,18 +85,18 @@ async function submit() {
 			class="grid gap-4"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-24" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-24" />
 		</div>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="leave"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="project-edit"
 				variant="primary"
@@ -105,7 +104,7 @@ async function submit() {
 				:loading="update.isPending.value"
 			>
 				{{ t('projectSettings.save') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {AuEmptyState} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useOnline} from '@vueuse/core'
 
 import AuthLayout from '@/features/auth/AuthLayout.vue'
 import {useBaseStore} from '@/stores/base'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
 
 import ApiConfigForm from './ApiConfigForm.vue'
 import SplashScreen from './SplashScreen.vue'
@@ -21,7 +21,7 @@ const online = useOnline()
 		v-else-if="!baseStore.ready && !online"
 		class="grid min-h-dvh place-items-center px-4"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			:title="t('shell.offlineTitle')"
 			:description="t('shell.offlineDescription')"
 		/>

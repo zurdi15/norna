@@ -1,15 +1,10 @@
 <script setup lang="ts">
+import {AuField, AuInput, AuListbox, AuSelect, AuSwitch, cn} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef, watch, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {describeRepeatInterval, readRepeat, type RepeatSettings} from '@/modules/task/describe'
 import {REPEAT_TYPES, type IRepeatAfter, type IRepeatType} from '@/types/IRepeatAfter'
-import {cn} from '@/ui/cn'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiSelect from '@/ui/UiSelect.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import {
 	CUSTOM_REPEAT_UNITS,
@@ -135,7 +130,7 @@ const section = 'px-3 pointer-coarse:px-4'
 		ref="root"
 		:class="cn('flex flex-col', props.class)"
 	>
-		<UiListbox
+		<AuListbox
 			:model-value="selected"
 			:items="options"
 			:item-key="option => option.key"
@@ -150,12 +145,12 @@ const section = 'px-3 pointer-coarse:px-4'
 			:class="cn('flex items-center gap-2 border-t border-line py-3', section)"
 		>
 			<span class="text-sm text-ink-muted">{{ t('pickers.repeat.everyPrefix') }}</span>
-			<UiField
+			<AuField
 				:label="t('pickers.repeat.amount')"
 				hide-label
 				class="w-20 shrink-0"
 			>
-				<UiInput
+				<AuInput
 					v-model="amount"
 					type="number"
 					min="1"
@@ -163,17 +158,17 @@ const section = 'px-3 pointer-coarse:px-4'
 					data-repeat-amount
 					class="min-w-0 font-mono tabular-nums"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('pickers.repeat.unit')"
 				hide-label
 				class="min-w-0 flex-1"
 			>
-				<UiSelect
+				<AuSelect
 					v-model="unit"
 					:items="unitItems"
 				/>
-			</UiField>
+			</AuField>
 		</div>
 		<p
 			v-if="showMonthsHint"
@@ -192,7 +187,7 @@ const section = 'px-3 pointer-coarse:px-4'
 					{{ fromCompletion ? t('pickers.repeat.hintFromCompletion') : t('pickers.repeat.hintFromDate') }}
 				</span>
 			</span>
-			<UiSwitch
+			<AuSwitch
 				v-model="fromCompletion"
 				class="mt-0.5"
 			/>

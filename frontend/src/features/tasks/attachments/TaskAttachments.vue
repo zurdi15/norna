@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSpinner, confirm, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Camera, Paperclip} from '@lucide/vue'
@@ -13,10 +14,6 @@ import {
 import type {TaskDetail} from '@/client/queries/tasks'
 import {error} from '@/message'
 import {useConfigStore} from '@/stores/config'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import DetailSection from '../detail/DetailSection.vue'
 import AttachmentTile from './AttachmentTile.vue'
@@ -142,7 +139,7 @@ async function removeAttachment(attachment: TaskAttachment) {
 			v-if="editable"
 			#actions
 		>
-			<UiButton
+			<AuButton
 				v-if="!hasFinePointer"
 				variant="ghost"
 				size="sm"
@@ -151,8 +148,8 @@ async function removeAttachment(attachment: TaskAttachment) {
 				@click="cameraInput?.click()"
 			>
 				{{ t('taskDetail.attachments.camera') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon="Paperclip"
@@ -160,7 +157,7 @@ async function removeAttachment(attachment: TaskAttachment) {
 				@click="fileInput?.click()"
 			>
 				{{ t('taskDetail.attachments.upload') }}
-			</UiButton>
+			</AuButton>
 			<input
 				ref="fileInput"
 				type="file"
@@ -201,7 +198,7 @@ async function removeAttachment(attachment: TaskAttachment) {
 					<div
 						class="grid aspect-4/3 place-items-center rounded-ctl border border-dashed border-line-strong bg-surface-sunken"
 					>
-						<UiSpinner />
+						<AuSpinner />
 					</div>
 					<p class="mt-1 truncate text-xs text-ink-faint">
 						{{ name }}

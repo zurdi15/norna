@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
 
 import {timezonesQuery} from '@/client/queries/user'
-import UiListbox from '@/ui/UiListbox.vue'
 
 import PickerField from './PickerField.vue'
 import {timezoneLabel, timezoneOptions} from './timezones'
@@ -44,7 +44,7 @@ function pick(id: string, close: () => void) {
 		:placeholder="t('settingsAccount.general.chooseTimezone')"
 	>
 		<template #default="{close}">
-			<UiListbox
+			<AuListbox
 				:model-value="timezone"
 				:items="options"
 				:item-key="option => option.id"
@@ -58,7 +58,7 @@ function pick(id: string, close: () => void) {
 					<span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
 					<span class="shrink-0 font-mono text-2xs text-ink-faint tabular-nums">{{ item.offset }}</span>
 				</template>
-			</UiListbox>
+			</AuListbox>
 		</template>
 	</PickerField>
 </template>

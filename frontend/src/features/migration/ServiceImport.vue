@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuSkeleton, AuSpinner} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -14,10 +15,6 @@ import {
 } from '@/client/queries/migration'
 import {formatDateShort} from '@/helpers/time/formatDate'
 import {getErrorText} from '@/message'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import CredentialsImportForm from './CredentialsImportForm.vue'
 import FileImportForm from './FileImportForm.vue'
@@ -126,8 +123,8 @@ function again() {
 		class="grid gap-3"
 		aria-hidden="true"
 	>
-		<UiSkeleton class="h-4 w-3/4" />
-		<UiSkeleton class="h-36 rounded-card" />
+		<AuSkeleton class="h-4 w-3/4" />
+		<AuSkeleton class="h-36 rounded-card" />
 	</div>
 	<ImportStatusPanel
 		v-else-if="view === 'status' && status.data.value"
@@ -143,7 +140,7 @@ function again() {
 		"
 		role="status"
 	>
-		<UiSpinner class="text-accent" />
+		<AuSpinner class="text-accent" />
 		{{ t('migration.oauth.starting', {name: migrator.name}) }}
 	</div>
 	<section
@@ -159,21 +156,21 @@ function again() {
 			</p>
 		</div>
 		<div class="flex flex-wrap justify-end gap-2">
-			<UiButton
+			<AuButton
 				:as="RouterLink"
 				:to="{name: 'migrate.start'}"
 				variant="ghost"
 				class="max-md:flex-1"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				class="max-md:flex-1"
 				@click="againConfirmed = true"
 			>
 				{{ t('migration.again.confirm') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</section>
 	<div
@@ -183,19 +180,19 @@ function again() {
 		<p class="text-base text-pretty">
 			{{ t('migration.service.intro', {name: migrator.name}) }}
 		</p>
-		<UiAlert
+		<AuAlert
 			v-if="previous && phase === 'done'"
 			tone="warning"
 		>
 			{{ t('migration.again.description', {name: migrator.name, date: previousDate}) }}
-		</UiAlert>
-		<UiAlert
+		</AuAlert>
+		<AuAlert
 			v-else-if="previous && !startError"
 			tone="danger"
 		>
 			{{ t('migration.service.lastFailed', {date: previousDate}) }}
 			{{ t(failureKey(previous), {service: migrator.name, reason: previous.errorMessage}) }}
-		</UiAlert>
+		</AuAlert>
 		<OAuthImportForm
 			v-if="migrator.kind === 'oauth'"
 			:migrator="migrator"

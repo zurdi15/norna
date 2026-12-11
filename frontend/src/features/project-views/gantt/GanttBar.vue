@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {Task} from '@/client/generated'
 import type {GanttBarDateType, GanttDragMode} from '@/composables/useGanttBar'
 import {getTaskColor} from '@/modules/task/task'
-import {cn} from '@/ui/cn'
 
 /**
  * One task's bar on the timeline. A button: click or Enter opens the task; with editing

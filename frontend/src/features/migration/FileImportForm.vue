@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuAlert, AuButton} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Import} from '@lucide/vue'
 
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 import ImportFilePicker from './ImportFilePicker.vue'
 import type {Migrator} from './migrators'
@@ -45,14 +44,14 @@ function submit() {
 			v-model="file"
 			:accept="migrator.accept"
 		/>
-		<UiAlert
+		<AuAlert
 			v-if="error"
 			tone="danger"
 		>
 			{{ error }}
-		</UiAlert>
+		</AuAlert>
 		<div class="flex md:justify-end">
-			<UiButton
+			<AuButton
 				type="submit"
 				variant="primary"
 				:icon="Import"
@@ -61,7 +60,7 @@ function submit() {
 				class="max-md:w-full"
 			>
 				{{ t('migration.start') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</form>
 </template>

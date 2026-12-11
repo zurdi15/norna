@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuField, AuIcon, AuSelect} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useLocalStorage} from '@vueuse/core'
 import {ExternalLink} from '@lucide/vue'
 
-import UiField from '@/ui/UiField.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 import {MCP_HELP} from '@/urls'
 
 import CopyableValue from './CopyableValue.vue'
@@ -85,14 +83,14 @@ const steps = computed<Step[]>(() => {
 
 <template>
 	<div class="grid gap-4 border-t border-success/35 pt-4">
-		<UiField :label="t('settingsIntegrations.mcp.client')">
-			<UiSelect
+		<AuField :label="t('settingsIntegrations.mcp.client')">
+			<AuSelect
 				v-model="selection"
 				:items="clients"
 				:placeholder="t('settingsIntegrations.mcp.chooseClient')"
 				class="sm:w-72"
 			/>
-		</UiField>
+		</AuField>
 		<p
 			v-if="client === 'chatgpt'"
 			class="text-sm text-pretty text-ink-muted"
@@ -137,7 +135,7 @@ const steps = computed<Step[]>(() => {
 			class="inline-flex items-center gap-1 justify-self-start text-sm text-accent hover:underline"
 		>
 			{{ selected.value === 'other' ? t('settingsIntegrations.mcp.docs') : t('settingsIntegrations.mcp.clientHelp', {client: selected.label}) }}
-			<UiIcon
+			<AuIcon
 				:icon="ExternalLink"
 				size="xs"
 			/>

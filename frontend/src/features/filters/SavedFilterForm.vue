@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import {AuField, AuInput, AuSwitch, AuTextarea} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {SavedFilterDraft} from '@/client/queries/savedFilters'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
-import UiTextarea from '@/ui/UiTextarea.vue'
 
 import {useFilterConversion} from './filterData'
 import FilterInput from './FilterInput.vue'
@@ -71,43 +68,43 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('savedFilters.titleLabel')"
 			:error="titleError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="model.title"
 				data-autofocus
 				autocomplete="off"
 				@blur="touched = true"
 			/>
-		</UiField>
-		<UiField :label="t('savedFilters.query')">
+		</AuField>
+		<AuField :label="t('savedFilters.query')">
 			<FilterInput
 				ref="filterInput"
 				v-model="query"
 				:label="t('savedFilters.query')"
 				@submit="submit"
 			/>
-		</UiField>
+		</AuField>
 		<FilterSyntaxHelp @insert="token => filterInput?.insert(token)" />
 		<label class="flex cursor-pointer items-center justify-between gap-4 text-base">
 			{{ t('filters.showDone') }}
-			<UiSwitch v-model="showDone" />
+			<AuSwitch v-model="showDone" />
 		</label>
 		<label class="flex cursor-pointer items-start justify-between gap-4 text-base">
 			<span class="grid gap-0.5">
 				{{ t('filters.includeNulls') }}
 				<span class="text-sm text-ink-faint">{{ t('filters.includeNullsHint') }}</span>
 			</span>
-			<UiSwitch v-model="includeNulls" />
+			<AuSwitch v-model="includeNulls" />
 		</label>
-		<UiField :label="t('savedFilters.description')">
-			<UiTextarea
+		<AuField :label="t('savedFilters.description')">
+			<AuTextarea
 				v-model="model.description"
 				rows="2"
 			/>
-		</UiField>
+		</AuField>
 	</form>
 </template>

@@ -1,15 +1,11 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput, AuSegmented} from 'audhumla'
 import {computed, reactive, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Import} from '@lucide/vue'
 
 import type {MigrationCredentials} from '@/client/queries/migration'
 import PasswordInput from '@/features/auth/PasswordInput.vue'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
 
 import type {Migrator} from './migrators'
 
@@ -88,11 +84,11 @@ function submit() {
 		<p class="text-sm text-pretty text-ink-muted">
 			{{ t('migration.credentials.description', {name: migrator.name}) }}
 		</p>
-		<UiField
+		<AuField
 			:label="t('migration.credentials.url', {name: migrator.name})"
 			:error="errors.url"
 		>
-			<UiInput
+			<AuInput
 				v-model="fields.url"
 				type="url"
 				inputmode="url"
@@ -102,7 +98,7 @@ function submit() {
 				class="font-mono"
 				@input="errors.url = undefined"
 			/>
-		</UiField>
+		</AuField>
 		<div class="grid gap-1.5">
 			<p
 				class="text-sm font-medium"
@@ -110,14 +106,14 @@ function submit() {
 			>
 				{{ t('migration.credentials.method') }}
 			</p>
-			<UiSegmented
+			<AuSegmented
 				v-model="method"
 				:items="methods"
 				:label="t('migration.credentials.method')"
 				class="justify-self-start"
 			/>
 		</div>
-		<UiField
+		<AuField
 			v-if="method === 'token'"
 			:label="t('migration.credentials.apiKey')"
 			:hint="hint('apiKeyHint')"
@@ -130,21 +126,21 @@ function submit() {
 				class="font-mono"
 				@input="errors.token = undefined"
 			/>
-		</UiField>
+		</AuField>
 		<template v-else>
-			<UiField
+			<AuField
 				:label="t('migration.credentials.username')"
 				:error="errors.username"
 			>
-				<UiInput
+				<AuInput
 					v-model="fields.username"
 					autocomplete="off"
 					autocapitalize="none"
 					spellcheck="false"
 					@input="errors.username = undefined"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('migration.credentials.password')"
 				:hint="hint('passwordHint')"
 				:error="errors.password"
@@ -154,16 +150,16 @@ function submit() {
 					autocomplete="off"
 					@input="errors.password = undefined"
 				/>
-			</UiField>
+			</AuField>
 		</template>
-		<UiAlert
+		<AuAlert
 			v-if="error"
 			tone="danger"
 		>
 			{{ error }}
-		</UiAlert>
+		</AuAlert>
 		<div class="flex md:justify-end">
-			<UiButton
+			<AuButton
 				type="submit"
 				variant="primary"
 				:icon="Import"
@@ -171,7 +167,7 @@ function submit() {
 				class="max-md:w-full"
 			>
 				{{ t('migration.start') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</form>
 </template>

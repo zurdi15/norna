@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuAlert, AuInput, AuSelect} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {hasTitleColumn, type CsvAttribute, type CsvImportConfig} from '@/client/queries/migration'
 import SettingsRow from '@/features/settings/SettingsRow.vue'
 import SettingsSection from '@/features/settings/SettingsSection.vue'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 import {
 	columnExample,
@@ -91,19 +89,19 @@ function example(index: number): string {
 					:description="example(index)"
 					stack
 				>
-					<UiSelect
+					<AuSelect
 						:items="attributeItems"
 						:model-value="mapping.attribute"
 						@update:modelValue="attribute => setAttribute(index, attribute)"
 					/>
 				</SettingsRow>
 			</SettingsSection>
-			<UiAlert
+			<AuAlert
 				v-if="titleMissing"
 				tone="warning"
 			>
 				{{ t('migration.csv.columns.titleRequired') }}
-			</UiAlert>
+			</AuAlert>
 		</div>
 		<SettingsSection
 			:title="t('migration.csv.format.title')"
@@ -113,7 +111,7 @@ function example(index: number): string {
 				:label="t('migration.csv.format.delimiter')"
 				stack
 			>
-				<UiSelect
+				<AuSelect
 					:items="delimiterItems"
 					:model-value="config.delimiter"
 					:disabled="busy"
@@ -125,7 +123,7 @@ function example(index: number): string {
 				:description="t('migration.csv.format.dateFormatDescription')"
 				stack
 			>
-				<UiSelect
+				<AuSelect
 					:items="dateFormatItems"
 					:model-value="config.date_format"
 					class="font-mono"
@@ -137,7 +135,7 @@ function example(index: number): string {
 				:label="t('migration.csv.format.skipRows')"
 				:description="t('migration.csv.format.skipRowsDescription')"
 			>
-				<UiInput
+				<AuInput
 					:id="id"
 					v-model="skipRows"
 					:aria-describedby="describedBy"

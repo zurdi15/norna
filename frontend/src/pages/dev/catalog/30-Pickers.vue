@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuSectionHeading} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Bell, CalendarArrowUp, CalendarDays, Repeat} from '@lucide/vue'
@@ -12,9 +13,6 @@ import DatePicker from '@/features/tasks/pickers/DatePicker.vue'
 import ReminderEditor from '@/features/tasks/pickers/ReminderEditor.vue'
 import RepeatEditor from '@/features/tasks/pickers/RepeatEditor.vue'
 import {describeReminder, describeRepeat, formatScheduleDate} from '@/modules/task/describe'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 // Dev-only section: the copy is sample content, not translated UI.
 const {t, locale} = useI18n()
@@ -56,7 +54,7 @@ const row = 'grid items-center gap-1.5 sm:grid-cols-[8rem_1fr] sm:gap-3'
 
 <template>
 	<section class="grid gap-4">
-		<UiSectionHeading
+		<AuSectionHeading
 			title="Selectores de planificación"
 			caption="Fechas · recordatorios · repetición"
 		/>
@@ -64,56 +62,56 @@ const row = 'grid items-center gap-1.5 sm:grid-cols-[8rem_1fr] sm:gap-3'
 			<div class="grid content-start gap-3 rounded-card border border-line bg-surface p-4">
 				<div :class="row">
 					<span class="caption">Vencimiento</span>
-					<UiAdaptivePopover
+					<AuAdaptivePopover
 						v-model:open="dueOpen"
 						title="Fecha de vencimiento"
 						class="w-80"
 					>
 						<template #trigger>
-							<UiButton
+							<AuButton
 								:icon="CalendarDays"
 								class="justify-start font-mono text-sm"
 							>
 								{{ due ? formatScheduleDate(due, now, format) : 'Sin fecha' }}
-							</UiButton>
+							</AuButton>
 						</template>
 						<DatePicker
 							v-model="due"
 							@select="dueOpen = false"
 						/>
-					</UiAdaptivePopover>
+					</AuAdaptivePopover>
 				</div>
 
 				<div :class="row">
 					<span class="caption">Inicio</span>
-					<UiAdaptivePopover
+					<AuAdaptivePopover
 						v-model:open="startOpen"
 						title="Fecha de inicio"
 						class="w-80"
 					>
 						<template #trigger>
-							<UiButton
+							<AuButton
 								:icon="CalendarArrowUp"
 								class="justify-start font-mono text-sm"
 							>
 								{{ start ? formatScheduleDate(start, now, format) : 'Sin fecha' }}
-							</UiButton>
+							</AuButton>
 						</template>
 						<DatePicker
 							v-model="start"
 							@select="startOpen = false"
 						/>
-					</UiAdaptivePopover>
+					</AuAdaptivePopover>
 				</div>
 
 				<div :class="row">
 					<span class="caption">Recordatorios</span>
-					<UiAdaptivePopover
+					<AuAdaptivePopover
 						title="Recordatorios"
 						class="w-80"
 					>
 						<template #trigger>
-							<UiButton
+							<AuButton
 								:icon="Bell"
 								class="h-auto min-h-8.5 justify-start py-1.5 text-start whitespace-normal"
 							>
@@ -127,36 +125,36 @@ const row = 'grid items-center gap-1.5 sm:grid-cols-[8rem_1fr] sm:gap-3'
 										class="text-ink-faint"
 									>Sin recordatorios</span>
 								</span>
-							</UiButton>
+							</AuButton>
 						</template>
 						<ReminderEditor
 							v-model="reminders"
 							:due-date="due"
 							:start-date="start"
 						/>
-					</UiAdaptivePopover>
+					</AuAdaptivePopover>
 				</div>
 
 				<div :class="row">
 					<span class="caption">Repetir</span>
-					<UiAdaptivePopover
+					<AuAdaptivePopover
 						v-model:open="repeatOpen"
 						title="Repetir"
 						class="w-80"
 					>
 						<template #trigger>
-							<UiButton
+							<AuButton
 								:icon="Repeat"
 								class="justify-start"
 							>
 								{{ describeRepeat(repeat.repeat_after, repeat.repeat_mode, t) }}
-							</UiButton>
+							</AuButton>
 						</template>
 						<RepeatEditor
 							v-model="repeat"
 							@select="repeatOpen = false"
 						/>
-					</UiAdaptivePopover>
+					</AuAdaptivePopover>
 				</div>
 			</div>
 

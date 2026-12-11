@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuChip, AuEmptyState, AuSegmented} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
@@ -17,11 +18,6 @@ import {provideTaskSelection} from '@/features/tasks/selection'
 import TaskSelectionBar from '@/features/tasks/TaskSelectionBar.vue'
 import {startOfDay} from '@/helpers/time/dateMath'
 import {getTaskDate} from '@/modules/task/task'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import DatePicker from '@/features/tasks/pickers/DatePicker.vue'
 
 /**
@@ -159,35 +155,35 @@ const groups = computed<TaskListGroup[]>(() => {
 		</template>
 		<template #below>
 			<div class="flex scrollbar-none items-center gap-2 overflow-x-auto px-4 pb-3 lg:px-6">
-				<UiSegmented
+				<AuSegmented
 					:model-value="range"
 					:items="rangeItems"
 					:label="t('upcoming.range')"
 					class="shrink-0"
 					@update:modelValue="pickRange"
 				/>
-				<UiAdaptivePopover
+				<AuAdaptivePopover
 					v-model:open="untilOpen"
 					:title="t('upcoming.until')"
 					class="w-80"
 				>
 					<template #trigger>
-						<UiChip
+						<AuChip
 							as="button"
 							:pressed="range === 'custom'"
 							:icon="CalendarRange"
 							class="shrink-0"
 						>
 							{{ range === 'custom' && dateTo instanceof Date ? t('upcoming.untilDate', {date: dates.short(dateTo)}) : t('upcoming.until') }}
-						</UiChip>
+						</AuChip>
 					</template>
 					<DatePicker
 						v-model="until"
 						:clearable="false"
 						@select="pickUntil"
 					/>
-				</UiAdaptivePopover>
-				<UiChip
+				</AuAdaptivePopover>
+				<AuChip
 					as="button"
 					:pressed="showOverdue"
 					:icon="History"
@@ -195,8 +191,8 @@ const groups = computed<TaskListGroup[]>(() => {
 					@click="update({showOverdue: !showOverdue})"
 				>
 					{{ t('upcoming.showOverdue') }}
-				</UiChip>
-				<UiChip
+				</AuChip>
+				<AuChip
 					as="button"
 					:pressed="showNulls"
 					:icon="CalendarOff"
@@ -204,29 +200,29 @@ const groups = computed<TaskListGroup[]>(() => {
 					@click="update({showNulls: !showNulls})"
 				>
 					{{ t('upcoming.showUndated') }}
-				</UiChip>
+				</AuChip>
 			</div>
 		</template>
 	</PageHeader>
 
 	<div class="pb-10">
 		<TaskListSkeleton v-if="tasks.isPending.value" />
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="tasks.isError.value"
 			:title="t('agenda.loadFailed')"
 		>
 			<template #actions>
-				<UiButton @click="tasks.refetch()">
+				<AuButton @click="tasks.refetch()">
 					{{ t('agenda.retry') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<TaskList
 			v-else
 			:groups="groups"
 		>
 			<template #empty>
-				<UiEmptyState
+				<AuEmptyState
 					:title="t('upcoming.emptyTitle')"
 					:description="t('upcoming.emptyDescription')"
 				/>

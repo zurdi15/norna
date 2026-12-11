@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuIcon, AuProgress, AuSkeleton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useStorage} from '@vueuse/core'
@@ -19,13 +20,7 @@ import {formatDateSince} from '@/helpers/time/formatDate'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiProgress from '@/ui/UiProgress.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import FeaturedLabelChips from '@/features/tasks/FeaturedLabelChips.vue'
@@ -95,26 +90,26 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 			class="grid gap-2 px-6 pt-2"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 8"
 				:key="index"
 				class="h-8"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!list.tasks.value.length"
 			:title="filtering ? t('projectView.list.noMatches') : t('projectView.list.empty')"
 			:description="filtering ? t('projectView.list.noMatchesDescription') : undefined"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="filtering ? SearchX : Table2"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<div
 			v-else
 			class="overflow-x-auto overscroll-x-contain"
@@ -149,7 +144,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								@click="event => sortBy(column.sort!, event)"
 							>
 								{{ t(`projectView.table.column.${column.key}`) }}
-								<UiIcon
+								<AuIcon
 									v-if="list.sortByParam.value[column.sort] === 'asc' || list.sortByParam.value[column.sort] === 'desc'"
 									:icon="list.sortByParam.value[column.sort] === 'asc' ? ArrowUp : ArrowDown"
 									size="xs"
@@ -262,7 +257,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								v-else-if="column.key === 'percent_done' && task.percent_done"
 								class="inline-flex items-center gap-2"
 							>
-								<UiProgress
+								<AuProgress
 									:value="Math.round(task.percent_done * 100)"
 									class="w-14"
 								/>
@@ -288,7 +283,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								v-else-if="column.key === 'comments' && task.comment_count"
 								class="inline-flex items-center gap-1 font-mono text-2xs text-ink-faint"
 							>
-								<UiIcon
+								<AuIcon
 									:icon="MessageSquare"
 									size="xs"
 								/>{{ task.comment_count }}
@@ -304,7 +299,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 			:aria-label="t('projectView.table.pagination')"
 			class="flex items-center justify-center gap-2 pt-4"
 		>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon="ChevronLeft"
@@ -312,9 +307,9 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 				@click="list.currentPage.value--"
 			>
 				{{ t('projectView.table.previous') }}
-			</UiButton>
+			</AuButton>
 			<span class="font-mono text-2xs text-ink-faint tabular-nums">{{ list.currentPage.value }} / {{ list.totalPages.value }}</span>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon-end="ChevronRight"
@@ -322,7 +317,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 				@click="list.currentPage.value++"
 			>
 				{{ t('projectView.table.next') }}
-			</UiButton>
+			</AuButton>
 		</nav>
 	</div>
 </template>

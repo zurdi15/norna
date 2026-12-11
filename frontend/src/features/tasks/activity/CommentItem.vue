@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuMenu, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, Link, Pencil, Trash2} from '@lucide/vue'
@@ -12,10 +13,7 @@ import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {error, success} from '@/message'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import {confirm} from '@/ui/confirm'
-import type {UiMenuEntry} from '@/ui/menu'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import ReactionBar from './ReactionBar.vue'
 
@@ -81,7 +79,7 @@ async function copyLink() {
 	}
 }
 
-const menuItems = computed<UiMenuEntry[]>(() => [
+const menuItems = computed<AuMenuEntry[]>(() => [
 	...(isAuthor.value ? [
 		{label: t('taskDetail.comments.edit'), icon: Pencil, onSelect: startEditing},
 	] : []),
@@ -116,7 +114,7 @@ const menuItems = computed<UiMenuEntry[]>(() => [
 					v-if="edited"
 					class="shrink-0 font-mono text-2xs text-ink-faint"
 				>· {{ t('taskDetail.comments.edited') }}</span>
-				<UiMenu
+				<AuMenu
 					:items="menuItems"
 					:title="t('taskDetail.comments.actions')"
 				>
@@ -134,7 +132,7 @@ const menuItems = computed<UiMenuEntry[]>(() => [
 							"
 						/>
 					</template>
-				</UiMenu>
+				</AuMenu>
 			</header>
 			<TaskEditor
 				v-if="editing"

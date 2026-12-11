@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuChip, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ban, CircleCheck, KeyRound, Mail, ShieldCheck, ShieldOff, Trash2} from '@lucide/vue'
@@ -6,8 +7,6 @@ import {Ban, CircleCheck, KeyRound, Mail, ShieldCheck, ShieldOff, Trash2} from '
 import {USER_STATUS, type AdminUserWithId} from '@/client/queries/admin'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiChip from '@/ui/UiChip.vue'
 
 import AdminMenuRow from './AdminMenuRow.vue'
 import {isLocalAccount, statusBadge} from './userStatus'
@@ -37,7 +36,7 @@ const active = computed(() => (props.user.status ?? USER_STATUS.ACTIVE) === USER
 const local = computed(() => isLocalAccount(props.user))
 const created = computed(() => props.user.created ? dates.short(new Date(props.user.created)) : '')
 
-const items = computed<UiMenuEntry[]>(() => [
+const items = computed<AuMenuEntry[]>(() => [
 	...(local.value
 		? [
 			{label: t('admin.users.actions.setPassword'), icon: KeyRound, onSelect: () => emit('setPassword')},
@@ -70,22 +69,22 @@ const items = computed<UiMenuEntry[]>(() => [
 		<div class="min-w-0 flex-1">
 			<p class="flex min-w-0 items-center gap-2">
 				<span class="truncate text-base font-medium pointer-coarse:text-md">{{ user.name || user.username }}</span>
-				<UiChip
+				<AuChip
 					v-if="user.is_admin"
 					tone="accent"
 					size="sm"
 					class="shrink-0"
 				>
 					{{ t('admin.users.adminBadge') }}
-				</UiChip>
-				<UiChip
+				</AuChip>
+				<AuChip
 					v-if="badge"
 					:tone="badge.tone"
 					size="sm"
 					class="shrink-0"
 				>
 					{{ t(badge.key) }}
-				</UiChip>
+				</AuChip>
 				<span
 					v-if="isSelf"
 					class="shrink-0 text-xs text-ink-faint"

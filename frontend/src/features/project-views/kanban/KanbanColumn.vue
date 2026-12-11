@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner, cn, useBreakpoints} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef, watch, type ComponentPublicInstance} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {VueDraggable, type DraggableEvent} from 'vue-draggable-plus'
@@ -8,10 +9,6 @@ import {CheckCheck, UnfoldHorizontal} from '@lucide/vue'
 import type {Task} from '@/client/generated'
 import {positionForIndex, useRenameBucketMutation, type BoardBucket} from '@/client/queries/taskBoard'
 import {useBucketTasks} from '@/composables/useTaskBoard'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import AddCard from './AddCard.vue'
 import BucketMenu from './BucketMenu.vue'
@@ -228,7 +225,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 			"
 			@click="board.setCollapsed(bucket.id, false)"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="UnfoldHorizontal"
 				size="sm"
 				class="text-ink-faint"
@@ -272,7 +269,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 					>
 						{{ bucket.title }}
 					</h3>
-					<UiIcon
+					<AuIcon
 						v-if="isDone"
 						:icon="CheckCheck"
 						:label="t('kanban.doneColumnHint')"
@@ -368,7 +365,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 					"
 					@click="loadMore"
 				>
-					<UiSpinner v-if="isLoadingMore" />
+					<AuSpinner v-if="isLoadingMore" />
 					{{ t('kanban.loadMore') }}
 				</button>
 			</div>

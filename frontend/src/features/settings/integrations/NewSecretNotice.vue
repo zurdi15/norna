@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuButton, AuIcon} from 'audhumla'
 import {onBeforeUnmount, onMounted, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CircleCheck} from '@lucide/vue'
 
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import CopyableValue from './CopyableValue.vue'
 
@@ -65,7 +64,7 @@ onBeforeUnmount(stopReclaiming)
 		:aria-label="title"
 	>
 		<div class="flex items-start gap-2.5">
-			<UiIcon
+			<AuIcon
 				:icon="CircleCheck"
 				class="mt-0.5 text-success"
 			/>
@@ -85,9 +84,9 @@ onBeforeUnmount(stopReclaiming)
 		/>
 		<slot />
 		<div class="flex justify-end">
-			<UiButton @click="emit('done')">
+			<AuButton @click="emit('done')">
 				{{ t('settingsIntegrations.secret.done') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</section>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuIcon, confirm} from 'audhumla'
 import {computed, ref, shallowRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {VueDraggable} from 'vue-draggable-plus'
@@ -20,9 +21,6 @@ import ViewForm from '@/features/project-views/ViewForm.vue'
 import {VIEW_ICONS, viewTitle} from '@/features/project-views/viewKinds'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {calculateItemPosition} from '@/helpers/calculateItemPosition'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 /** The views of a project: their order, how each filters, and new ones. */
@@ -136,9 +134,9 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 						class="grid size-8 shrink-0 cursor-grab place-items-center text-ink-faint active:cursor-grabbing"
 						:aria-label="t('projectViews.reorder')"
 					>
-						<UiIcon :icon="GripVertical" />
+						<AuIcon :icon="GripVertical" />
 					</span>
-					<UiIcon
+					<AuIcon
 						v-if="view.view_kind"
 						:icon="VIEW_ICONS[view.view_kind]"
 						class="text-ink-muted"
@@ -175,20 +173,20 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 						@submit="save"
 					/>
 					<div class="flex justify-end gap-2">
-						<UiButton
+						<AuButton
 							variant="ghost"
 							@click="editingId = null"
 						>
 							{{ t('ui.cancel') }}
-						</UiButton>
-						<UiButton
+						</AuButton>
+						<AuButton
 							type="submit"
 							:form="`view-${view.id}`"
 							variant="primary"
 							:loading="saving"
 						>
 							{{ t('projectSettings.save') }}
-						</UiButton>
+						</AuButton>
 					</div>
 				</div>
 			</li>
@@ -205,23 +203,23 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 				@submit="save"
 			/>
 			<div class="flex justify-end gap-2">
-				<UiButton
+				<AuButton
 					variant="ghost"
 					@click="editingId = null"
 				>
 					{{ t('ui.cancel') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					type="submit"
 					form="view-new"
 					variant="primary"
 					:loading="saving"
 				>
 					{{ t('projectViews.create') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</div>
-		<UiButton
+		<AuButton
 			v-else
 			variant="ghost"
 			:icon="Plus"
@@ -229,6 +227,6 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 			@click="startCreate"
 		>
 			{{ t('projectViews.new') }}
-		</UiButton>
+		</AuButton>
 	</ModalPage>
 </template>

@@ -1,15 +1,11 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuIcon, AuSegmented, AuSeparator, cn} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarRange, Check, ChevronDown} from '@lucide/vue'
 
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSeparator from '@/ui/UiSeparator.vue'
 
 import {
 	GANTT_RANGE_PRESETS,
@@ -69,7 +65,7 @@ const calendarDay = computed<Date | null>({
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="t('projectView.gantt.range')"
 		class="w-80"
@@ -84,13 +80,13 @@ const calendarDay = computed<Date | null>({
 				)"
 				:aria-label="`${t('projectView.gantt.range')}: ${format.span({start: range.from, end: range.to})}`"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="CalendarRange"
 					size="sm"
 					class="text-ink-faint"
 				/>
 				<span class="truncate font-mono text-xs tabular-nums">{{ format.span({start: range.from, end: range.to}) }}</span>
-				<UiIcon
+				<AuIcon
 					:icon="ChevronDown"
 					size="xs"
 					class="text-ink-faint"
@@ -118,7 +114,7 @@ const calendarDay = computed<Date | null>({
 					@click="pickPreset(preset)"
 				>
 					{{ t(`projectView.gantt.presets.${preset}`) }}
-					<UiIcon
+					<AuIcon
 						v-if="activePreset === preset"
 						:icon="Check"
 						size="sm"
@@ -130,13 +126,13 @@ const calendarDay = computed<Date | null>({
 			<!-- Room for more view options where the menu is the only place for them (phones). -->
 			<slot />
 
-			<UiSeparator />
+			<AuSeparator />
 
 			<div class="grid gap-2 px-1">
 				<p class="px-1 pt-1 caption">
 					{{ t('projectView.gantt.custom') }}
 				</p>
-				<UiSegmented
+				<AuSegmented
 					v-model="edge"
 					:items="edges"
 					:label="t('projectView.gantt.custom')"
@@ -149,5 +145,5 @@ const calendarDay = computed<Date | null>({
 				/>
 			</div>
 		</div>
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

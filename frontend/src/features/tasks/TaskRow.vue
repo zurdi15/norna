@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuMenu, cn, useBreakpoints} from 'audhumla'
 import {computed, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {
@@ -20,14 +21,10 @@ import {getChecklistStatistics} from '@/helpers/checklistFromText'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
 import {useSwipeAction} from '@/ui/composables/useSwipeAction'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiContextMenu from '@/ui/UiContextMenu.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import PriorityMark from './PriorityMark.vue'
 import TaskCheck from './TaskCheck.vue'
@@ -154,7 +151,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 						: ['justify-end', swipe.armed.value ? 'bg-accent text-on-accent' : 'bg-accent-subtle text-accent'],
 				)"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="swipe.direction.value === 'left' ? Ellipsis : done ? RotateCcw : Check"
 					:stroke="2.5"
 					size="lg"
@@ -228,7 +225,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:done="done"
 							class="@xl:order-last @xl:min-w-20 @xl:justify-end"
 						/>
-						<UiIcon
+						<AuIcon
 							v-if="repeats"
 							:icon="Repeat"
 							:label="t('tasks.row.repeats')"
@@ -255,7 +252,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:class="countClass"
 							:title="t('tasks.row.subtasks', {done: subtasksDone, total: subtasks.length})"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="ListTree"
 								size="xs"
 							/>{{ subtasksDone }}/{{ subtasks.length }}
@@ -265,7 +262,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:class="countClass"
 							:title="t('tasks.row.checklist', {done: checklist.checked, total: checklist.total})"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="ListChecks"
 								size="xs"
 							/>{{ checklist.checked }}/{{ checklist.total }}
@@ -275,7 +272,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:class="countClass"
 							:title="t('tasks.row.comments', comments)"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="MessageSquare"
 								size="xs"
 							/>{{ comments }}
@@ -285,7 +282,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:class="countClass"
 							:title="t('tasks.row.attachments', attachments)"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="Paperclip"
 								size="xs"
 							/>{{ attachments }}
@@ -312,7 +309,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				/>
 
 				<!-- Pointer screens get the menu on hover too, not only on right click. -->
-				<UiMenu
+				<AuMenu
 					v-if="hasFinePointer"
 					:items="menuItems"
 					:title="task.title ?? ''"
@@ -330,7 +327,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							"
 						/>
 					</template>
-				</UiMenu>
+				</AuMenu>
 			</div>
 		</div>
 	</UiContextMenu>

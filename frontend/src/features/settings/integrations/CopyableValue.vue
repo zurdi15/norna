@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check, Copy} from '@lucide/vue'
 
 import {useCopyFeedback} from '@/composables/useCopyToClipboard'
-import {cn} from '@/ui/cn'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**

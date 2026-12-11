@@ -1,14 +1,11 @@
 <script setup lang="ts">
+import {AuButton, AuField, AuInput, AuSelect} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {createLinkShareDraft} from '@/client/queries/linkShares'
 import {normalizeSharePermission} from '@/client/queries/projectShares'
 import type {Permission} from '@/constants/permissions'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 import {usePermissions} from './permissions'
 
@@ -48,52 +45,52 @@ const password = computed({
 		class="grid gap-4 rounded-card border border-line bg-surface-sunken p-4"
 		@submit.prevent="emit('submit')"
 	>
-		<UiField
+		<AuField
 			:label="t('projectShare.links.permission')"
 			:hint="t('projectShare.links.permissionHint')"
 		>
-			<UiSelect
+			<AuSelect
 				v-model="permission"
 				:items="permissions.options.value"
 			/>
-		</UiField>
+		</AuField>
 		<div class="grid gap-4 sm:grid-cols-2">
-			<UiField
+			<AuField
 				:label="t('projectShare.links.name')"
 				:hint="t('projectShare.links.nameHint')"
 			>
-				<UiInput
+				<AuInput
 					v-model="name"
 					data-autofocus
 					autocomplete="off"
 					:placeholder="t('projectShare.links.namePlaceholder')"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('projectShare.links.password')"
 				:hint="t('projectShare.links.passwordHint')"
 			>
-				<UiInput
+				<AuInput
 					v-model="password"
 					type="password"
 					autocomplete="new-password"
 				/>
-			</UiField>
+			</AuField>
 		</div>
 		<div class="flex flex-wrap items-center justify-end gap-2">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="emit('cancel')"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				variant="primary"
 				:loading="loading"
 			>
 				{{ t('projectShare.links.create') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</form>
 </template>

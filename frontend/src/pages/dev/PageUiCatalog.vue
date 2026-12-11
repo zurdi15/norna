@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuAvatar, AuAvatarStack, AuButton, AuCheckbox, AuChip, AuDialog, AuEmptyState, AuField, AuInput, AuKbd, AuListbox, AuMenu, AuProgress, AuProgressRing, AuSectionHeading, AuSegmented, AuSelect, AuSkeleton, AuSpinner, AuSwitch, AuTabs, AuTextarea, type AuMenuEntry} from 'audhumla'
 import {computed, ref, watch, type Component} from 'vue'
 import {toast} from 'vue-sonner'
 import {
@@ -21,34 +22,10 @@ import {
 } from '@lucide/vue'
 
 import NornaMark from '@/features/shell/NornaMark.vue'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiAvatar from '@/ui/UiAvatar.vue'
-import UiAvatarStack from '@/ui/UiAvatarStack.vue'
-import UiButton from '@/ui/UiButton.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiColorSwatches from '@/ui/UiColorSwatches.vue'
 import UiContextMenu from '@/ui/UiContextMenu.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiField from '@/ui/UiField.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiKbd from '@/ui/UiKbd.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiMenu from '@/ui/UiMenu.vue'
-import UiProgress from '@/ui/UiProgress.vue'
-import UiProgressRing from '@/ui/UiProgressRing.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSelect from '@/ui/UiSelect.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
-import UiTabs from '@/ui/UiTabs.vue'
-import UiTextarea from '@/ui/UiTextarea.vue'
 
 // Feature sections live next to this page, one file each, so they can grow without touching it.
 const featureSections = Object.entries(import.meta.glob<{default: Component}>('./catalog/*.vue', {eager: true}))
@@ -119,7 +96,7 @@ const priorities = [
 ]
 const priorityOpen = ref(false)
 
-const menuItems: UiMenuEntry[] = [
+const menuItems: AuMenuEntry[] = [
 	{label: 'Duplicar', icon: Copy, shortcut: 'Mod+KeyD', onSelect: () => toast.success('Tarea duplicada')},
 	{label: 'Mover a…', icon: ArrowRightLeft, shortcut: 'KeyM', onSelect: () => toast('Mover a…')},
 	{label: 'Copiar enlace', icon: Link2, onSelect: () => toast.success('Enlace copiado')},
@@ -153,7 +130,7 @@ function simulateSave() {
 				</p>
 				<span class="font-mono text-2xs text-ink-faint">src/ui</span>
 				<span class="flex-1" />
-				<UiSegmented
+				<AuSegmented
 					v-model="theme"
 					label="Tema"
 					size="sm"
@@ -168,47 +145,48 @@ function simulateSave() {
 
 		<main class="mx-auto grid max-w-5xl gap-10 px-4 py-8 pb-safe">
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Botones"
 					caption="Acciones"
 				/>
 				<div class="flex flex-wrap items-center gap-2">
-					<UiButton
+					<AuButton
 						variant="primary"
 						:icon="Plus"
 						shortcut="Enter"
 					>
 						Crear tarea
-					</UiButton>
-					<UiButton>Cancelar</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton>Cancelar</AuButton>
+					<AuButton
 						variant="ghost"
 						:icon="ListFilter"
 					>
 						Filtrar
-					</UiButton>
-					<UiButton
-						variant="danger"
+					</AuButton>
+					<AuButton
+						variant="secondary"
+						tone="danger"
 						:icon="Trash2"
 					>
 						Borrar
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="primary"
 						:loading="loading"
 						@click="simulateSave"
 					>
 						Guardar
-					</UiButton>
-					<UiButton size="sm">
+					</AuButton>
+					<AuButton size="sm">
 						Pequeño
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="primary"
 						size="lg"
 					>
 						Grande · 44px
-					</UiButton>
+					</AuButton>
 					<UiIconButton
 						:icon="Star"
 						label="Marcar como favorita"
@@ -223,69 +201,69 @@ function simulateSave() {
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Campos"
 					caption="Formularios"
 				/>
 				<div class="grid gap-4 md:grid-cols-2">
-					<UiField
+					<AuField
 						label="Título"
 						hint="Admite la sintaxis mágica del quick add."
 					>
-						<UiInput
+						<AuInput
 							v-model="title"
 							placeholder="¿Qué hay que hacer?"
 						/>
-					</UiField>
-					<UiField
+					</AuField>
+					<AuField
 						label="Proyecto"
 						required
 					>
-						<UiSelect
+						<AuSelect
 							v-model="project"
 							:items="projects"
 							placeholder="Elige un proyecto"
 						/>
-					</UiField>
-					<UiField
+					</AuField>
+					<AuField
 						label="Correo"
 						error="Escribe una dirección con @."
 					>
-						<UiInput
+						<AuInput
 							model-value="zurdi.example"
 							type="email"
 						/>
-					</UiField>
-					<UiField label="Buscar">
-						<UiInput placeholder="Buscar tareas…">
+					</AuField>
+					<AuField label="Buscar">
+						<AuInput placeholder="Buscar tareas…">
 							<template #trailing>
-								<UiKbd shortcut="Mod+KeyK" />
+								<AuKbd shortcut="Mod+KeyK" />
 							</template>
-						</UiInput>
-					</UiField>
-					<UiField
+						</AuInput>
+					</AuField>
+					<AuField
 						label="Notas"
 						class="md:col-span-2"
 					>
-						<UiTextarea v-model="notes" />
-					</UiField>
+						<AuTextarea v-model="notes" />
+					</AuField>
 				</div>
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Selección"
 					caption="Controles"
 				/>
 				<div class="flex flex-wrap items-center gap-6">
-					<UiCheckbox v-model="agree">
+					<AuCheckbox v-model="agree">
 						Todas las subtareas
-					</UiCheckbox>
+					</AuCheckbox>
 					<label class="flex items-center gap-2.5">
-						<UiSwitch v-model="emailReminders" />
+						<AuSwitch v-model="emailReminders" />
 						Recordatorios por email
 					</label>
-					<UiSegmented
+					<AuSegmented
 						v-model="view"
 						label="Vista"
 						:items="[
@@ -299,7 +277,7 @@ function simulateSave() {
 					v-model="color"
 					label="Color de la etiqueta"
 				/>
-				<UiTabs
+				<AuTabs
 					v-model="tab"
 					label="Actividad de la tarea"
 					:tabs="[
@@ -311,13 +289,13 @@ function simulateSave() {
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Chips y personas"
 					caption="Metadatos"
 					:count="pickedLabels.length"
 				/>
 				<div class="flex flex-wrap items-center gap-2">
-					<UiChip
+					<AuChip
 						v-for="label in pickedLabels"
 						:key="label.id"
 						:color="label.hex"
@@ -326,65 +304,65 @@ function simulateSave() {
 						@remove="selectedLabels = selectedLabels.filter(id => id !== label.id)"
 					>
 						{{ label.title }}
-					</UiChip>
-					<UiChip
+					</AuChip>
+					<AuChip
 						as="button"
 						:icon="ListFilter"
 						:pressed="view === 'kanban'"
 						@click="view = view === 'kanban' ? 'list' : 'kanban'"
 					>
 						Filtro pulsable
-					</UiChip>
-					<UiChip tone="success">
+					</AuChip>
+					<AuChip tone="success">
 						Hecha
-					</UiChip>
-					<UiChip tone="warning">
+					</AuChip>
+					<AuChip tone="warning">
 						Urgente
-					</UiChip>
-					<UiChip tone="danger">
+					</AuChip>
+					<AuChip tone="danger">
 						Vencida
-					</UiChip>
+					</AuChip>
 				</div>
 				<div class="flex flex-wrap items-center gap-6">
-					<UiAvatar
+					<AuAvatar
 						name="zurdi"
 						size="lg"
 					/>
-					<UiAvatarStack :people="people" />
-					<UiProgressRing
+					<AuAvatarStack :people="people" />
+					<AuProgressRing
 						:value="2"
 						:max="3"
 						label="2 de 3 subtareas"
 						class="size-6"
 					/>
 					<div class="grid w-48 gap-1">
-						<UiProgress
+						<AuProgress
 							:value="60"
 							label="Progreso"
 						/>
 						<span class="font-mono text-2xs text-ink-faint">60%</span>
 					</div>
-					<UiSpinner label="Cargando" />
+					<AuSpinner label="Cargando" />
 					<div class="grid w-40 gap-2">
-						<UiSkeleton class="w-3/4" />
-						<UiSkeleton class="w-1/2" />
+						<AuSkeleton class="w-3/4" />
+						<AuSkeleton class="w-1/2" />
 					</div>
 				</div>
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Superposiciones"
 					caption="Popover o sheet según el ancho"
 				/>
 				<div class="flex flex-wrap items-center gap-2">
-					<UiAdaptivePopover title="Etiquetas">
+					<AuAdaptivePopover title="Etiquetas">
 						<template #trigger>
-							<UiButton :icon="Tag">
+							<AuButton :icon="Tag">
 								Etiquetas
-							</UiButton>
+							</AuButton>
 						</template>
-						<UiListbox
+						<AuListbox
 							v-model="selectedLabels"
 							:items="labels"
 							:item-key="label => label.id"
@@ -401,19 +379,19 @@ function simulateSave() {
 								/>
 								<span class="min-w-0 flex-1 truncate">{{ item.title }}</span>
 							</template>
-						</UiListbox>
-					</UiAdaptivePopover>
+						</AuListbox>
+					</AuAdaptivePopover>
 
-					<UiAdaptivePopover
+					<AuAdaptivePopover
 						v-model:open="priorityOpen"
 						title="Prioridad"
 					>
 						<template #trigger>
-							<UiButton :icon="Flag">
+							<AuButton :icon="Flag">
 								{{ priorities.find(p => p.id === priority)?.title }}
-							</UiButton>
+							</AuButton>
 						</template>
-						<UiListbox
+						<AuListbox
 							v-model="priority"
 							:items="priorities"
 							:item-key="p => p.id"
@@ -422,9 +400,9 @@ function simulateSave() {
 							label="Prioridad"
 							@select="priorityOpen = false"
 						/>
-					</UiAdaptivePopover>
+					</AuAdaptivePopover>
 
-					<UiMenu
+					<AuMenu
 						title="Acciones de la tarea"
 						:items="menuItems"
 					>
@@ -435,45 +413,45 @@ function simulateSave() {
 								variant="secondary"
 							/>
 						</template>
-					</UiMenu>
+					</AuMenu>
 
-					<UiDialog
+					<AuDialog
 						v-model:open="dialogOpen"
 						title="Nuevo proyecto"
 						description="Los proyectos agrupan tareas y vistas."
 					>
 						<template #trigger>
-							<UiButton variant="primary">
+							<AuButton variant="primary">
 								Abrir diálogo
-							</UiButton>
+							</AuButton>
 						</template>
 						<div class="grid gap-4">
-							<UiField label="Nombre">
-								<UiInput placeholder="Viaje a Noruega" />
-							</UiField>
-							<UiField label="Color">
+							<AuField label="Nombre">
+								<AuInput placeholder="Viaje a Noruega" />
+							</AuField>
+							<AuField label="Color">
 								<UiColorSwatches
 									v-model="color"
 									label="Color del proyecto"
 								/>
-							</UiField>
+							</AuField>
 						</div>
 						<template #footer="{close}">
-							<UiButton @click="close">
+							<AuButton @click="close">
 								Cancelar
-							</UiButton>
-							<UiButton
+							</AuButton>
+							<AuButton
 								variant="primary"
 								@click="close"
 							>
 								Crear proyecto
-							</UiButton>
+							</AuButton>
 						</template>
-					</UiDialog>
+					</AuDialog>
 
-					<UiButton @click="toast.error('No se pudo guardar la tarea. Comprueba la conexión.')">
+					<AuButton @click="toast.error('No se pudo guardar la tarea. Comprueba la conexión.')">
 						Aviso de error
-					</UiButton>
+					</AuButton>
 				</div>
 
 				<UiContextMenu
@@ -490,28 +468,29 @@ function simulateSave() {
 					</div>
 				</UiContextMenu>
 
-				<UiDialog
+				<AuDialog
 					v-model:open="confirmOpen"
 					title="¿Borrar la tarea?"
 					description="Se borrará con sus comentarios y adjuntos. No se puede deshacer."
 					size="sm"
 				>
 					<template #footer="{close}">
-						<UiButton @click="close">
+						<AuButton @click="close">
 							Cancelar
-						</UiButton>
-						<UiButton
-							variant="danger"
+						</AuButton>
+						<AuButton
+							variant="secondary"
+							tone="danger"
 							@click="close(); toast.success('Tarea borrada')"
 						>
 							Borrar
-						</UiButton>
+						</AuButton>
 					</template>
-				</UiDialog>
+				</AuDialog>
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Calendario"
 					caption="Fechas"
 				/>
@@ -524,24 +503,24 @@ function simulateSave() {
 			</section>
 
 			<section class="grid gap-4">
-				<UiSectionHeading
+				<AuSectionHeading
 					title="Estado vacío"
 					caption="Skuld · lo que será"
 				/>
-				<UiEmptyState
+				<AuEmptyState
 					title="Nada pendiente para esta semana"
 					description="Las tareas con fecha en los próximos siete días aparecerán aquí."
 					class="rounded-card border border-line bg-surface"
 				>
 					<template #actions>
-						<UiButton
+						<AuButton
 							variant="primary"
 							:icon="Plus"
 						>
 							Nueva tarea
-						</UiButton>
+						</AuButton>
 					</template>
-				</UiEmptyState>
+				</AuEmptyState>
 			</section>
 
 			<component

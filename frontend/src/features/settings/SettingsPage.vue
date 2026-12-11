@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {useBreakpoints} from 'audhumla'
 import type {RouteLocationRaw} from 'vue-router'
 
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useTitle} from '@/composables/useTitle'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
 
 /**
  * The frame of one settings section. Wide screens show it beside the settings

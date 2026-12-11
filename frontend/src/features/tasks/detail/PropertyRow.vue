@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuIcon} from 'audhumla'
 import {useId, type Component, type HTMLAttributes} from 'vue'
 
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /**
  * One property of a task, Notion style: icon and name on the left, the value on the
@@ -36,13 +35,13 @@ const valueId = useId()
 			:id="labelId"
 			class="flex min-w-0 items-center gap-2 text-sm text-ink-faint"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="icon"
 				size="sm"
 			/>
 			<span class="truncate">{{ label }}</span>
 		</span>
-		<UiAdaptivePopover
+		<AuAdaptivePopover
 			v-if="editable"
 			v-model:open="open"
 			:title="label"
@@ -75,7 +74,7 @@ const valueId = useId()
 					:close="close"
 				/>
 			</template>
-		</UiAdaptivePopover>
+		</AuAdaptivePopover>
 		<span
 			v-else
 			:id="valueId"

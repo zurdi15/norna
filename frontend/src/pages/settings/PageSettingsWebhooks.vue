@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuEmptyState, AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -13,8 +14,6 @@ import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {useUserWebhookEvents, useUserWebhooks, type ListedWebhook} from '@/features/webhooks/useWebhooks'
 import WebhookTargets from '@/features/webhooks/WebhookTargets.vue'
 import {useConfigStore} from '@/stores/config'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** The user's own webhooks: a POST request for their reminders and overdue tasks, from every project. */
 defineOptions({inheritAttrs: false})
@@ -49,7 +48,7 @@ function saveEvents(webhook: ListedWebhook, selected: string[]) {
 		:title="t('settings.nav.webhooks')"
 		:description="t('settingsIntegrations.webhooks.description')"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			v-if="!enabled"
 			:title="t('projectWebhooks.disabledTitle')"
 			:description="t('projectWebhooks.disabledDescription')"
@@ -60,8 +59,8 @@ function saveEvents(webhook: ListedWebhook, selected: string[]) {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-14" />
-			<UiSkeleton class="h-14" />
+			<AuSkeleton class="h-14" />
+			<AuSkeleton class="h-14" />
 		</div>
 		<LoadFailedAlert
 			v-else-if="list.isError.value"

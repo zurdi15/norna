@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuChip, AuField, AuInput} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {ApiTokenDraft, TokenPermissions} from '@/client/queries/apiTokens'
 import {addDays} from '@/helpers/time/dateMath'
-import UiChip from '@/ui/UiChip.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import {formatDay, neverExpires} from './format'
 import {countPermissions, mergePermissions, restrictToRoutes, type TokenPreset} from './tokenPermissions'
@@ -89,19 +87,19 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('settingsIntegrations.tokens.name')"
 			:hint="t('settingsIntegrations.tokens.nameHint')"
 			:error="titleError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="title"
 				autocomplete="off"
 				maxlength="250"
 				:placeholder="t('settingsIntegrations.tokens.namePlaceholder')"
 			/>
-		</UiField>
+		</AuField>
 		<fieldset class="grid gap-1.5">
 			<legend class="mb-1.5 text-sm font-medium text-ink">
 				{{ t('settingsIntegrations.tokens.expiry.label') }}
@@ -147,12 +145,12 @@ function submit() {
 					v-for="scope in fixedScopes"
 					:key="scope"
 				>
-					<UiChip
+					<AuChip
 						size="sm"
 						class="font-mono"
 					>
 						{{ scope }}
-					</UiChip>
+					</AuChip>
 				</li>
 			</ul>
 			<TokenPermissionsPicker

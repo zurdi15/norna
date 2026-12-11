@@ -1,9 +1,8 @@
 <script setup lang="ts" generic="T">
+import {cn, useListNavigation} from 'audhumla'
 import {onBeforeUnmount, toRef, watch, type HTMLAttributes} from 'vue'
 import type {Editor} from '@tiptap/core'
 
-import {cn} from '@/ui/cn'
-import {useListNavigation} from '@/ui/composables/useListNavigation'
 
 import {nextSuggestionListId} from './suggestionRenderer'
 

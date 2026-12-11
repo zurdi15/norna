@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed} from 'vue'
 
-import {cn} from '@/ui/cn'
 
 import {timelineMonths, timelineWeeks, type GanttScale, type TimelineDay} from './ganttTimeline'
 import {useGanttFormat} from './useGanttFormat'

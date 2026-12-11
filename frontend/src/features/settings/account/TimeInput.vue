@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuInput} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useTimeFormat} from '@/composables/useTimeFormat'
 import {TIME_FORMAT} from '@/constants/timeFormat'
 import {formatTimeOfDay, parseTimeOfDay, stepTimeOfDay, type TimeOfDay} from '@/helpers/time/timeOfDay'
-import UiInput from '@/ui/UiInput.vue'
 
 /**
  * A time setting written in the user's own clock ("16:30" or "4:30 PM"), which a native
@@ -70,7 +70,7 @@ function step(event: KeyboardEvent, direction: 1 | -1) {
 </script>
 
 <template>
-	<UiInput
+	<AuInput
 		v-bind="$attrs"
 		v-model="draft"
 		type="text"

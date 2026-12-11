@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuDialog} from 'audhumla'
 import {computed, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import type {ApiToken} from '@/client/generated'
 import {useCreateApiTokenMutation, type ApiTokenDraft, type TokenPermissions} from '@/client/queries/apiTokens'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
 
 import ApiTokenForm from './ApiTokenForm.vue'
 import {DEFAULT_PRESET_GROUPS, type TokenPreset} from './tokenPermissions'
@@ -71,7 +70,7 @@ async function submit(draft: Omit<ApiTokenDraft, 'ownerId'>) {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="title ?? t('settingsIntegrations.tokens.new')"
 		size="lg"
@@ -87,20 +86,20 @@ async function submit(draft: Omit<ApiTokenDraft, 'ownerId'>) {
 			@submit="submit"
 		/>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('settingsIntegrations.tokens.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuSectionHeading, AuSwitch} from 'audhumla'
 import {ref} from 'vue'
 import {SendHorizontal} from '@lucide/vue'
 
 import TaskEditor from '@/features/editor/TaskEditor.vue'
 import type {SaveTrigger} from '@/features/editor/types'
-import UiButton from '@/ui/UiButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 // Dev-only page: the copy is sample content, not translated UI.
 const TASK_URL = `${window.location.origin}/tasks/42`
@@ -74,17 +72,17 @@ function post(value: string, trigger: SaveTrigger = 'shortcut') {
 
 <template>
 	<section class="grid gap-4">
-		<UiSectionHeading
+		<AuSectionHeading
 			title="Editor"
 			caption="Texto enriquecido"
 		>
 			<template #actions>
 				<label class="flex items-center gap-2 text-sm text-ink-muted">
-					<UiSwitch v-model="editable" />
+					<AuSwitch v-model="editable" />
 					Editable
 				</label>
 			</template>
-		</UiSectionHeading>
+		</AuSectionHeading>
 
 		<div class="grid gap-2">
 			<p class="caption">
@@ -139,7 +137,7 @@ function post(value: string, trigger: SaveTrigger = 'shortcut') {
 				>
 					<template #footer>
 						<div class="flex items-center justify-end gap-2 px-2 pb-2">
-							<UiButton
+							<AuButton
 								variant="primary"
 								size="sm"
 								:icon="SendHorizontal"
@@ -148,7 +146,7 @@ function post(value: string, trigger: SaveTrigger = 'shortcut') {
 								@click="post(draft)"
 							>
 								Comentar
-							</UiButton>
+							</AuButton>
 						</div>
 					</template>
 				</TaskEditor>

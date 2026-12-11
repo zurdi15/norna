@@ -1,11 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, AuTooltip, cn} from 'audhumla'
 import type {Component, HTMLAttributes} from 'vue'
 import type {RouteLocationRaw} from 'vue-router'
 
-import {cn} from '@/ui/cn'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiTooltip from '@/ui/UiTooltip.vue'
 
 const props = withDefaults(defineProps<{
 	to: RouteLocationRaw
@@ -40,7 +38,7 @@ const props = withDefaults(defineProps<{
 		:to="to"
 		custom
 	>
-		<UiTooltip
+		<AuTooltip
 			:content="label"
 			:shortcut="shortcut"
 			side="right"
@@ -66,7 +64,7 @@ const props = withDefaults(defineProps<{
 					:color="color"
 					class="mx-1"
 				/>
-				<UiIcon
+				<AuIcon
 					v-else-if="icon"
 					:icon="icon"
 				/>
@@ -78,6 +76,6 @@ const props = withDefaults(defineProps<{
 					>{{ count }}</span>
 				</template>
 			</a>
-		</UiTooltip>
+		</AuTooltip>
 	</RouterLink>
 </template>

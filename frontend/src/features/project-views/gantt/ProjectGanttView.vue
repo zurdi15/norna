@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuIcon, AuSegmented, AuSeparator, AuSkeleton, AuSpinner, AuSwitch, useBreakpoints} from 'audhumla'
 import {computed, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useStorage} from '@vueuse/core'
@@ -11,16 +12,7 @@ import {useGlobalNow} from '@/composables/useGlobalNow'
 import {success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSeparator from '@/ui/UiSeparator.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import GanttChart from './GanttChart.vue'
@@ -142,12 +134,12 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 					:now="now"
 				>
 					<template v-if="!isMd">
-						<UiSeparator />
+						<AuSeparator />
 						<div class="grid gap-3 px-1 pt-1">
 							<p class="px-1 caption">
 								{{ t('projectView.gantt.scale') }}
 							</p>
-							<UiSegmented
+							<AuSegmented
 								v-model="scale"
 								:items="scales"
 								:label="t('projectView.gantt.scale')"
@@ -155,7 +147,7 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 							/>
 							<label class="flex min-h-11 items-center justify-between gap-3 px-1 text-md">
 								{{ t('projectView.gantt.showUndated') }}
-								<UiSwitch v-model="showTasksWithoutDates" />
+								<AuSwitch v-model="showTasksWithoutDates" />
 							</label>
 						</div>
 					</template>
@@ -168,25 +160,25 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 					@click="range = shiftRange(range, 1)"
 				/>
 			</div>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				class="pointer-coarse:h-10"
 				@click="goToToday"
 			>
 				{{ t('projectView.gantt.today') }}
-			</UiButton>
-			<UiSpinner
+			</AuButton>
+			<AuSpinner
 				v-if="list.isFetching.value && !list.isPending.value"
 				class="size-3.5 text-ink-faint"
 			/>
 			<span class="flex-1" />
 			<template v-if="isMd">
 				<label class="flex cursor-pointer items-center gap-2 text-sm text-ink-muted">
-					<UiSwitch v-model="showTasksWithoutDates" />
+					<AuSwitch v-model="showTasksWithoutDates" />
 					{{ t('projectView.gantt.showUndated') }}
 				</label>
-				<UiSegmented
+				<AuSegmented
 					v-model="scale"
 					:items="scales"
 					:label="t('projectView.gantt.scale')"
@@ -209,27 +201,27 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 				class="flex h-9 items-center pointer-coarse:h-11"
 			>
 				<div class="flex h-full w-33 shrink-0 items-center border-e border-b border-line px-3 md:w-74">
-					<UiSkeleton
+					<AuSkeleton
 						class="h-3.5"
 						:class="[SKELETON_TITLES[index]]"
 					/>
 				</div>
 				<div class="relative h-full flex-1 border-b border-line/50">
-					<UiSkeleton
+					<AuSkeleton
 						class="absolute top-1/2 h-5.5 -translate-y-1/2 rounded-inner"
 						:style="{left: `${left}%`, width: `${width}%`}"
 					/>
 				</div>
 			</div>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="chartRows.rows.length === 0"
 			:title="filtering ? t('projectView.list.noMatches') : t('projectView.gantt.empty')"
 			:description="filtering ? t('projectView.list.noMatchesDescription') : t('projectView.gantt.emptyDescription')"
 			class="border-t border-line py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="filtering ? SearchX : ChartGantt"
 					size="xl"
 					class="mb-4 text-ink-faint"
@@ -239,15 +231,15 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 				v-if="!showTasksWithoutDates"
 				#actions
 			>
-				<UiButton
+				<AuButton
 					size="sm"
 					class="pointer-coarse:h-10"
 					@click="showTasksWithoutDates = true"
 				>
 					{{ t('projectView.gantt.showUndated') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<GanttChart
 			v-else
 			ref="chart"

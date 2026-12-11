@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuEmptyState, AuIcon, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -15,13 +16,7 @@ import {useBackdropLink} from '@/features/shell/useRouteBackdrop'
 import {toCssHex} from '@/helpers/color/toCssHex'
 import {error} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -99,7 +94,7 @@ async function deleteLabel() {
 		large
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="primary"
 				size="sm"
 				:icon="Plus"
@@ -107,7 +102,7 @@ async function deleteLabel() {
 				:to="backdropLink({name: 'labels.create'})"
 			>
 				{{ t('labels.new') }}
-			</UiButton>
+			</AuButton>
 			<MobileRootActions />
 		</template>
 	</PageHeader>
@@ -118,26 +113,26 @@ async function deleteLabel() {
 			class="grid gap-3 p-6"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 5"
 				:key="index"
 				class="h-6 w-1/3"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!sorted.length"
 			:title="t('labels.emptyTitle')"
 			:description="t('labels.emptyDescription')"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="Tags"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<ul
 			v-else
 			role="list"
@@ -182,7 +177,7 @@ async function deleteLabel() {
 		</ul>
 	</div>
 
-	<UiDialog
+	<AuDialog
 		v-model:open="dialogOpen"
 		:title="t('labels.editTitle')"
 		size="sm"
@@ -193,28 +188,28 @@ async function deleteLabel() {
 			@submit="save"
 		/>
 		<template #footer>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				:icon="Trash2"
 				class="me-auto text-danger"
 				@click="deleteLabel"
 			>
 				{{ t('labels.delete') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="ghost"
 				@click="editing = null"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="label-edit"
 				variant="primary"
 				:loading="update.isPending.value"
 			>
 				{{ t('projectSettings.save') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

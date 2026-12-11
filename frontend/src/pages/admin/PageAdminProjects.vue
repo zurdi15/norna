@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuChip, AuEmptyState, AuIcon, AuInput, AuSkeleton, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -13,14 +14,7 @@ import AdminListFooter from '@/features/admin/AdminListFooter.vue'
 import AdminMenuRow from '@/features/admin/AdminMenuRow.vue'
 import ChangeOwnerDialog from '@/features/admin/ChangeOwnerDialog.vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** Every project on the instance, archived and other people's too, and who owns it. */
 defineOptions({inheritAttrs: false})
@@ -48,7 +42,7 @@ function changeOwner(project: AdminProject) {
 }
 
 // Only projects the admin can see themselves open; the rest would be a 403.
-function menuItems(project: AdminProject): UiMenuEntry[] {
+function menuItems(project: AdminProject): AuMenuEntry[] {
 	return [
 		...(ownProjects.projects[project.id]
 			? [{label: t('admin.projects.open'), icon: ArrowUpRight, onSelect: () => void router.push({name: 'project.index', params: {projectId: project.id}})}]
@@ -61,49 +55,49 @@ function menuItems(project: AdminProject): UiMenuEntry[] {
 <template>
 	<div class="@container mx-auto max-w-4xl pb-10">
 		<div class="px-4 pt-4 pb-2 md:pt-6 @2xl:px-6">
-			<UiInput
+			<AuInput
 				v-model="search"
 				type="search"
 				:placeholder="t('admin.projects.search')"
 				:aria-label="t('admin.projects.search')"
 			>
 				<template #leading>
-					<UiIcon :icon="Search" />
+					<AuIcon :icon="Search" />
 				</template>
-			</UiInput>
+			</AuInput>
 		</div>
 
-		<UiAlert
+		<AuAlert
 			v-if="projects.isError.value"
 			tone="danger"
 			class="mx-4 mt-2 @2xl:mx-6"
 		>
 			{{ t('admin.loadFailed') }}
-		</UiAlert>
+		</AuAlert>
 		<div
 			v-else-if="projects.isPending.value"
 			class="grid gap-4 px-4 pt-4 @2xl:px-6"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 5"
 				:key="index"
 				class="h-8"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!list.length"
 			:title="debouncedSearch ? t('admin.projects.noMatchTitle') : t('admin.projects.emptyTitle')"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="FolderKanban"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<template v-else>
 			<ul
 				role="list"
@@ -129,13 +123,13 @@ function menuItems(project: AdminProject): UiMenuEntry[] {
 									class="truncate text-base pointer-coarse:text-md"
 									:class="project.is_archived && 'text-ink-muted'"
 								>{{ project.title }}</span>
-								<UiChip
+								<AuChip
 									v-if="project.is_archived"
 									size="sm"
 									class="shrink-0"
 								>
 									{{ t('admin.projects.archived') }}
-								</UiChip>
+								</AuChip>
 							</p>
 							<p class="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-ink-faint @2xl:hidden">
 								<span class="font-mono">#{{ project.id }}</span>

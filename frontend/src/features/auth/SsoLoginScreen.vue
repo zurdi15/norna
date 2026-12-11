@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import {AuAlert, AuButton} from 'audhumla'
 import {LogIn} from '@lucide/vue'
 import {useI18n} from 'vue-i18n'
 
 import type {Provider} from '@/client/generated'
 import NornaMark from '@/features/shell/NornaMark.vue'
 import {redirectToProvider} from '@/helpers/redirectToProvider'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 // The signed-out screen when single sign-on is the only way in. Mirrors Audhumla's
 // AuLoginScreen, which replaces it once Norna uses the library.
@@ -28,15 +27,15 @@ const {t} = useI18n()
 			<p class="mt-1 text-sm text-pretty text-ink-muted">
 				{{ t('about.tagline') }}
 			</p>
-			<UiAlert
+			<AuAlert
 				v-if="error"
 				tone="danger"
 				class="mt-4 text-start"
 			>
 				{{ error }}
-			</UiAlert>
+			</AuAlert>
 			<div class="mt-6 grid gap-2">
-				<UiButton
+				<AuButton
 					v-for="provider in providers"
 					:key="provider.key"
 					variant="primary"
@@ -46,7 +45,7 @@ const {t} = useI18n()
 					@click="redirectToProvider(provider)"
 				>
 					{{ provider.name }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</div>
 	</main>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSectionHeading} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
@@ -13,8 +14,6 @@ import {useApiTokens, useTokenRoutes} from '@/features/settings/integrations/use
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiButton from '@/ui/UiButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 /** The notifications as an Atom feed, for feed readers that sign in with the username and a feeds token. */
 defineOptions({inheritAttrs: false})
@@ -58,12 +57,12 @@ const created = ref<ApiToken | null>(null)
 			</p>
 		</section>
 		<section class="grid gap-1">
-			<UiSectionHeading
+			<AuSectionHeading
 				:title="t('settingsIntegrations.feeds.tokensTitle')"
 				:count="tokens.isSuccess.value ? feedTokens.length : undefined"
 			>
 				<template #actions>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="Plus"
@@ -71,9 +70,9 @@ const created = ref<ApiToken | null>(null)
 						@click="dialogOpen = true"
 					>
 						{{ t('settingsIntegrations.tokens.new') }}
-					</UiButton>
+					</AuButton>
 				</template>
-			</UiSectionHeading>
+			</AuSectionHeading>
 			<NewSecretNotice
 				v-if="created?.token"
 				class="my-2"

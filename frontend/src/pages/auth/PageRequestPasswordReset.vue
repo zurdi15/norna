@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Send} from '@lucide/vue'
@@ -8,10 +9,6 @@ import {useTitle} from '@/composables/useTitle'
 import AuthLayout from '@/features/auth/AuthLayout.vue'
 import {isEmail} from '@/helpers/isEmail'
 import {getErrorText} from '@/message'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 const {t} = useI18n()
 useTitle(() => t('auth.reset.requestTitle'))
@@ -45,29 +42,29 @@ async function submit() {
 		:title="t('auth.reset.requestTitle')"
 		:description="sent ? undefined : t('auth.reset.requestDescription')"
 	>
-		<UiAlert
+		<AuAlert
 			v-if="sent"
 			tone="success"
 		>
 			{{ t('auth.reset.sent') }}
-		</UiAlert>
+		</AuAlert>
 		<form
 			v-else
 			class="grid gap-4"
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiAlert
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
-			<UiField
+			</AuAlert>
+			<AuField
 				:label="t('auth.register.email')"
 				:error="emailError || undefined"
 			>
-				<UiInput
+				<AuInput
 					v-model="email"
 					type="email"
 					inputmode="email"
@@ -75,8 +72,8 @@ async function submit() {
 					required
 					autofocus
 				/>
-			</UiField>
-			<UiButton
+			</AuField>
+			<AuButton
 				type="submit"
 				variant="primary"
 				size="lg"
@@ -85,7 +82,7 @@ async function submit() {
 				:icon="Send"
 			>
 				{{ t('auth.reset.send') }}
-			</UiButton>
+			</AuButton>
 		</form>
 		<p class="mt-6 text-center text-sm">
 			<RouterLink

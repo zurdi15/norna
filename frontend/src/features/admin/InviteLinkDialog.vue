@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuCheckbox, AuDialog, AuField, AuInput, AuListbox, AuSelect} from 'audhumla'
 import {computed, reactive, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -9,14 +10,7 @@ import PickerField from '@/features/settings/account/PickerField.vue'
 import {formatDay} from '@/features/settings/integrations/format'
 import {addDays} from '@/helpers/time/dateMath'
 import {useAuthStore} from '@/stores/auth'
-import UiButton from '@/ui/UiButton.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 /**
  * A link that lets people register, even with public registration off: how many may use it,
@@ -117,7 +111,7 @@ async function submit() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('admin.invites.new')"
 		:description="t('admin.invites.newDescription')"
@@ -128,25 +122,25 @@ async function submit() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiField
+			<AuField
 				:label="t('admin.invites.form.name')"
 				:hint="t('admin.invites.form.nameHint')"
 				:error="errors.name"
 				required
 			>
-				<UiInput
+				<AuInput
 					v-model="form.name"
 					type="text"
 					maxlength="250"
 					autocomplete="off"
 				/>
-			</UiField>
+			</AuField>
 			<div class="grid gap-4 sm:grid-cols-2">
-				<UiField
+				<AuField
 					:label="t('admin.invites.form.maxUses')"
 					:error="errors.maxUses"
 				>
-					<UiInput
+					<AuInput
 						v-model="form.maxUses"
 						type="number"
 						inputmode="numeric"
@@ -155,15 +149,15 @@ async function submit() {
 						:placeholder="t('admin.invites.form.unlimited')"
 						class="font-mono"
 					/>
-				</UiField>
-				<UiField :label="t('admin.invites.form.expires')">
-					<UiSelect
+				</AuField>
+				<AuField :label="t('admin.invites.form.expires')">
+					<AuSelect
 						v-model="form.expiry"
 						:items="expiryItems"
 					/>
-				</UiField>
+				</AuField>
 			</div>
-			<UiField
+			<AuField
 				v-if="form.expiry === 'custom'"
 				v-slot="{id}"
 				:label="t('admin.invites.form.expiresOn')"
@@ -183,8 +177,8 @@ async function submit() {
 						/>
 					</div>
 				</PickerField>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				v-if="teamItems.length"
 				v-slot="{id}"
 				:label="t('admin.invites.form.teams')"
@@ -196,7 +190,7 @@ async function submit() {
 					:text="teamsText"
 					:placeholder="t('admin.invites.form.noTeams')"
 				>
-					<UiListbox
+					<AuListbox
 						v-model="form.teamIds"
 						:items="teamItems"
 						:item-key="team => team.id"
@@ -206,26 +200,26 @@ async function submit() {
 						class="md:w-72"
 					/>
 				</PickerField>
-			</UiField>
-			<UiCheckbox v-model="form.skipEmailConfirm">
+			</AuField>
+			<AuCheckbox v-model="form.skipEmailConfirm">
 				{{ t('admin.invites.form.skipEmailConfirm') }}
-			</UiCheckbox>
+			</AuCheckbox>
 		</form>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('admin.invites.form.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

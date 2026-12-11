@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuInput} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useTimeFormat} from '@/composables/useTimeFormat'
 import {TIME_FORMAT} from '@/constants/timeFormat'
 import {formatTimeOfDay, isSameTimeOfDay, parseTimeOfDay, stepTimeOfDay, type TimeOfDay} from '@/helpers/time/timeOfDay'
-import UiInput from '@/ui/UiInput.vue'
 
 /**
  * A time of day typed as text ("9", "930", "14:30", "2pm"): it only becomes the value on
@@ -48,7 +48,7 @@ function step(event: KeyboardEvent, direction: 1 | -1) {
 </script>
 
 <template>
-	<UiInput
+	<AuInput
 		v-bind="$attrs"
 		v-model="draft"
 		type="text"

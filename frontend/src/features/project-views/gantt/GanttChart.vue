@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn, useBreakpoints} from 'audhumla'
 import {computed, nextTick, shallowRef, useTemplateRef, watch, watchEffect} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -29,9 +30,6 @@ import {defaultTimeOfDay, withTimeOfDay} from '@/helpers/time/timeOfDay'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import GanttArrows from './GanttArrows.vue'
 import GanttBar from './GanttBar.vue'
@@ -469,7 +467,7 @@ defineExpose({scrollToDate})
 								:aria-label="t(collapsed.has(item.row.id) ? 'projectView.gantt.expand' : 'projectView.gantt.collapse', {task: item.row.task.title})"
 								@click="emit('toggle', item.row.id)"
 							>
-								<UiIcon
+								<AuIcon
 									:icon="ChevronRight"
 									size="sm"
 									:class="cn('transition-transform duration-150', !collapsed.has(item.row.id) && 'rotate-90')"

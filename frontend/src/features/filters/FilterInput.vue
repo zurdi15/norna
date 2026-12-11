@@ -11,9 +11,7 @@ import {getPopupContainer} from '@/features/editor/popupContainer'
 import SuggestionList from '@/features/editor/SuggestionList.vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {getDisplayName} from '@/modules/user/displayName'
-import {cn} from '@/ui/cn'
-import {fieldBoxVariants} from '@/ui/field'
-import {matchesSearch, normalizeForSearch} from '@/ui/search'
+import {cn, fieldBoxVariants, matchesSearch, normalizeForSearch} from 'audhumla'
 import UiColorDot from '@/ui/UiColorDot.vue'
 
 import {

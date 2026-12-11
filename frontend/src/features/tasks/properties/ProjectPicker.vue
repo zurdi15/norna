@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -6,7 +7,6 @@ import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {PERMISSIONS} from '@/constants/permissions'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiListbox from '@/ui/UiListbox.vue'
 
 /** Projects a task can move to: real, not archived, and writable. Sub-projects show their parent. */
 const emit = defineEmits<{
@@ -39,7 +39,7 @@ function pick(id: number) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		:model-value="projectId"
 		:items="items"
 		:item-key="item => item.id"
@@ -58,5 +58,5 @@ function pick(id: number) {
 				>{{ item.path }} / </span>{{ item.title }}
 			</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

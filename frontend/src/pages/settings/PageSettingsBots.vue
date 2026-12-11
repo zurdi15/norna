@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
@@ -8,7 +9,6 @@ import BotItem from '@/features/settings/integrations/BotItem.vue'
 import IntegrationListState from '@/features/settings/integrations/IntegrationListState.vue'
 import {useBots, type ListedBot} from '@/features/settings/integrations/useIntegrations'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 /** Bot users the account owns: they join projects and take tasks, and sign in only with API tokens. */
 defineOptions({inheritAttrs: false})
@@ -38,14 +38,14 @@ function startEditing(bot: ListedBot) {
 		:description="t('settingsIntegrations.bots.description')"
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="primary"
 				size="sm"
 				:icon="Plus"
 				@click="startCreating"
 			>
 				{{ t('settingsIntegrations.bots.new') }}
-			</UiButton>
+			</AuButton>
 		</template>
 		<IntegrationListState
 			:pending="isPending"

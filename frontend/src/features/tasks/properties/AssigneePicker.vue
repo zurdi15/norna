@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuListbox, matchesSearch} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {refDebounced} from '@vueuse/core'
@@ -8,8 +9,6 @@ import {useAddAssigneeMutation, useRemoveAssigneeMutation} from '@/client/querie
 import {useProjectUserSearch} from '@/composables/useUserSearch'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {getDisplayName} from '@/modules/user/displayName'
-import {matchesSearch} from '@/ui/search'
-import UiListbox from '@/ui/UiListbox.vue'
 
 type UserWithId = User & {id: number}
 
@@ -58,7 +57,7 @@ function toggle(id: number) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		v-model:query="query"
 		:model-value="selectedIds"
 		:items="items"
@@ -84,5 +83,5 @@ function toggle(id: number) {
 				class="truncate font-mono text-2xs text-ink-faint"
 			>{{ item.username }}</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

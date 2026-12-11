@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuSkeleton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {SendHorizontal} from '@lucide/vue'
@@ -11,8 +12,6 @@ import TaskEditor from '@/features/editor/TaskEditor.vue'
 import {isEditorContentEmpty} from '@/helpers/editorContentEmpty'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import DetailSection from '../detail/DetailSection.vue'
 import CommentItem from './CommentItem.vue'
@@ -77,7 +76,7 @@ async function submit() {
 				/>
 				<div class="flex items-center justify-end gap-3">
 					<span class="hidden font-mono text-2xs text-ink-faint pointer-fine:inline">{{ t('taskDetail.comments.sendHint', {mod: PRIMARY_MODIFIER_KEY}) }}</span>
-					<UiButton
+					<AuButton
 						type="submit"
 						variant="primary"
 						size="sm"
@@ -86,7 +85,7 @@ async function submit() {
 						:loading="create.isPending.value"
 					>
 						{{ t('taskDetail.comments.send') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</form>
 
@@ -99,10 +98,10 @@ async function submit() {
 					:key="index"
 					class="flex gap-3"
 				>
-					<UiSkeleton class="size-6 rounded-full" />
+					<AuSkeleton class="size-6 rounded-full" />
 					<div class="grid flex-1 gap-2">
-						<UiSkeleton class="h-3 w-32" />
-						<UiSkeleton class="h-4 w-3/4" />
+						<AuSkeleton class="h-3 w-32" />
+						<AuSkeleton class="h-4 w-3/4" />
 					</div>
 				</div>
 			</div>
@@ -114,7 +113,7 @@ async function submit() {
 					:task-id="task.id ?? 0"
 					:editable="editable"
 				/>
-				<UiButton
+				<AuButton
 					v-if="hasMore"
 					variant="ghost"
 					size="sm"
@@ -123,7 +122,7 @@ async function submit() {
 					@click="loadMore()"
 				>
 					{{ t('taskDetail.comments.loadMore') }}
-				</UiButton>
+				</AuButton>
 				<p
 					v-if="!comments.length && !editable"
 					class="text-sm text-ink-faint"

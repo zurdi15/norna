@@ -1,16 +1,13 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuIcon, AuSegmented, cn} from 'audhumla'
 import {computed, ref, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarDays} from '@lucide/vue'
 
 import {addDays} from '@/helpers/time/dateMath'
 import {useAuthStore} from '@/stores/auth'
-import {cn} from '@/ui/cn'
-import {fieldBoxVariants} from '@/ui/field'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
+import {fieldBoxVariants} from 'audhumla'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
 
 import {formatDay, NEVER_EXPIRES} from './format'
 
@@ -73,13 +70,13 @@ const calendarDay = computed({
 
 <template>
 	<div class="grid gap-2">
-		<UiSegmented
+		<AuSegmented
 			v-model="selected"
 			:items="choices"
 			:label="t('settingsIntegrations.tokens.expiry.label')"
 			class="flex w-full *:flex-1 sm:w-auto sm:justify-self-start"
 		/>
-		<UiAdaptivePopover
+		<AuAdaptivePopover
 			v-if="choice === 'custom'"
 			v-model:open="calendarOpen"
 			:title="t('settingsIntegrations.tokens.expiry.pick')"
@@ -93,7 +90,7 @@ const calendarDay = computed({
 					:aria-invalid="invalid ? 'true' : undefined"
 					:class="cn(fieldBoxVariants({invalid}), 'cursor-pointer text-start focus-visible:outline-none sm:w-60')"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="CalendarDays"
 						class="text-ink-faint"
 					/>
@@ -107,6 +104,6 @@ const calendarDay = computed({
 					:min-value="tomorrow"
 				/>
 			</div>
-		</UiAdaptivePopover>
+		</AuAdaptivePopover>
 	</div>
 </template>

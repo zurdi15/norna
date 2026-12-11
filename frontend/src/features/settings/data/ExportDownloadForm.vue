@@ -1,10 +1,10 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {Download} from '@lucide/vue'
 
 import {dataExportFileName, useDownloadDataExportMutation, type DataExport} from '@/client/queries/dataExport'
 import {getHumanSize} from '@/helpers/getHumanSize'
-import UiButton from '@/ui/UiButton.vue'
 
 import CurrentPasswordField from './CurrentPasswordField.vue'
 import {usePasswordConfirmation} from './usePasswordConfirmation'
@@ -52,7 +52,7 @@ async function submit() {
 			:error="fieldError"
 			data-autofocus
 		/>
-		<UiButton
+		<AuButton
 			type="submit"
 			variant="primary"
 			:icon="Download"
@@ -61,6 +61,6 @@ async function submit() {
 		>
 			{{ t('settingsData.download.submit') }}
 			<span class="font-mono text-xs opacity-80">{{ getHumanSize(dataExport.size) }}</span>
-		</UiButton>
+		</AuButton>
 	</form>
 </template>

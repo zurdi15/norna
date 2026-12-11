@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuIcon, AuSectionHeading, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ExternalLink, KeyRound, Plus, Trash2} from '@lucide/vue'
@@ -14,11 +15,7 @@ import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {formatDisplayDate} from '@/helpers/time/formatDate'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 import {CALDAV_DOCS} from '@/urls'
 
 /** Calendar and task apps that speak CalDAV: the address to give them and the tokens they sign in with. */
@@ -90,19 +87,19 @@ async function removeToken(token: ListedCaldavToken) {
 				class="inline-flex items-center gap-1 justify-self-start text-sm text-accent hover:underline"
 			>
 				{{ t('settingsIntegrations.caldav.docs') }}
-				<UiIcon
+				<AuIcon
 					:icon="ExternalLink"
 					size="xs"
 				/>
 			</a>
 		</section>
 		<section class="grid gap-1">
-			<UiSectionHeading
+			<AuSectionHeading
 				:title="t('settingsIntegrations.caldav.tokensTitle')"
 				:count="tokens.isSuccess.value ? sorted.length : undefined"
 			>
 				<template #actions>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="Plus"
@@ -111,9 +108,9 @@ async function removeToken(token: ListedCaldavToken) {
 						@click="createToken"
 					>
 						{{ t('settingsIntegrations.tokens.new') }}
-					</UiButton>
+					</AuButton>
 				</template>
-			</UiSectionHeading>
+			</AuSectionHeading>
 			<NewSecretNotice
 				v-if="newToken"
 				class="my-2"
@@ -142,7 +139,7 @@ async function removeToken(token: ListedCaldavToken) {
 							class="grid size-5 shrink-0 place-items-center rounded-inner bg-accent-subtle text-accent"
 							aria-hidden="true"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="KeyRound"
 								size="xs"
 							/>

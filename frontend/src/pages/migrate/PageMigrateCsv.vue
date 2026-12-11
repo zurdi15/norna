@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuSkeleton, AuSpinner} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQueryClient} from '@tanstack/vue-query'
@@ -23,10 +24,6 @@ import ImportSteps from '@/features/migration/ImportSteps.vue'
 import {MIGRATORS} from '@/features/migration/migrators'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {getErrorText} from '@/message'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 /**
  * A CSV file into tasks, one step per screen: the file, what each column holds, and a
@@ -166,8 +163,8 @@ function startOver() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-5 w-48" />
-			<UiSkeleton class="h-36 rounded-card" />
+			<AuSkeleton class="h-5 w-48" />
+			<AuSkeleton class="h-36 rounded-card" />
 		</div>
 		<ImportStatusPanel
 			v-else-if="following && phase !== 'idle' && status.data.value"
@@ -202,24 +199,24 @@ function startOver() {
 					:busy="detect.isPending.value"
 					:busy-label="t('migration.csv.file.reading')"
 				/>
-				<UiAlert
+				<AuAlert
 					v-if="error"
 					tone="danger"
 				>
 					{{ error }}
-				</UiAlert>
+				</AuAlert>
 				<div
 					v-if="detectedFile && detectedFile === file"
 					class="flex md:justify-end"
 				>
-					<UiButton
+					<AuButton
 						variant="primary"
 						:icon-end="ArrowRight"
 						class="max-md:w-full"
 						@click="goTo('columns')"
 					>
 						{{ t('migration.csv.next') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</template>
 
@@ -230,22 +227,22 @@ function startOver() {
 					:busy="rereading"
 					@delimiter="changeDelimiter"
 				/>
-				<UiAlert
+				<AuAlert
 					v-if="error"
 					tone="danger"
 				>
 					{{ error }}
-				</UiAlert>
+				</AuAlert>
 				<div class="flex gap-2 md:justify-between">
-					<UiButton
+					<AuButton
 						variant="ghost"
 						:icon="ArrowLeft"
 						class="max-md:flex-1"
 						@click="goTo('file')"
 					>
 						{{ t('migration.csv.back') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="primary"
 						:icon-end="ArrowRight"
 						:disabled="!hasTitle || rereading"
@@ -253,7 +250,7 @@ function startOver() {
 						@click="goTo('preview')"
 					>
 						{{ t('migration.csv.toPreview') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</template>
 
@@ -269,20 +266,20 @@ function startOver() {
 						{{ t('migration.csv.preview.count', total) }}
 					</p>
 				</div>
-				<UiAlert
+				<AuAlert
 					v-if="previewError"
 					tone="danger"
 				>
 					{{ previewError }}
-				</UiAlert>
+				</AuAlert>
 				<div
 					v-else-if="!preview.data.value"
 					class="grid gap-2"
 					aria-hidden="true"
 				>
-					<UiSkeleton class="h-14 rounded-card" />
-					<UiSkeleton class="h-14 rounded-card" />
-					<UiSkeleton class="h-14 rounded-card" />
+					<AuSkeleton class="h-14 rounded-card" />
+					<AuSkeleton class="h-14 rounded-card" />
+					<AuSkeleton class="h-14 rounded-card" />
 				</div>
 				<div
 					v-else
@@ -292,7 +289,7 @@ function startOver() {
 						:preview="preview.data.value"
 						:class="!previewReady && 'opacity-60'"
 					/>
-					<UiSpinner
+					<AuSpinner
 						v-if="!previewReady"
 						class="absolute top-3 right-3 text-accent"
 						:label="t('migration.csv.preview.loading')"
@@ -304,22 +301,22 @@ function startOver() {
 						{{ t('migration.csv.preview.none') }}
 					</p>
 				</div>
-				<UiAlert
+				<AuAlert
 					v-if="error"
 					tone="danger"
 				>
 					{{ error }}
-				</UiAlert>
+				</AuAlert>
 				<div class="flex gap-2 md:justify-between">
-					<UiButton
+					<AuButton
 						variant="ghost"
 						:icon="ArrowLeft"
 						class="max-md:flex-1"
 						@click="goTo('columns')"
 					>
 						{{ t('migration.csv.back') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="primary"
 						:icon="Import"
 						:disabled="!previewReady || total === 0"
@@ -328,7 +325,7 @@ function startOver() {
 						@click="runImport"
 					>
 						{{ previewReady ? t('migration.csv.import', total) : t('migration.csv.importPending') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</template>
 		</div>

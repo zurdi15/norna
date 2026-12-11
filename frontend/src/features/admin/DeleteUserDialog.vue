@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuDialog} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Mail, Trash2} from '@lucide/vue'
 
 import {useDeleteAdminUserMutation, type AdminUserWithId, type DeleteUserMode} from '@/client/queries/admin'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
 
 /**
  * Deletes an account one of two ways: right away with all its data, or by email, where
@@ -38,7 +37,7 @@ async function deleteUser(mode: DeleteUserMode) {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('admin.users.deleteTitle', {username: user?.username ?? ''})"
 	>
@@ -47,30 +46,31 @@ async function deleteUser(mode: DeleteUserMode) {
 			<p>{{ t('admin.users.deleteScheduledHelp') }}</p>
 		</div>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				class="me-auto"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				:icon="Mail"
 				:loading="pending === 'scheduled'"
 				:disabled="pending === 'now'"
 				@click="deleteUser('scheduled')"
 			>
 				{{ t('admin.users.deleteScheduled') }}
-			</UiButton>
-			<UiButton
-				variant="danger"
+			</AuButton>
+			<AuButton
+				variant="secondary"
+				tone="danger"
 				:icon="Trash2"
 				:loading="pending === 'now'"
 				:disabled="pending === 'scheduled'"
 				@click="deleteUser('now')"
 			>
 				{{ t('admin.users.deleteNow') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

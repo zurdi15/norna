@@ -1,14 +1,11 @@
 <script setup lang="ts">
+import {AuButton, AuSectionHeading, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
 
 import {createLinkShareDraft, useCreateLinkShareMutation, useDeleteLinkShareMutation} from '@/client/queries/linkShares'
 import {useConfigStore} from '@/stores/config'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import LinkShareForm from './LinkShareForm.vue'
 import LinkShareRow from './LinkShareRow.vue'
@@ -79,7 +76,7 @@ async function removeLink(share: LinkShare) {
 
 <template>
 	<section class="grid gap-1">
-		<UiSectionHeading
+		<AuSectionHeading
 			:title="t('projectShare.links.title')"
 			:count="shares.length || undefined"
 		>
@@ -87,7 +84,7 @@ async function removeLink(share: LinkShare) {
 				v-if="!creating"
 				#actions
 			>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					:icon="Plus"
@@ -95,9 +92,9 @@ async function removeLink(share: LinkShare) {
 					@click="creating = true"
 				>
 					{{ t('projectShare.links.new') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiSectionHeading>
+		</AuSectionHeading>
 		<p class="text-sm text-pretty text-ink-muted">
 			{{ t('projectShare.links.description') }}
 		</p>
@@ -123,7 +120,7 @@ async function removeLink(share: LinkShare) {
 				@remove="removeLink(share)"
 			/>
 		</ul>
-		<UiSkeleton
+		<AuSkeleton
 			v-else-if="isPending"
 			class="mt-1 h-12"
 		/>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {isTextSelection, type Editor} from '@tiptap/core'
@@ -7,8 +8,6 @@ import type {EditorView} from '@tiptap/pm/view'
 import {BubbleMenu} from '@tiptap/vue-3/menus'
 import {ArrowUpRight, Link, Pencil, TextCursorInput, Unlink} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import UiButton from '@/ui/UiButton.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {blockActions, findTableDom, headingActions, markActions, tableActions, type EditorAction} from './formatting'
@@ -182,14 +181,14 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 			:class="panelClass"
 			@mousedown.prevent
 		>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon="TextCursorInput"
 				@click="emit('editAlt')"
 			>
 				{{ t('input.editor.altText') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</BubbleMenu>
 

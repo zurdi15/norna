@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronDown, UserMinus} from '@lucide/vue'
 
 import type {Permission} from '@/constants/permissions'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiButton from '@/ui/UiButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {usePermissions} from './permissions'
 
@@ -42,7 +40,7 @@ const {t} = useI18n()
 const permissions = usePermissions()
 const label = computed(() => props.role ?? permissions.labelFor(props.permission))
 
-const menu = computed<UiMenuEntry[]>(() => [
+const menu = computed<AuMenuEntry[]>(() => [
 	...permissions.options.value.map(option => ({
 		label: option.label,
 		icon: option.icon,
@@ -70,13 +68,13 @@ const menu = computed<UiMenuEntry[]>(() => [
 				class="block truncate font-mono text-2xs text-ink-faint"
 			>{{ detail }}</span>
 		</span>
-		<UiMenu
+		<AuMenu
 			v-if="editable && !role"
 			:items="menu"
 			:title="name"
 		>
 			<template #trigger>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					:icon-end="ChevronDown"
@@ -85,9 +83,9 @@ const menu = computed<UiMenuEntry[]>(() => [
 					class="-me-2 text-ink-muted pointer-coarse:h-11"
 				>
 					{{ label }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiMenu>
+		</AuMenu>
 		<span
 			v-else
 			class="shrink-0 text-sm text-ink-faint"

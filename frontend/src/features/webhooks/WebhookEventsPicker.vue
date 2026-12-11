@@ -1,15 +1,10 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuChip, AuIcon, AuListbox, cn} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronsUpDown} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import {fieldBoxVariants, useFieldContext} from '@/ui/field'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiListbox from '@/ui/UiListbox.vue'
+import {fieldBoxVariants, useFieldContext} from 'audhumla'
 
 /** Picks the events a webhook fires on; the picked ones show as chips under the trigger. */
 const props = withDefaults(defineProps<{
@@ -37,7 +32,7 @@ function pick(value: string | number | (string | number)[] | undefined) {
 
 <template>
 	<div class="grid gap-2">
-		<UiAdaptivePopover
+		<AuAdaptivePopover
 			v-model:open="open"
 			:title="t('projectWebhooks.events')"
 			class="w-80"
@@ -54,7 +49,7 @@ function pick(value: string | number | (string | number)[] | undefined) {
 						class="truncate"
 						:class="!model.length && 'text-ink-faint'"
 					>{{ model.length ? t('projectWebhooks.eventCount', model.length) : t('projectWebhooks.chooseEvents') }}</span>
-					<UiIcon
+					<AuIcon
 						:icon="ChevronsUpDown"
 						size="sm"
 						class="text-ink-faint"
@@ -63,24 +58,24 @@ function pick(value: string | number | (string | number)[] | undefined) {
 			</template>
 			<div class="flex items-center gap-1 border-b border-line px-3 py-1.5">
 				<span class="flex-1 caption">{{ t('projectWebhooks.pickedOf', {count: picked.length, total: events.length}) }}</span>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					class="pointer-coarse:h-10"
 					@click="model = [...events]"
 				>
 					{{ t('projectWebhooks.all') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					variant="ghost"
 					size="sm"
 					class="-me-2 pointer-coarse:h-10"
 					@click="model = []"
 				>
 					{{ t('projectWebhooks.none') }}
-				</UiButton>
+				</AuButton>
 			</div>
-			<UiListbox
+			<AuListbox
 				:model-value="model"
 				:items="events"
 				:item-key="event => event"
@@ -94,32 +89,32 @@ function pick(value: string | number | (string | number)[] | undefined) {
 				<template #item="{item}">
 					<span class="min-w-0 flex-1 truncate font-mono text-sm">{{ item }}</span>
 				</template>
-			</UiListbox>
-		</UiAdaptivePopover>
+			</AuListbox>
+		</AuAdaptivePopover>
 		<ul
 			v-if="picked.length"
 			role="list"
 			class="flex flex-wrap gap-1"
 		>
 			<li v-if="everything">
-				<UiChip
+				<AuChip
 					tone="accent"
 					size="sm"
 				>
 					{{ t('projectWebhooks.allEvents') }}
-				</UiChip>
+				</AuChip>
 			</li>
 			<template v-else>
 				<li
 					v-for="event in picked"
 					:key="event"
 				>
-					<UiChip
+					<AuChip
 						size="sm"
 						class="font-mono"
 					>
 						{{ event }}
-					</UiChip>
+					</AuChip>
 				</li>
 			</template>
 		</ul>

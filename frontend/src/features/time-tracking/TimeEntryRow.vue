@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Trash2} from '@lucide/vue'
@@ -9,7 +10,6 @@ import {useProjects} from '@/composables/useProjects'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import {startOfDay} from '@/helpers/time/dateMath'
 import {getTaskIdentifier} from '@/modules/task/task'
-import {cn} from '@/ui/cn'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 

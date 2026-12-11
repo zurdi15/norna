@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuIcon} from 'audhumla'
 import {computed, onMounted, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -7,8 +8,6 @@ import {Check, CircleAlert, FolderOpen, RotateCcw} from '@lucide/vue'
 import {migrationPhase, type MigrationStatus} from '@/client/queries/migration'
 import NornaMark from '@/features/shell/NornaMark.vue'
 import {formatDateLong, formatDateSince} from '@/helpers/time/formatDate'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {failureKey, type Migrator} from './migrators'
 
@@ -89,7 +88,7 @@ onMounted(() => panel.value?.focus())
 		</template>
 		<template v-else-if="phase === 'done'">
 			<span class="grid size-10 place-items-center rounded-full bg-success-subtle text-success">
-				<UiIcon
+				<AuIcon
 					:icon="Check"
 					size="lg"
 					:stroke="2.25"
@@ -104,25 +103,25 @@ onMounted(() => panel.value?.focus())
 				</p>
 			</div>
 			<div class="flex flex-wrap justify-center gap-2">
-				<UiButton
+				<AuButton
 					variant="ghost"
 					@click="emit('again')"
 				>
 					{{ t('migration.state.importMore') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					:as="RouterLink"
 					:to="{name: 'projects.index'}"
 					variant="primary"
 					:icon="FolderOpen"
 				>
 					{{ t('migration.state.toProjects') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</template>
 		<template v-else-if="phase === 'failed'">
 			<span class="grid size-10 place-items-center rounded-full bg-danger-subtle text-danger">
-				<UiIcon
+				<AuIcon
 					:icon="CircleAlert"
 					size="lg"
 				/>
@@ -135,13 +134,13 @@ onMounted(() => panel.value?.focus())
 					{{ failure }}
 				</p>
 			</div>
-			<UiButton
+			<AuButton
 				variant="primary"
 				:icon="RotateCcw"
 				@click="emit('again')"
 			>
 				{{ t('migration.state.tryAgain') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</section>
 </template>

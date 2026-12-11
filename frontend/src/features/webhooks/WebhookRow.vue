@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuChip, AuIcon, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, ListChecks, Trash2, Webhook} from '@lucide/vue'
@@ -6,11 +7,7 @@ import {Ellipsis, ListChecks, Trash2, Webhook} from '@lucide/vue'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {getDisplayName} from '@/modules/user/displayName'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import type {ListedWebhook} from './useWebhooks'
 import WebhookEventsEditor from './WebhookEventsEditor.vue'
@@ -49,7 +46,7 @@ const shown = computed(() => sorted.value.slice(0, VISIBLE_EVENTS))
 const hidden = computed(() => sorted.value.slice(VISIBLE_EVENTS))
 const author = computed(() => props.webhook.created_by ? getDisplayName(props.webhook.created_by) : '')
 
-const menu = computed<UiMenuEntry[]>(() => [
+const menu = computed<AuMenuEntry[]>(() => [
 	{label: t('projectWebhooks.editEvents'), icon: ListChecks, onSelect: () => emit('edit')},
 	{type: 'separator'},
 	{label: t('projectWebhooks.delete'), icon: Trash2, tone: 'danger', onSelect: () => emit('remove')},
@@ -62,7 +59,7 @@ const menu = computed<UiMenuEntry[]>(() => [
 			class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-inner bg-accent-subtle text-accent"
 			aria-hidden="true"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="Webhook"
 				size="xs"
 			/>
@@ -87,33 +84,33 @@ const menu = computed<UiMenuEntry[]>(() => [
 					:aria-label="t('projectWebhooks.events')"
 				>
 					<li v-if="everything">
-						<UiChip
+						<AuChip
 							tone="accent"
 							size="sm"
 						>
 							{{ t('projectWebhooks.allEvents') }}
-						</UiChip>
+						</AuChip>
 					</li>
 					<template v-else>
 						<li
 							v-for="event in shown"
 							:key="event"
 						>
-							<UiChip
+							<AuChip
 								size="sm"
 								class="font-mono"
 							>
 								{{ event }}
-							</UiChip>
+							</AuChip>
 						</li>
 						<li v-if="hidden.length">
-							<UiChip
+							<AuChip
 								size="sm"
 								class="font-mono text-ink-muted"
 								:title="hidden.join(', ')"
 							>
 								+{{ hidden.length }}
-							</UiChip>
+							</AuChip>
 						</li>
 					</template>
 				</ul>
@@ -142,7 +139,7 @@ const menu = computed<UiMenuEntry[]>(() => [
 				</p>
 			</template>
 		</div>
-		<UiMenu
+		<AuMenu
 			v-if="editable && !editing"
 			:items="menu"
 			:title="webhook.target_url"
@@ -155,6 +152,6 @@ const menu = computed<UiMenuEntry[]>(() => [
 					class="-me-1 pointer-coarse:size-10"
 				/>
 			</template>
-		</UiMenu>
+		</AuMenu>
 	</li>
 </template>

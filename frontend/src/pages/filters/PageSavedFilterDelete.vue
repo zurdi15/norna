@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 
@@ -7,7 +8,6 @@ import {useDeleteSavedFilterMutation} from '@/client/queries/savedFilters'
 import {useProject} from '@/composables/useProject'
 import {useTitle} from '@/composables/useTitle'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 /** Deleting a saved filter only removes the query; its tasks stay in their projects. */
 const props = withDefaults(defineProps<{
@@ -56,19 +56,20 @@ async function submit() {
 			{{ t('savedFilters.deleteDescription', {filter: project.title}) }}
 		</p>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
-				variant="danger"
+			</AuButton>
+			<AuButton
+				variant="secondary"
+				tone="danger"
 				:loading="remove.isPending.value"
 				@click="submit"
 			>
 				{{ t('savedFilters.delete') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

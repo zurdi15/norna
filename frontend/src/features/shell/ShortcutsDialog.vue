@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuDialog, AuKbd, AuSectionHeading} from 'audhumla'
 import {computed} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 
 import {SHORTCUTS} from '@/constants/shortcuts'
 import {useShellStore} from '@/stores/shell'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiKbd from '@/ui/UiKbd.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 import {KEYBOARD_SHORTCUTS, type Shortcut} from './shortcuts'
 
@@ -34,7 +32,7 @@ function steps(shortcut: Shortcut): string[][] {
 	>
 		{{ t('shell.shortcuts.title') }}
 	</button>
-	<UiDialog
+	<AuDialog
 		v-model:open="shell.shortcutsOpen"
 		:title="t('shell.shortcuts.title')"
 		size="lg"
@@ -45,7 +43,7 @@ function steps(shortcut: Shortcut): string[][] {
 				:key="group.title"
 				class="grid content-start gap-1"
 			>
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t(group.title)"
 					as="h3"
 				/>
@@ -59,11 +57,11 @@ function steps(shortcut: Shortcut): string[][] {
 							{{ t(shortcut.title) }}
 						</dt>
 						<dd>
-							<UiKbd :steps="steps(shortcut)" />
+							<AuKbd :steps="steps(shortcut)" />
 						</dd>
 					</div>
 				</dl>
 			</section>
 		</div>
-	</UiDialog>
+	</AuDialog>
 </template>

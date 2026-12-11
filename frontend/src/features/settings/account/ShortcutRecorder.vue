@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import {AuKbd, cn} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {X} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import {fieldBoxVariants} from '@/ui/field'
+import {fieldBoxVariants} from 'audhumla'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiKbd from '@/ui/UiKbd.vue'
 
 import {acceleratorToShortcut, eventToAccelerator} from './accelerator'
 
@@ -69,7 +68,7 @@ function onKeydown(event: KeyboardEvent) {
 				v-if="recording"
 				class="text-accent"
 			>{{ t('settingsAccount.general.shortcutRecording') }}</span>
-			<UiKbd
+			<AuKbd
 				v-else-if="accelerator"
 				:shortcut="acceleratorToShortcut(accelerator)"
 			/>

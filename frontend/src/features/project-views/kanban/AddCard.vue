@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner, AuTooltip, cn} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -11,10 +12,6 @@ import {useQuickAddSettings} from '@/features/tasks/useQuickAddSettings'
 import {success} from '@/message'
 import {parseTaskText, PREFIXES} from '@/modules/quickAddMagic'
 import {highlightMagic} from '@/modules/quickAddMagic/highlight'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
-import UiTooltip from '@/ui/UiTooltip.vue'
 
 import {bottomPosition} from './kanban'
 import {useKanbanBoard} from './useKanbanBoard'
@@ -142,12 +139,12 @@ function onBlur() {
 				@blur="onBlur"
 			/>
 		</div>
-		<UiSpinner
+		<AuSpinner
 			v-if="quickAdd.isPending.value"
 			class="absolute inset-e-2 top-2.5 text-ink-faint"
 		/>
 	</form>
-	<UiTooltip
+	<AuTooltip
 		v-else
 		:content="full ? t('kanban.fullHint') : undefined"
 	>
@@ -162,8 +159,8 @@ function onBlur() {
 			)"
 			@click="start"
 		>
-			<UiIcon :icon="full ? Ban : Plus" />
+			<AuIcon :icon="full ? Ban : Plus" />
 			{{ full ? t('kanban.full') : t('projectView.list.add') }}
 		</button>
-	</UiTooltip>
+	</AuTooltip>
 </template>

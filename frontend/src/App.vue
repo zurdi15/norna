@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import {AuConfirmHost, provideAudhumlaLocale} from 'audhumla'
 import {computed, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -17,7 +18,6 @@ import LinkShareShell from '@/features/shell/LinkShareShell.vue'
 import {DEFAULT_LANGUAGE, setLanguage, type SupportedLocale} from '@/i18n'
 import {error, success} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import UiConfirmHost from '@/ui/UiConfirmHost.vue'
 import UiToaster from '@/ui/UiToaster.vue'
 
 const authStore = useAuthStore()
@@ -30,7 +30,8 @@ if (isQuickAddMode) {
 	document.documentElement.style.background = 'transparent'
 	document.body.style.background = 'transparent'
 }
-const {t} = useI18n({useScope: 'global'})
+const {t, locale} = useI18n({useScope: 'global'})
+provideAudhumlaLocale(() => locale.value.startsWith('es') ? 'es' : 'en')
 
 // Auth pages and public routes render on their own; everything else needs a session.
 const standalone = computed(() => {
@@ -67,7 +68,7 @@ useServiceWorkerUpdate()
 			<AppShell v-else-if="authStore.authUser" />
 			<LinkShareShell v-else-if="authStore.authLinkShare" />
 		</AppReady>
-		<UiConfirmHost />
+		<AuConfirmHost />
 	</TooltipProvider>
 	<UiToaster />
 </template>

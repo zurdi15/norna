@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -7,8 +8,6 @@ import {Check} from '@lucide/vue'
 
 import {unsplashAuthor, unsplashBackgroundThumbnailQuery} from '@/client/queries/projectBackgrounds'
 import {useBlurHashUrl} from '@/composables/useBlurHashUrl'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import {unsplashProfileUrl, type UnsplashImage} from './useBackgroundSettings'
 
@@ -61,7 +60,7 @@ const blurHashUrl = useBlurHashUrl(() => props.image.blur_hash ?? '')
 				v-if="pending"
 				class="absolute inset-0 grid place-items-center bg-surface/70 text-accent backdrop-blur-xs"
 			>
-				<UiSpinner class="size-5" />
+				<AuSpinner class="size-5" />
 			</span>
 			<span
 				v-else-if="current"
@@ -70,7 +69,7 @@ const blurHashUrl = useBlurHashUrl(() => props.image.blur_hash ?? '')
 					shadow-raised
 				"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="Check"
 					size="xs"
 					:stroke="3"

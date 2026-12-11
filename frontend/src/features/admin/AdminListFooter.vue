@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
-import UiButton from '@/ui/UiButton.vue'
 
 /** Under a paged admin list: how many are showing, and the next page on demand. */
 defineProps<{
@@ -23,13 +23,13 @@ const {t, n} = useI18n()
 		<p class="font-mono text-2xs text-ink-faint tabular-nums">
 			{{ t('admin.shownOf', {shown: n(shown), total: n(total)}) }}
 		</p>
-		<UiButton
+		<AuButton
 			v-if="hasMore"
 			size="sm"
 			:loading="loading"
 			@click="emit('more')"
 		>
 			{{ t('admin.loadMore') }}
-		</UiButton>
+		</AuButton>
 	</div>
 </template>

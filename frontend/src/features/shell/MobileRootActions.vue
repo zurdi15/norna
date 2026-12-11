@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, useBreakpoints} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {Bell} from '@lucide/vue'
 
 import {useNotifications} from '@/composables/useNotifications'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import NotificationsPopover from './NotificationsPopover.vue'
 import UserMenu from './UserMenu.vue'
@@ -23,7 +22,7 @@ const {unreadCount} = useNotifications()
 				class="relative grid size-10 cursor-pointer place-items-center rounded-ctl text-ink-muted"
 				:aria-label="unreadCount > 0 ? t('notifications.titleWithUnread', {count: unreadCount}) : t('notifications.title')"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="Bell"
 					size="lg"
 				/>

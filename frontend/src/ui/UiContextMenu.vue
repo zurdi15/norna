@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuDialog, cn, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {ref} from 'vue'
 import {ContextMenuContent, ContextMenuPortal, ContextMenuRoot, ContextMenuTrigger} from 'reka-ui'
 import {onLongPress} from '@vueuse/core'
 
-import {cn} from './cn'
-import {useBreakpoints} from './composables/useBreakpoints'
-import {menuPanelClass, type UiMenuEntry} from './menu'
-import UiDialog from './UiDialog.vue'
+import {menuPanelClass} from './menu'
 import UiMenuItems from './UiMenuItems.vue'
 
 /**
@@ -15,7 +13,7 @@ import UiMenuItems from './UiMenuItems.vue'
  * so the long press isn't taken over by text selection or the native callout.
  */
 const props = withDefaults(defineProps<{
-	items: UiMenuEntry[]
+	items: AuMenuEntry[]
 	title: string
 	disabled?: boolean
 }>(), {
@@ -71,7 +69,7 @@ defineExpose({
 		@contextmenu.prevent
 	>
 		<slot />
-		<UiDialog
+		<AuDialog
 			v-model:open="sheetOpen"
 			:title="title"
 			presentation="sheet"
@@ -82,6 +80,6 @@ defineExpose({
 				:items="items"
 				@select="sheetOpen = false"
 			/>
-		</UiDialog>
+		</AuDialog>
 	</div>
 </template>

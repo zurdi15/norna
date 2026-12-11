@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuIcon, AuSkeleton, AuSpinner} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Download, PackageOpen} from '@lucide/vue'
@@ -18,11 +19,6 @@ import {usePasswordConfirmation} from '@/features/settings/data/usePasswordConfi
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import SettingsSection from '@/features/settings/SettingsSection.vue'
 import {error as showError, success} from '@/message'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 /**
  * A copy of everything in the account, as a zip another Norna can import.
@@ -97,10 +93,10 @@ async function download() {
 				class="flex items-center gap-3 py-3"
 				aria-hidden="true"
 			>
-				<UiSkeleton class="size-9" />
+				<AuSkeleton class="size-9" />
 				<div class="grid flex-1 gap-1.5">
-					<UiSkeleton class="h-4 w-48" />
-					<UiSkeleton class="h-3 w-64" />
+					<AuSkeleton class="h-4 w-48" />
+					<AuSkeleton class="h-3 w-64" />
 				</div>
 			</div>
 			<div
@@ -109,7 +105,7 @@ async function download() {
 				role="status"
 			>
 				<span class="grid size-9 shrink-0 place-items-center rounded-ctl bg-surface-sunken text-accent">
-					<UiSpinner />
+					<AuSpinner />
 				</span>
 				<div class="grid min-w-0 gap-0.5">
 					<p class="text-base font-medium">
@@ -125,14 +121,14 @@ async function download() {
 				class="flex flex-wrap items-center gap-x-4 gap-y-3 py-3"
 			>
 				<DataExportSummary :data-export="dataExport" />
-				<UiButton
+				<AuButton
 					:icon="Download"
 					:loading="directDownload.isPending.value"
 					class="max-md:w-full"
 					@click="download"
 				>
 					{{ t('settingsData.download.submit') }}
-				</UiButton>
+				</AuButton>
 			</div>
 			<div
 				v-else
@@ -141,7 +137,7 @@ async function download() {
 				<span
 					class="grid size-9 shrink-0 place-items-center rounded-ctl border border-dashed border-line-strong text-ink-faint"
 				>
-					<UiIcon :icon="PackageOpen" />
+					<AuIcon :icon="PackageOpen" />
 				</span>
 				{{ t('settingsData.export.none') }}
 			</div>
@@ -165,7 +161,7 @@ async function download() {
 					:error="fieldError"
 					class="md:max-w-sm"
 				/>
-				<UiButton
+				<AuButton
 					type="submit"
 					variant="primary"
 					:icon="PackageOpen"
@@ -174,11 +170,11 @@ async function download() {
 					class="max-md:w-full md:justify-self-start"
 				>
 					{{ t('settingsData.export.request') }}
-				</UiButton>
+				</AuButton>
 			</form>
 		</SettingsSection>
 
-		<UiDialog
+		<AuDialog
 			v-model:open="downloadOpen"
 			:title="t('settingsData.download.title')"
 			:description="t('settingsData.download.dialogDescription')"
@@ -189,6 +185,6 @@ async function download() {
 				:data-export="dataExport"
 				@downloaded="downloadOpen = false"
 			/>
-		</UiDialog>
+		</AuDialog>
 	</SettingsPage>
 </template>

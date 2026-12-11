@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuIcon, AuSectionHeading} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
@@ -16,9 +17,6 @@ import {parseScopes} from '@/features/settings/integrations/tokenPermissions'
 import {useApiTokens, useTokenRoutes} from '@/features/settings/integrations/useIntegrations'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {apiV2Url} from '@/helpers/apiUrl'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 /** Tokens that let scripts and other apps use the API without the account's password. */
 defineOptions({inheritAttrs: false})
@@ -73,14 +71,14 @@ function startCreating() {
 		:description="t('settingsIntegrations.apiTokens.description')"
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="primary"
 				size="sm"
 				:icon="Plus"
 				@click="startCreating"
 			>
 				{{ t('settingsIntegrations.tokens.new') }}
-			</UiButton>
+			</AuButton>
 		</template>
 		<NewSecretNotice
 			v-if="created?.token"
@@ -89,7 +87,7 @@ function startCreating() {
 			@done="created = null"
 		/>
 		<section class="grid gap-1">
-			<UiSectionHeading
+			<AuSectionHeading
 				:title="t('settingsIntegrations.apiTokens.listTitle')"
 				:count="tokens.isSuccess.value ? sorted.length : undefined"
 			/>
@@ -114,7 +112,7 @@ function startCreating() {
 			class="inline-flex items-center gap-1 justify-self-start text-sm text-accent hover:underline"
 		>
 			{{ t('settingsIntegrations.apiTokens.docs') }}
-			<UiIcon
+			<AuIcon
 				:icon="ExternalLink"
 				size="xs"
 			/>

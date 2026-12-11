@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField} from 'audhumla'
 import {computed, reactive, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {KeyRound} from '@lucide/vue'
@@ -12,9 +13,6 @@ import {validatePassword} from '@/helpers/validatePassword'
 import {getErrorText, success} from '@/message'
 import {problemCode} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
 
 /**
  * Changes the password with the same rules as registration. The server then signs out
@@ -90,12 +88,12 @@ async function submit() {
 		:title="t('settings.nav.password')"
 		:description="t('settingsAccount.password.description')"
 	>
-		<UiAlert
+		<AuAlert
 			v-if="!isLocal"
 			tone="info"
 		>
 			{{ t('settingsAccount.managedByProvider', {provider}) }}
-		</UiAlert>
+		</AuAlert>
 		<SettingsSection
 			v-else
 			:title="t('settingsAccount.password.changeTitle')"
@@ -105,12 +103,12 @@ async function submit() {
 				novalidate
 				@submit.prevent="submit"
 			>
-				<UiAlert
+				<AuAlert
 					v-if="serverErrors.form"
 					tone="danger"
 				>
 					{{ serverErrors.form }}
-				</UiAlert>
+				</AuAlert>
 				<!-- Lets password managers match the new password to this account. -->
 				<input
 					type="text"
@@ -122,7 +120,7 @@ async function submit() {
 					aria-hidden="true"
 					readonly
 				>
-				<UiField
+				<AuField
 					:label="t('settingsAccount.currentPassword')"
 					:error="errors.current"
 				>
@@ -132,8 +130,8 @@ async function submit() {
 						@blur="touched.current = true"
 						@input="delete serverErrors.current"
 					/>
-				</UiField>
-				<UiField
+				</AuField>
+				<AuField
 					:label="t('settingsAccount.password.new')"
 					:hint="t('auth.register.passwordHint')"
 					:error="errors.next"
@@ -143,8 +141,8 @@ async function submit() {
 						autocomplete="new-password"
 						@blur="touched.next = true"
 					/>
-				</UiField>
-				<UiField
+				</AuField>
+				<AuField
 					:label="t('settingsAccount.password.repeat')"
 					:error="errors.repeat"
 				>
@@ -153,16 +151,16 @@ async function submit() {
 						autocomplete="new-password"
 						@blur="touched.repeat = true"
 					/>
-				</UiField>
+				</AuField>
 				<div>
-					<UiButton
+					<AuButton
 						type="submit"
 						variant="primary"
 						:icon="KeyRound"
 						:loading="change.isPending.value || signingIn"
 					>
 						{{ t('settingsAccount.password.submit') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</form>
 		</SettingsSection>

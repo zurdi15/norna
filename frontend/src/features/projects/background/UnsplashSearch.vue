@@ -1,16 +1,10 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuIcon, AuInput, AuSectionHeading, AuSkeleton, AuSpinner} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {refDebounced} from '@vueuse/core'
 import {Search} from '@lucide/vue'
 
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import {UNSPLASH_URL, useUnsplashSearch} from './useBackgroundSettings'
 import UnsplashThumbnail from './UnsplashThumbnail.vue'
@@ -34,7 +28,7 @@ const search = useUnsplashSearch(term, true)
 
 <template>
 	<section class="grid gap-3">
-		<UiSectionHeading :title="t('projectBackground.unsplash')">
+		<AuSectionHeading :title="t('projectBackground.unsplash')">
 			<template #actions>
 				<a
 					:href="UNSPLASH_URL"
@@ -43,8 +37,8 @@ const search = useUnsplashSearch(term, true)
 					class="font-mono text-2xs text-ink-faint hover:text-ink"
 				>{{ t('projectBackground.poweredBy') }}</a>
 			</template>
-		</UiSectionHeading>
-		<UiInput
+		</AuSectionHeading>
+		<AuInput
 			v-model="query"
 			type="search"
 			enterkeyhint="search"
@@ -53,38 +47,38 @@ const search = useUnsplashSearch(term, true)
 			:aria-label="t('projectBackground.search')"
 		>
 			<template #leading>
-				<UiIcon
+				<AuIcon
 					:icon="Search"
 					size="sm"
 				/>
 			</template>
 			<template #trailing>
-				<UiSpinner
+				<AuSpinner
 					v-if="search.isFetching.value && !search.isFetchingNextPage.value"
 					class="text-ink-faint"
 				/>
 			</template>
-		</UiInput>
-		<UiAlert
+		</AuInput>
+		<AuAlert
 			v-if="search.isError.value"
 			tone="danger"
 		>
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				{{ t('projectBackground.searchError') }}
-				<UiButton
+				<AuButton
 					size="sm"
 					@click="search.refetch()"
 				>
 					{{ t('projectBackground.retry') }}
-				</UiButton>
+				</AuButton>
 			</div>
-		</UiAlert>
+		</AuAlert>
 		<div
 			v-else-if="search.isPending.value"
 			class="grid grid-cols-2 gap-2 sm:grid-cols-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="n in 6"
 				:key="n"
 				class="aspect-16/10 h-auto"
@@ -114,14 +108,14 @@ const search = useUnsplashSearch(term, true)
 			>
 				{{ t('projectBackground.noResults') }}
 			</p>
-			<UiButton
+			<AuButton
 				v-if="search.hasNextPage.value && search.images.value.length"
 				class="justify-self-center"
 				:loading="search.isFetchingNextPage.value"
 				@click="search.fetchNextPage()"
 			>
 				{{ t('kanban.loadMore') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</section>
 </template>

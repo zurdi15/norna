@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, inject} from 'vue'
 import {Check} from '@lucide/vue'
 
@@ -7,8 +8,6 @@ import {useTask} from '@/composables/useTask'
 import {getProjectTitle} from '@/helpers/getProjectTitle'
 import {parseTaskIdFromUrl} from '@/helpers/parseTaskIdFromUrl'
 import {getTaskIdentifier} from '@/modules/task/task'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {taskLinkCurrentProjectIdKey} from './taskLinkContext'
 
@@ -73,7 +72,7 @@ function onClick(event: MouseEvent) {
 		>{{ projectPrefix }} ›</span>
 		<span class="shrink-0 font-mono text-xs text-ink-faint">{{ getTaskIdentifier(task) }}</span>
 		<span :class="cn('min-w-0 truncate', task.done && 'text-ink-muted line-through')">{{ task.title }}</span>
-		<UiIcon
+		<AuIcon
 			v-if="task.done"
 			:icon="Check"
 			:label="$t('task.attributes.done')"

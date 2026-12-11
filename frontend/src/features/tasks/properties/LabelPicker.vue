@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -9,7 +10,6 @@ import {useLabels} from '@/composables/useLabels'
 import {getRandomColorHex} from '@/helpers/color/randomColor'
 import {useAuthStore} from '@/stores/auth'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiListbox from '@/ui/UiListbox.vue'
 
 type LabelWithId = Label & {id: number}
 
@@ -62,7 +62,7 @@ async function create(title: string) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		v-model:query="query"
 		:model-value="selectedIds"
 		:items="items"
@@ -80,5 +80,5 @@ async function create(title: string) {
 			<UiColorDot :color="item.hex_color" />
 			<span class="min-w-0 flex-1 truncate">{{ item.title }}</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

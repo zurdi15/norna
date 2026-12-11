@@ -27,7 +27,7 @@ function mountGuide() {
 			plugins: [createI18n({legacy: false, locale: 'en', messages: {en}})],
 			stubs: {
 				UiIconButton: {props: ['label'], emits: ['click'], template: '<button type="button" :aria-label="label" @click="$emit(\'click\')" />'},
-				UiSelect: {
+				AuSelect: {
 					props: ['modelValue', 'items'],
 					emits: ['update:modelValue'],
 					template: '<select :value="modelValue" @change="$emit(\'update:modelValue\', $event.target.value)"><option v-for="item in items" :key="item.value" :value="item.value">{{ item.label }}</option></select>',

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import {AuInput} from 'audhumla'
 import {ref, watch} from 'vue'
 
-import UiInput from '@/ui/UiInput.vue'
 
 /**
  * A text field for a setting that saves on its own: edits stay local until Enter or
@@ -44,7 +44,7 @@ function cancel(event: KeyboardEvent) {
 </script>
 
 <template>
-	<UiInput
+	<AuInput
 		v-bind="$attrs"
 		v-model="draft"
 		@input="editing = true"

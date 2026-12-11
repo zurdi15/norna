@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {AuSwitch} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import SettingsRow from '@/features/settings/SettingsRow.vue'
 import SettingsSection from '@/features/settings/SettingsSection.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import TimeInput from '../TimeInput.vue'
 import {useAccountSettings} from '../useAccountSettings'
@@ -20,7 +20,7 @@ const {settings, save} = useAccountSettings()
 			:label="t('settingsAccount.general.emailReminders')"
 			:description="t('settingsAccount.general.emailRemindersDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="settings.email_reminders_enabled"
@@ -32,7 +32,7 @@ const {settings, save} = useAccountSettings()
 			:label="t('settingsAccount.general.overdueReminders')"
 			:description="t('settingsAccount.general.overdueRemindersDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="settings.overdue_tasks_reminders_enabled"

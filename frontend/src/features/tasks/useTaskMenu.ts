@@ -1,3 +1,4 @@
+import {type AuMenuEntry} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 import {
@@ -20,7 +21,6 @@ import {getDateWithTime} from '@/helpers/time/getDateWithTime'
 import {getTaskDate} from '@/modules/task/task'
 import {useTaskActionsStore} from '@/stores/taskActions'
 import {addDays, startOfDay} from '@/helpers/time/dateMath'
-import type {UiMenuEntry} from '@/ui/menu'
 
 import {useTaskLink} from './useTaskLink'
 
@@ -44,13 +44,13 @@ export function useTaskMenu() {
 
 	// onDeleted lets the detail leave the page of a task that no longer exists.
 	// Tasks of a read-only project can only be opened and shared.
-	return (task: Task, options: {onDeleted?: () => void, readOnly?: boolean} = {}): UiMenuEntry[] => {
-		const open: UiMenuEntry = {
+	return (task: Task, options: {onDeleted?: () => void, readOnly?: boolean} = {}): AuMenuEntry[] => {
+		const open: AuMenuEntry = {
 			label: t('tasks.actions.open'),
 			icon: PanelRightOpen,
 			onSelect: () => void router.push(taskLink(task.id ?? 0)),
 		}
-		const copyLink: UiMenuEntry = {
+		const copyLink: AuMenuEntry = {
 			label: t('tasks.actions.copyLink'),
 			icon: Link,
 			onSelect: () => void actions.copyLink(task),

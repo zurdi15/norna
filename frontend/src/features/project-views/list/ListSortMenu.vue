@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuMenu, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowUpDown} from '@lucide/vue'
 
 import type {SortBy} from '@/composables/useTaskList'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiButton from '@/ui/UiButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 /** The orders a list offers, by hand first. The server breaks ties by id. */
 const sortBy = defineModel<SortBy>({required: true})
@@ -24,7 +22,7 @@ const OPTIONS = [
 
 const current = computed(() => OPTIONS.find(option => option.key === Object.keys(sortBy.value)[0]) ?? OPTIONS[0])
 
-const items = computed<UiMenuEntry[]>(() => OPTIONS.map(option => ({
+const items = computed<AuMenuEntry[]>(() => OPTIONS.map(option => ({
 	label: t(`projectView.sort.${option.key}`),
 	checked: option.key === current.value.key,
 	onSelect: () => sortBy.value = {...option.sort},
@@ -32,12 +30,12 @@ const items = computed<UiMenuEntry[]>(() => OPTIONS.map(option => ({
 </script>
 
 <template>
-	<UiMenu
+	<AuMenu
 		:items="items"
 		:title="t('projectView.sort.heading')"
 	>
 		<template #trigger>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon="ArrowUpDown"
@@ -45,7 +43,7 @@ const items = computed<UiMenuEntry[]>(() => OPTIONS.map(option => ({
 				class="shrink-0 text-ink-muted"
 			>
 				<span class="hidden @md:inline">{{ t(`projectView.sort.${current.key}`) }}</span>
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiMenu>
+	</AuMenu>
 </template>

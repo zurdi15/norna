@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 import {Check} from '@lucide/vue'
 
 import {PRIORITIES} from '@/constants/priorities'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 const props = withDefaults(defineProps<{
 	// Names the checkbox, e.g. "Complete “Pay the rent”".
@@ -59,7 +58,7 @@ const tone = computed(() => {
 		)"
 		@click.stop="done = !done"
 	>
-		<UiIcon
+		<AuIcon
 			:icon="Check"
 			:stroke="3.25"
 			:size="size === 'lg' ? 'sm' : 'xs'"

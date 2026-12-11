@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuEmptyState, AuSkeleton, confirm, useBreakpoints} from 'audhumla'
 import {computed, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ImageUp, Trash2} from '@lucide/vue'
@@ -15,12 +16,6 @@ import UnsplashSearch from '@/features/projects/background/UnsplashSearch.vue'
 import {useBackgroundSettings} from '@/features/projects/background/useBackgroundSettings'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import {useConfigStore} from '@/stores/config'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import {confirm} from '@/ui/confirm'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** The picture behind a project: uploaded, picked from Unsplash, or none. */
 const props = withDefaults(defineProps<{
@@ -99,7 +94,7 @@ async function removeBackground() {
 		:title="t('projectBackground.title')"
 		:in-modal="inModal"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			v-if="!uploadEnabled && !unsplashEnabled"
 			:title="t('projectBackground.disabledTitle')"
 			:description="t('projectBackground.disabledDescription')"
@@ -110,19 +105,19 @@ async function removeBackground() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-32 rounded-card" />
-			<UiSkeleton class="h-9 w-40" />
+			<AuSkeleton class="h-32 rounded-card" />
+			<AuSkeleton class="h-9 w-40" />
 		</div>
 		<div
 			v-else
 			class="grid gap-6"
 		>
-			<UiAlert
+			<AuAlert
 				v-if="!canWrite"
 				tone="info"
 			>
 				{{ t('projectBackground.readOnly') }}
-			</UiAlert>
+			</AuAlert>
 			<div class="grid gap-3">
 				<BackgroundPreview
 					:src="background"
@@ -137,13 +132,13 @@ async function removeBackground() {
 					class="flex flex-wrap items-center gap-2"
 				>
 					<template v-if="uploadEnabled">
-						<UiButton
+						<AuButton
 							:icon="ImageUp"
 							:loading="upload.isPending.value"
 							@click="fileInput?.click()"
 						>
 							{{ hasBackground ? t('projectBackground.replace') : t('projectBackground.upload') }}
-						</UiButton>
+						</AuButton>
 						<input
 							ref="fileInput"
 							type="file"
@@ -152,7 +147,7 @@ async function removeBackground() {
 							@change="onPicked"
 						>
 					</template>
-					<UiButton
+					<AuButton
 						v-if="hasBackground"
 						variant="ghost"
 						:icon="Trash2"
@@ -161,7 +156,7 @@ async function removeBackground() {
 						@click="removeBackground"
 					>
 						{{ t('projectBackground.remove') }}
-					</UiButton>
+					</AuButton>
 					<p
 						v-if="uploadEnabled"
 						class="basis-full text-xs text-ink-faint"
@@ -181,12 +176,12 @@ async function removeBackground() {
 			v-if="inModal"
 			#actions
 		>
-			<UiButton
+			<AuButton
 				variant="secondary"
 				@click="emit('close')"
 			>
 				{{ t('ui.close') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

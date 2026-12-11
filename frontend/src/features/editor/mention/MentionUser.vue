@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed} from 'vue'
 import {nodeViewProps, NodeViewWrapper} from '@tiptap/vue-3'
 
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import {cn} from '@/ui/cn'
 
 const props = defineProps(nodeViewProps)
 

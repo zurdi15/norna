@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -11,7 +12,6 @@ import {useActiveTimer, useTimerEvents} from '@/composables/useActiveTimer'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import DetailSection from '@/features/tasks/detail/DetailSection.vue'
 import {useAuthStore} from '@/stores/auth'
-import UiButton from '@/ui/UiButton.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {entrySeconds, formatDuration, formatElapsed, totalSeconds} from './duration'
@@ -89,7 +89,7 @@ const isOwn = (entry: TimeEntry) => entry.user_id === authStore.info?.id
 		:count="entries.length ? formatDuration(total) : undefined"
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				v-if="runningHere"
 				variant="ghost"
 				size="sm"
@@ -100,8 +100,8 @@ const isOwn = (entry: TimeEntry) => entry.user_id === authStore.info?.id
 			>
 				{{ t('timeTracking.stop') }}
 				<span class="font-mono tabular-nums">{{ elapsed }}</span>
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				v-else
 				variant="ghost"
 				size="sm"
@@ -111,7 +111,7 @@ const isOwn = (entry: TimeEntry) => entry.user_id === authStore.info?.id
 				@click="startTimer"
 			>
 				{{ t('timeTracking.start') }}
-			</UiButton>
+			</AuButton>
 			<UiIconButton
 				:icon="Plus"
 				:label="t('timeTracking.logTime')"

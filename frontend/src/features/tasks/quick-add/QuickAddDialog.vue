@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuDialog} from 'audhumla'
 import {computed} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -7,7 +8,6 @@ import {SHORTCUTS} from '@/constants/shortcuts'
 import {useProjects} from '@/composables/useProjects'
 import {useAuthStore} from '@/stores/auth'
 import {useShellStore} from '@/stores/shell'
-import UiDialog from '@/ui/UiDialog.vue'
 
 import QuickAddComposer from './QuickAddComposer.vue'
 
@@ -45,7 +45,7 @@ const defaultProjectId = computed(() => {
 	>
 		{{ t('quickAdd.title') }}
 	</button>
-	<UiDialog
+	<AuDialog
 		v-model:open="shell.quickAddOpen"
 		:title="t('quickAdd.title')"
 		hide-title
@@ -53,5 +53,5 @@ const defaultProjectId = computed(() => {
 		body-class="p-0"
 	>
 		<QuickAddComposer :default-project-id="defaultProjectId" />
-	</UiDialog>
+	</AuDialog>
 </template>

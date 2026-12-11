@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import {AuListbox, AuProgress} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
-import UiListbox from '@/ui/UiListbox.vue'
-import UiProgress from '@/ui/UiProgress.vue'
 
 const emit = defineEmits<{
 	select: [percent: number]
@@ -26,7 +25,7 @@ function pick(step: number) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		:model-value="selected"
 		:items="items"
 		:item-key="item => item.id"
@@ -37,11 +36,11 @@ function pick(step: number) {
 		@select="pick"
 	>
 		<template #item="{item}">
-			<UiProgress
+			<AuProgress
 				:value="item.id"
 				class="w-16"
 			/>
 			<span class="min-w-0 flex-1 font-mono text-xs tabular-nums">{{ item.title }}</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

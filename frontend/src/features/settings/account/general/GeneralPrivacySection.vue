@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {AuSwitch} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import SettingsRow from '@/features/settings/SettingsRow.vue'
 import SettingsSection from '@/features/settings/SettingsSection.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import {useAccountSettings} from '../useAccountSettings'
 
@@ -19,7 +19,7 @@ const {settings, save} = useAccountSettings()
 			:label="t('settingsAccount.general.discoverableByName')"
 			:description="t('settingsAccount.general.discoverableByNameDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="settings.discoverable_by_name"
@@ -31,7 +31,7 @@ const {settings, save} = useAccountSettings()
 			:label="t('settingsAccount.general.discoverableByEmail')"
 			:description="t('settingsAccount.general.discoverableByEmailDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="settings.discoverable_by_email"

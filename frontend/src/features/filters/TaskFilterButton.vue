@@ -1,15 +1,10 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuIcon, AuSwitch, cn, useBreakpoints} from 'audhumla'
 import {computed, ref, useId, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ListFilter} from '@lucide/vue'
 
-import {iconButtonSizes} from '@/ui/button'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
+import {iconButtonSizes} from 'audhumla'
 
 import {useFilterConversion, useFilterData} from './filterData'
 import FilterInput from './FilterInput.vue'
@@ -98,14 +93,14 @@ function clear() {
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="t('filters.title')"
 		align="end"
 		class="w-88"
 	>
 		<template #trigger>
-			<UiButton
+			<AuButton
 				v-if="isMd"
 				variant="ghost"
 				size="sm"
@@ -123,21 +118,21 @@ function clear() {
 					>{{ conditions }}</span>
 					<span class="sr-only">, {{ activeLabel }}</span>
 				</template>
-			</UiButton>
+			</AuButton>
 			<!-- Phones share the row with the view switcher: icon only, with a dot while a filter is on. -->
-			<UiButton
+			<AuButton
 				v-else
 				variant="ghost"
 				:class="cn(iconButtonSizes.md, active && 'text-accent hover:text-accent')"
 				:aria-label="active ? `${t('projectView.filter')}, ${activeLabel}` : t('projectView.filter')"
 			>
-				<UiIcon :icon="ListFilter" />
+				<AuIcon :icon="ListFilter" />
 				<span
 					v-if="active"
 					class="absolute inset-e-1.5 top-1.5 size-2 rounded-full bg-accent ring-2 ring-canvas"
 					aria-hidden="true"
 				/>
-			</UiButton>
+			</AuButton>
 		</template>
 
 		<!-- On a phone the sheet focuses the form, not the query: the keyboard would cover the switches. -->
@@ -162,7 +157,7 @@ function clear() {
 						:for="doneId"
 						class="min-w-0 flex-1 cursor-pointer text-base pointer-coarse:text-md"
 					>{{ t('filters.showDone') }}</label>
-					<UiSwitch
+					<AuSwitch
 						:id="doneId"
 						v-model="showDone"
 					/>
@@ -180,7 +175,7 @@ function clear() {
 							{{ t('filters.includeNullsHint') }}
 						</p>
 					</div>
-					<UiSwitch
+					<AuSwitch
 						:id="nullsId"
 						v-model="includeNulls"
 						:aria-describedby="nullsHintId"
@@ -200,22 +195,22 @@ function clear() {
 					isMd ? 'flex items-center justify-end gap-2' : 'grid grid-cols-2 gap-2',
 				)"
 			>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					:size="isMd ? 'sm' : 'md'"
 					:disabled="!canClear"
 					@click="clear"
 				>
 					{{ t('filters.clear') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					type="submit"
 					variant="primary"
 					:size="isMd ? 'sm' : 'md'"
 				>
 					{{ t('projectView.applyFilter') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</form>
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

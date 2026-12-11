@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuSelect, AuSwitch} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -7,8 +8,6 @@ import SettingsSection from '@/features/settings/SettingsSection.vue'
 import {RELATION_KINDS} from '@/features/tasks/detail/relationKinds'
 import {PREFIXES, PrefixMode} from '@/modules/quickAddMagic/prefixes'
 import type {IRelationKind} from '@/types/IRelationKind'
-import UiSelect from '@/ui/UiSelect.vue'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 import QuickAddRemindersField from '../QuickAddRemindersField.vue'
 import FeaturedLabelsField from '../FeaturedLabelsField.vue'
@@ -41,7 +40,7 @@ const relationItems = computed(() => RELATION_KINDS.map(value => ({value, label:
 			:description="magicDescription"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="magicItems"
 				:model-value="frontend.quick_add_magic_mode"
 				@update:modelValue="mode => mode && saveFrontend({quick_add_magic_mode: mode})"
@@ -88,7 +87,7 @@ const relationItems = computed(() => RELATION_KINDS.map(value => ({value, label:
 			:description="t('settingsAccount.general.relationKindDescription')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="relationItems"
 				:model-value="frontend.default_task_relation_type"
 				@update:modelValue="kind => kind && saveFrontend({default_task_relation_type: kind as IRelationKind})"
@@ -99,7 +98,7 @@ const relationItems = computed(() => RELATION_KINDS.map(value => ({value, label:
 			:label="t('settingsAccount.general.playSound')"
 			:description="t('settingsAccount.general.playSoundDescription')"
 		>
-			<UiSwitch
+			<AuSwitch
 				:id="id"
 				:aria-describedby="describedBy"
 				:model-value="frontend.play_sound_when_done"

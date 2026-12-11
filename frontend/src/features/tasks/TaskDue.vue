@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Calendar, CalendarX2} from '@lucide/vue'
 
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 const props = withDefaults(defineProps<{
 	date: Date
@@ -34,7 +33,7 @@ const text = computed(() => dates.short(props.date))
 			props.class,
 		)"
 	>
-		<UiIcon
+		<AuIcon
 			:icon="state === 'overdue' ? CalendarX2 : Calendar"
 			size="xs"
 		/>

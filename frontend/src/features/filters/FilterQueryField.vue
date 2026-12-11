@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuSwitch} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useFilterConversion} from './filterData'
 import FilterInput from './FilterInput.vue'
 import {hidesDoneTasks, setShowDoneTasks} from './filterQuery'
-import UiSwitch from '@/ui/UiSwitch.vue'
 
 /**
  * A filter query edited with names but stored with ids (the api format), plus the
@@ -54,7 +54,7 @@ const showDone = computed({
 			class="flex cursor-pointer items-center justify-between gap-4 text-sm"
 		>
 			{{ t('filters.showDone') }}
-			<UiSwitch v-model="showDone" />
+			<AuSwitch v-model="showDone" />
 		</label>
 	</div>
 </template>

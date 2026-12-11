@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuChip, AuEmptyState, AuIcon, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -12,14 +13,7 @@ import InviteLinkDialog from '@/features/admin/InviteLinkDialog.vue'
 import {hasExpired} from '@/features/settings/integrations/format'
 import NewSecretNotice from '@/features/settings/integrations/NewSecretNotice.vue'
 import {useConfigStore} from '@/stores/config'
-import {confirm} from '@/ui/confirm'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** Links that let people register without public sign-up; each link's secret shows only once. */
 defineOptions({inheritAttrs: false})
@@ -74,13 +68,13 @@ async function deleteLink(link: UserInviteLink) {
 			<p class="min-w-0 flex-1 text-sm text-pretty text-ink-muted">
 				{{ t('admin.invites.description') }}
 			</p>
-			<UiButton
+			<AuButton
 				variant="primary"
 				:icon="Plus"
 				@click="dialogOpen = true"
 			>
 				{{ t('admin.invites.new') }}
-			</UiButton>
+			</AuButton>
 		</div>
 
 		<div
@@ -95,38 +89,38 @@ async function deleteLink(link: UserInviteLink) {
 			/>
 		</div>
 
-		<UiAlert
+		<AuAlert
 			v-if="links.isError.value"
 			tone="danger"
 			class="mx-4 @2xl:mx-6"
 		>
 			{{ t('admin.loadFailed') }}
-		</UiAlert>
+		</AuAlert>
 		<div
 			v-else-if="links.isPending.value"
 			class="grid gap-4 px-4 pt-2 @2xl:px-6"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 3"
 				:key="index"
 				class="h-8"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!list.length"
 			:title="t('admin.invites.emptyTitle')"
 			:description="t('admin.invites.emptyDescription')"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="Link2"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<ul
 			v-else
 			role="list"
@@ -145,13 +139,13 @@ async function deleteLink(link: UserInviteLink) {
 							class="truncate text-base pointer-coarse:text-md"
 							:class="isSpent(link) && 'text-ink-muted'"
 						>{{ link.name }}</span>
-						<UiChip
+						<AuChip
 							v-if="isSpent(link)"
 							size="sm"
 							class="shrink-0"
 						>
 							{{ t('admin.invites.spent') }}
-						</UiChip>
+						</AuChip>
 					</p>
 					<p class="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs text-ink-faint">
 						<span class="font-mono tabular-nums">{{ t('admin.invites.uses', {uses: n(link.uses ?? 0), max: link.max_uses ? n(link.max_uses) : '∞'}) }}</span>

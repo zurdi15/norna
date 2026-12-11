@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import {confirm} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import {useDeleteApiTokenMutation, type TokenPermissions} from '@/client/queries/apiTokens'
-import {confirm} from '@/ui/confirm'
 
 import ApiTokenRow from './ApiTokenRow.vue'
 import type {ListedApiToken} from './useIntegrations'

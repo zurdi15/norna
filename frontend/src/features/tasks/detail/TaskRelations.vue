@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuIcon, AuProgress, AuSpinner} from 'audhumla'
 import {computed, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Link2, Plus} from '@lucide/vue'
@@ -7,11 +8,6 @@ import type {Task} from '@/client/generated'
 import {useQuickAddTaskMutation, type TaskDetail} from '@/client/queries/tasks'
 import {useCreateRelationMutation, useDeleteRelationMutation} from '@/client/queries/taskRelations'
 import type {RelationKind} from '@/modules/task/relations'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiProgress from '@/ui/UiProgress.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import {useQuickAddSettings} from '../useQuickAddSettings'
 import DetailSection from './DetailSection.vue'
@@ -93,28 +89,28 @@ function unrelate(kind: RelationKind, other: Task) {
 			v-if="editable"
 			#actions
 		>
-			<UiAdaptivePopover
+			<AuAdaptivePopover
 				v-model:open="pickerOpen"
 				:title="t('taskDetail.relations.link')"
 				align="end"
 			>
 				<template #trigger>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="Link2"
 						class="-me-2 text-ink-faint"
 					>
 						{{ t('taskDetail.relations.link') }}
-					</UiButton>
+					</AuButton>
 				</template>
 				<RelationPicker
 					:task="task"
 					@done="pickerOpen = false"
 				/>
-			</UiAdaptivePopover>
+			</AuAdaptivePopover>
 		</template>
-		<UiProgress
+		<AuProgress
 			v-if="subtasks.length"
 			:value="subtasksDone"
 			:max="subtasks.length"
@@ -137,8 +133,8 @@ function unrelate(kind: RelationKind, other: Task) {
 			"
 			@submit.prevent="addSubtask"
 		>
-			<UiSpinner v-if="adding" />
-			<UiIcon
+			<AuSpinner v-if="adding" />
+			<AuIcon
 				v-else
 				:icon="Plus"
 			/>

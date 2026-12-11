@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ban, Pipette} from '@lucide/vue'
 
-import {cn} from './cn'
-import UiIcon from './UiIcon.vue'
 import {toCssHex} from '@/helpers/color/toCssHex'
 
 const props = withDefaults(defineProps<{
@@ -59,7 +58,7 @@ const swatchClass = 'relative grid size-7 cursor-pointer place-items-center roun
 			:class="cn(swatchClass, 'border border-line-strong text-ink-faint', current === '' && 'ring-2 ring-accent')"
 			@click="model = ''"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="Ban"
 				size="sm"
 			/>
@@ -79,7 +78,7 @@ const swatchClass = 'relative grid size-7 cursor-pointer place-items-center roun
 			:class="cn(swatchClass, 'border border-dashed border-line-strong text-ink-muted', isCustom && 'ring-2 ring-accent')"
 			:style="isCustom ? {backgroundColor: current, borderStyle: 'solid'} : undefined"
 		>
-			<UiIcon
+			<AuIcon
 				v-if="!isCustom"
 				:icon="Pipette"
 				size="sm"

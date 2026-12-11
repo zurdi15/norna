@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import {AuButton, AuField} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
 
 import WebhookEventsPicker from './WebhookEventsPicker.vue'
 
@@ -40,7 +39,7 @@ function save() {
 		class="grid gap-3"
 		@submit.prevent="save"
 	>
-		<UiField
+		<AuField
 			:label="t('projectWebhooks.events')"
 			:error="error"
 			hide-label
@@ -50,21 +49,21 @@ function save() {
 				:events="events"
 				:loading="eventsLoading"
 			/>
-		</UiField>
+		</AuField>
 		<div class="flex flex-wrap justify-end gap-2">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="emit('cancel')"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				variant="primary"
 				:loading="saving"
 			>
 				{{ t('projectSettings.save') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</form>
 </template>

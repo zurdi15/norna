@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuIcon, AuSectionHeading, AuSkeleton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ExternalLink, Plus} from '@lucide/vue'
@@ -14,10 +15,6 @@ import NewSecretNotice from '@/features/settings/integrations/NewSecretNotice.vu
 import {expandPreset, type TokenPreset} from '@/features/settings/integrations/tokenPermissions'
 import {useApiTokens, useMcpSettings, useTokenRoutes} from '@/features/settings/integrations/useIntegrations'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 import {MCP_HELP} from '@/urls'
 
 /** Connects AI assistants through the Model Context Protocol: the endpoint and the tokens they use. */
@@ -58,8 +55,8 @@ const created = ref<ApiToken | null>(null)
 				class="grid gap-1.5"
 				aria-hidden="true"
 			>
-				<UiSkeleton class="h-4 w-24" />
-				<UiSkeleton class="h-10" />
+				<AuSkeleton class="h-4 w-24" />
+				<AuSkeleton class="h-10" />
 			</div>
 			<LoadFailedAlert
 				v-else-if="mcp.isError.value"
@@ -77,14 +74,14 @@ const created = ref<ApiToken | null>(null)
 				class="inline-flex items-center gap-1 justify-self-start text-sm text-accent hover:underline"
 			>
 				{{ t('settingsIntegrations.mcp.docs') }}
-				<UiIcon
+				<AuIcon
 					:icon="ExternalLink"
 					size="xs"
 				/>
 			</a>
 		</section>
 		<section class="grid gap-1">
-			<UiSectionHeading
+			<AuSectionHeading
 				:title="t('settingsIntegrations.mcp.tokensTitle')"
 				:count="tokens.isSuccess.value ? mcpTokens.length : undefined"
 			>
@@ -92,7 +89,7 @@ const created = ref<ApiToken | null>(null)
 					v-if="settings"
 					#actions
 				>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="Plus"
@@ -100,9 +97,9 @@ const created = ref<ApiToken | null>(null)
 						@click="dialogOpen = true"
 					>
 						{{ t('settingsIntegrations.tokens.new') }}
-					</UiButton>
+					</AuButton>
 				</template>
-			</UiSectionHeading>
+			</AuSectionHeading>
 			<NewSecretNotice
 				v-if="created?.token && settings"
 				class="my-2"

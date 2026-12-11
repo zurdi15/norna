@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuField, AuInput} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useSetBucketLimitMutation, type BoardBucket} from '@/client/queries/taskBoard'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import {parseLimit} from './kanban'
 import {useKanbanBoard} from './useKanbanBoard'
@@ -59,7 +56,7 @@ function save() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('kanban.limitTitle', {title: bucket.title})"
 		size="sm"
@@ -69,12 +66,12 @@ function save() {
 			class="grid gap-3"
 			@submit.prevent="save"
 		>
-			<UiField
+			<AuField
 				:label="t('kanban.limitLabel')"
 				:hint="t('kanban.limitHint')"
 				:error="error"
 			>
-				<UiInput
+				<AuInput
 					v-model="draft"
 					type="text"
 					inputmode="numeric"
@@ -84,19 +81,19 @@ function save() {
 					:placeholder="t('kanban.noLimit')"
 					@blur="touched = true"
 				/>
-			</UiField>
+			</AuField>
 		</form>
 		<template #footer="{close}">
-			<UiButton @click="close">
+			<AuButton @click="close">
 				{{ t('misc.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				type="submit"
 				:form="formId"
 			>
 				{{ t('misc.save') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

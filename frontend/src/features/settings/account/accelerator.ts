@@ -73,7 +73,7 @@ const TO_KBD: Record<string, string> = {
 	Right: 'ArrowRight',
 }
 
-/** The accelerator in UiKbd's notation ("CmdOrCtrl+Shift+A" → "Mod+Shift+A"). */
+/** The accelerator in AuKbd's notation ("CmdOrCtrl+Shift+A" → "Mod+Shift+A"). */
 export function acceleratorToShortcut(accelerator: string): string {
 	return accelerator.split('+').map(part => TO_KBD[part] ?? part).join('+')
 }

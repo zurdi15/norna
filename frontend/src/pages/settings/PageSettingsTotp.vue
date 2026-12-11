@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuDialog, AuField, AuIcon, AuSkeleton} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -17,12 +18,6 @@ import SettingsSection from '@/features/settings/SettingsSection.vue'
 import {getErrorText, success} from '@/message'
 import {problemCode} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /**
  * Two-factor sign-in with an authenticator app: set up (enroll, then confirm a code),
@@ -119,15 +114,15 @@ async function turnOff() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-4 w-32" />
-			<UiSkeleton class="h-14" />
+			<AuSkeleton class="h-4 w-32" />
+			<AuSkeleton class="h-14" />
 		</div>
-		<UiAlert
+		<AuAlert
 			v-else-if="status.isError.value"
 			tone="danger"
 		>
 			{{ getErrorText(status.error.value) }}
-		</UiAlert>
+		</AuAlert>
 		<template v-else>
 			<SettingsSection :title="t('settingsAccount.totp.status')">
 				<div class="flex items-center gap-3 py-3">
@@ -135,7 +130,7 @@ async function turnOff() {
 						class="grid size-8 shrink-0 place-items-center rounded-ctl"
 						:class="state === 'on' ? 'bg-success-subtle text-success' : 'bg-surface-sunken text-ink-muted'"
 					>
-						<UiIcon :icon="state === 'on' ? ShieldCheck : ShieldOff" />
+						<AuIcon :icon="state === 'on' ? ShieldCheck : ShieldOff" />
 					</span>
 					<div class="min-w-0 flex-1">
 						<p class="text-base text-ink pointer-coarse:text-md">
@@ -145,15 +140,16 @@ async function turnOff() {
 							{{ state === 'on' ? t('settingsAccount.totp.onDescription') : t('settingsAccount.totp.offDescription') }}
 						</p>
 					</div>
-					<UiButton
+					<AuButton
 						v-if="state === 'on'"
-						variant="danger"
+						variant="secondary"
+						tone="danger"
 						class="shrink-0"
 						@click="disableOpen = true"
 					>
 						{{ t('settingsAccount.totp.turnOff') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						v-else-if="!settingUp"
 						variant="primary"
 						:loading="enroll.isPending.value"
@@ -161,7 +157,7 @@ async function turnOff() {
 						@click="startSetup"
 					>
 						{{ state === 'pending' ? t('settingsAccount.totp.continueSetup') : t('settingsAccount.totp.setUp') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</SettingsSection>
 			<SettingsSection
@@ -177,7 +173,7 @@ async function turnOff() {
 				/>
 			</SettingsSection>
 		</template>
-		<UiDialog
+		<AuDialog
 			v-model:open="disableOpen"
 			:title="t('settingsAccount.totp.disableTitle')"
 			:description="t('settingsAccount.totp.disableDescription')"
@@ -188,7 +184,7 @@ async function turnOff() {
 				novalidate
 				@submit.prevent="turnOff"
 			>
-				<UiField
+				<AuField
 					:label="t('settingsAccount.currentPassword')"
 					:error="passwordError"
 				>
@@ -198,24 +194,25 @@ async function turnOff() {
 						data-autofocus
 						@input="passwordError = undefined"
 					/>
-				</UiField>
+				</AuField>
 			</form>
 			<template #footer>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					@click="disableOpen = false"
 				>
 					{{ t('ui.cancel') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					type="submit"
 					form="totp-disable"
-					variant="danger"
+					variant="secondary"
+					tone="danger"
 					:loading="disable.isPending.value"
 				>
 					{{ t('settingsAccount.totp.turnOff') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiDialog>
+		</AuDialog>
 	</SettingsPage>
 </template>

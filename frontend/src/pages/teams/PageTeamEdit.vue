@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuAlert, AuButton, AuListbox, AuMenu, AuSectionHeading, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -22,16 +23,7 @@ import UserAvatar from '@/features/shell/UserAvatar.vue'
 import TeamForm, {type TeamFormValue} from '@/features/teams/TeamForm.vue'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useAuthStore} from '@/stores/auth'
-import {confirm} from '@/ui/confirm'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiMenu from '@/ui/UiMenu.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** One team: its details, its members and, for admins, the controls over both. */
 const props = defineProps<{
@@ -89,7 +81,7 @@ function add(userId: number) {
 	}
 }
 
-function memberMenu(member: User & {admin?: boolean}): UiMenuEntry[] {
+function memberMenu(member: User & {admin?: boolean}): AuMenuEntry[] {
 	const username = member.username ?? ''
 	return [
 		{
@@ -155,26 +147,26 @@ async function deleteTeam() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-16" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-16" />
 		</div>
 		<template v-else-if="team">
-			<UiAlert
+			<AuAlert
 				v-if="external"
 				tone="info"
 			>
 				{{ t('teams.external') }}
-			</UiAlert>
+			</AuAlert>
 
 			<section class="grid gap-4">
-				<UiSectionHeading :title="t('teams.details')" />
+				<AuSectionHeading :title="t('teams.details')" />
 				<TeamForm
 					v-model="draft"
 					form-id="team-edit"
 					:disabled="!canManage"
 					@submit="save"
 				/>
-				<UiButton
+				<AuButton
 					v-if="canManage"
 					type="submit"
 					form="team-edit"
@@ -183,11 +175,11 @@ async function deleteTeam() {
 					:loading="update.isPending.value"
 				>
 					{{ t('projectSettings.save') }}
-				</UiButton>
+				</AuButton>
 			</section>
 
 			<section class="grid gap-2">
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t('teams.members')"
 					:count="members.length"
 				>
@@ -195,22 +187,22 @@ async function deleteTeam() {
 						v-if="canManage"
 						#actions
 					>
-						<UiAdaptivePopover
+						<AuAdaptivePopover
 							v-model:open="addOpen"
 							:title="t('teams.addMember')"
 							align="end"
 						>
 							<template #trigger>
-								<UiButton
+								<AuButton
 									variant="ghost"
 									size="sm"
 									:icon="UserPlus"
 									class="-me-2"
 								>
 									{{ t('teams.addMember') }}
-								</UiButton>
+								</AuButton>
 							</template>
-							<UiListbox
+							<AuListbox
 								v-model:query="query"
 								:items="candidates"
 								:item-key="user => user.id"
@@ -232,10 +224,10 @@ async function deleteTeam() {
 									<span class="min-w-0 flex-1 truncate">{{ getDisplayName(item) }}</span>
 									<span class="truncate font-mono text-2xs text-ink-faint">{{ item.username }}</span>
 								</template>
-							</UiListbox>
-						</UiAdaptivePopover>
+							</AuListbox>
+						</AuAdaptivePopover>
 					</template>
-				</UiSectionHeading>
+				</AuSectionHeading>
 				<ul role="list">
 					<li
 						v-for="member in members"
@@ -261,7 +253,7 @@ async function deleteTeam() {
 							v-if="member.admin"
 							class="rounded-inner bg-accent-subtle px-1.5 py-0.5 font-mono text-3xs tracking-wide text-accent uppercase"
 						>{{ t('teams.admin') }}</span>
-						<UiMenu
+						<AuMenu
 							v-if="canManage && member.id !== me?.id"
 							:items="memberMenu(member)"
 							:title="getDisplayName(member)"
@@ -273,7 +265,7 @@ async function deleteTeam() {
 									size="sm"
 								/>
 							</template>
-						</UiMenu>
+						</AuMenu>
 					</li>
 				</ul>
 			</section>
@@ -283,22 +275,23 @@ async function deleteTeam() {
 				class="grid gap-3 border-t border-line pt-6"
 			>
 				<div class="flex flex-wrap gap-2">
-					<UiButton
+					<AuButton
 						v-if="me"
 						variant="secondary"
 						:icon="LogOut"
 						@click="leaveTeam"
 					>
 						{{ t('teams.leave') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						v-if="isAdmin"
-						variant="danger"
+						variant="secondary"
+						tone="danger"
 						:icon="Trash2"
 						@click="deleteTeam"
 					>
 						{{ t('teams.delete') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</section>
 		</template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuField, AuListbox, AuSelect} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery, keepPreviousData} from '@tanstack/vue-query'
@@ -10,9 +11,6 @@ import {useCreateRelationMutation} from '@/client/queries/taskRelations'
 import {getTaskIdentifier} from '@/modules/task/task'
 import type {RelationKind} from '@/modules/task/relations'
 import {useAuthStore} from '@/stores/auth'
-import UiField from '@/ui/UiField.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 import {RELATION_KINDS} from './relationKinds'
 
@@ -63,17 +61,17 @@ async function relate(otherTaskId: number) {
 
 <template>
 	<div class="grid md:w-80">
-		<UiField
+		<AuField
 			:label="t('taskDetail.relations.kind')"
 			class="px-3 pt-3 pb-2"
 		>
-			<UiSelect
+			<AuSelect
 				v-model="kind"
 				:items="kindItems"
 				size="sm"
 			/>
-		</UiField>
-		<UiListbox
+		</AuField>
+		<AuListbox
 			v-model:query="query"
 			:items="items"
 			:item-key="candidate => candidate.id"
@@ -91,6 +89,6 @@ async function relate(otherTaskId: number) {
 					:class="item.done && 'text-ink-faint line-through'"
 				>{{ item.title }}</span>
 			</template>
-		</UiListbox>
+		</AuListbox>
 	</div>
 </template>

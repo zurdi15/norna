@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuChip, AuField, AuIcon, AuInput, AuSegmented, AuSelect, cn} from 'audhumla'
 import {computed, nextTick, ref, useTemplateRef, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowLeft, Bell, BellRing, CalendarClock, SlidersHorizontal, X} from '@lucide/vue'
@@ -18,15 +19,7 @@ import {
 	type TaskScheduleDates,
 } from '@/modules/task/describe'
 import type {IReminderPeriodRelativeTo} from '@/types/IReminderPeriodRelativeTo'
-import {cn} from '@/ui/cn'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiField from '@/ui/UiField.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 import DatePicker from './DatePicker.vue'
 import {
@@ -161,7 +154,7 @@ function saveAbsolute(date: Date | null) {
 
 // Relative reminders
 const form = ref<RelativeReminderForm>(relativeReminderForm(null, 'due_date'))
-// UiInput hands a number back from type="number", or '' while the field is empty.
+// AuInput hands a number back from type="number", or '' while the field is empty.
 const amount = ref<string | number | null>('1')
 
 function openRelative(index: number | null) {
@@ -228,7 +221,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 						"
 						@click="edit(row.index)"
 					>
-						<UiIcon
+						<AuIcon
 							:icon="row.relative ? BellRing : Bell"
 							:class="row.inactive ? 'text-ink-faint' : 'text-ink-muted'"
 						/>
@@ -274,7 +267,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 						<span class="font-mono text-2xs text-ink-faint tabular-nums">{{ formatScheduleDate(group.date, now, format) }}</span>
 					</p>
 					<div class="flex flex-wrap gap-1.5">
-						<UiChip
+						<AuChip
 							v-for="period in group.periods"
 							:key="period"
 							as="button"
@@ -283,7 +276,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 							@click="toggle(group.relativeTo, period)"
 						>
 							{{ describeReminderPeriod(period, group.relativeTo, t, true) }}
-						</UiChip>
+						</AuChip>
 					</div>
 				</div>
 				<p
@@ -293,15 +286,15 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 					{{ t('pickers.reminder.needsDate') }}
 				</p>
 				<div class="flex flex-wrap gap-2">
-					<UiButton
+					<AuButton
 						size="sm"
 						:icon="CalendarClock"
 						:class="touchButton"
 						@click="openAbsolute(null)"
 					>
 						{{ t('pickers.reminder.addAbsolute') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						v-if="groups.length"
 						size="sm"
 						:icon="SlidersHorizontal"
@@ -309,7 +302,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 						@click="openRelative(null)"
 					>
 						{{ t('pickers.reminder.addRelative') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</div>
 		</div>
@@ -342,12 +335,12 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 			<template v-else>
 				<div :class="cn('grid gap-3 py-3', section)">
 					<div class="flex gap-2">
-						<UiField
+						<AuField
 							:label="t('pickers.reminder.amount')"
 							hide-label
 							class="w-20 shrink-0"
 						>
-							<UiInput
+							<AuInput
 								v-model="amount"
 								type="number"
 								min="0"
@@ -356,19 +349,19 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 								class="min-w-0 font-mono tabular-nums"
 								@keydown.enter.prevent="saveRelative"
 							/>
-						</UiField>
-						<UiField
+						</AuField>
+						<AuField
 							:label="t('pickers.reminder.unit')"
 							hide-label
 							class="min-w-0 flex-1"
 						>
-							<UiSelect
+							<AuSelect
 								v-model="form.unit"
 								:items="unitItems"
 							/>
-						</UiField>
+						</AuField>
 					</div>
-					<UiSegmented
+					<AuSegmented
 						v-model="form.direction"
 						:items="directionItems"
 						:label="t('pickers.reminder.direction')"
@@ -381,7 +374,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 						<p class="caption">
 							{{ t('pickers.reminder.relativeToLabel') }}
 						</p>
-						<UiSegmented
+						<AuSegmented
 							v-model="form.relativeTo"
 							:items="relativeToItems"
 							:label="t('pickers.reminder.relativeToLabel')"
@@ -389,7 +382,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 						/>
 					</div>
 					<div class="flex items-start gap-2.5 rounded-ctl bg-surface-sunken px-2.5 py-2">
-						<UiIcon
+						<AuIcon
 							:icon="BellRing"
 							class="mt-0.5 text-ink-faint"
 						/>
@@ -407,21 +400,21 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 					</div>
 				</div>
 				<div :class="cn('flex justify-end gap-2 border-t border-line py-2', section)">
-					<UiButton
+					<AuButton
 						size="sm"
 						:class="touchButton"
 						@click="backToList"
 					>
 						{{ t('misc.cancel') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="primary"
 						size="sm"
 						:class="touchButton"
 						@click="saveRelative"
 					>
 						{{ editingIndex === null ? t('pickers.reminder.add') : t('misc.save') }}
-					</UiButton>
+					</AuButton>
 				</div>
 			</template>
 		</div>

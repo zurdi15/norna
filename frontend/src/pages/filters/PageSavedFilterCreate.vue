@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 
@@ -8,7 +9,6 @@ import {useSavedFilterDraft} from '@/composables/useSavedFilter'
 import {useTitle} from '@/composables/useTitle'
 import SavedFilterForm from '@/features/filters/SavedFilterForm.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 /** A saved filter works like a project whose tasks come from a query, across all projects. */
 const props = withDefaults(defineProps<{
@@ -65,20 +65,20 @@ async function submit() {
 			@submit="submit"
 		/>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="saved-filter-create"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('savedFilters.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

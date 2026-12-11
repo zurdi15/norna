@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuChip, AuSectionHeading, AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -7,10 +8,6 @@ import {adminOverviewQuery} from '@/client/queries/admin'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import {formatDateSince} from '@/helpers/time/formatDate'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiChip from '@/ui/UiChip.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** How big the instance is, which version runs, and the license exactly as the server reports it. */
 defineOptions({inheritAttrs: false})
@@ -57,19 +54,19 @@ const validatedAt = computed(() => knownDate(license.value?.validated_at))
 
 <template>
 	<div class="mx-auto grid max-w-4xl gap-8 px-4 py-6 md:px-6">
-		<UiAlert
+		<AuAlert
 			v-if="overview.isError.value"
 			tone="danger"
 		>
 			{{ t('admin.loadFailed') }}
-		</UiAlert>
+		</AuAlert>
 
 		<section
 			:aria-label="t('admin.overview.counts')"
 			class="grid grid-cols-2 gap-3 sm:grid-cols-3"
 		>
 			<template v-if="overview.isPending.value">
-				<UiSkeleton
+				<AuSkeleton
 					v-for="index in 5"
 					:key="index"
 					class="h-22 rounded-card"
@@ -100,7 +97,7 @@ const validatedAt = computed(() => knownDate(license.value?.validated_at))
 		</section>
 
 		<section class="grid gap-1">
-			<UiSectionHeading :title="t('admin.overview.server')" />
+			<AuSectionHeading :title="t('admin.overview.server')" />
 			<dl class="grid divide-y divide-line border-y border-line">
 				<div class="flex items-baseline justify-between gap-6 py-3">
 					<dt class="text-base text-ink-muted">
@@ -117,19 +114,19 @@ const validatedAt = computed(() => knownDate(license.value?.validated_at))
 			v-if="license"
 			class="grid gap-1"
 		>
-			<UiSectionHeading :title="t('admin.overview.license')" />
+			<AuSectionHeading :title="t('admin.overview.license')" />
 			<dl class="grid divide-y divide-line border-y border-line">
 				<div class="flex items-center justify-between gap-6 py-3">
 					<dt class="text-base text-ink-muted">
 						{{ t('admin.overview.licenseStatus') }}
 					</dt>
 					<dd>
-						<UiChip
+						<AuChip
 							:tone="license.licensed ? 'success' : 'neutral'"
 							size="sm"
 						>
 							{{ license.licensed ? t('admin.overview.licensed') : t('admin.overview.unlicensed') }}
-						</UiChip>
+						</AuChip>
 					</dd>
 				</div>
 				<div class="flex items-start justify-between gap-6 py-3">
@@ -137,14 +134,14 @@ const validatedAt = computed(() => knownDate(license.value?.validated_at))
 						{{ t('admin.overview.features') }}
 					</dt>
 					<dd class="flex min-w-0 flex-wrap justify-end gap-1.5">
-						<UiChip
+						<AuChip
 							v-for="feature in license.features ?? []"
 							:key="feature"
 							size="sm"
 							class="font-mono"
 						>
 							{{ feature }}
-						</UiChip>
+						</AuChip>
 						<span
 							v-if="!license.features?.length"
 							class="text-sm text-ink-faint"

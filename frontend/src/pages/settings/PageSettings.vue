@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {useBreakpoints} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import SettingsNav from '@/features/settings/SettingsNav.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
 
 /**
  * The settings: the sections beside the open one on wide screens. On phones the

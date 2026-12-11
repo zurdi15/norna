@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import type {ProjectView} from '@/client/generated'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import {VIEW_ICONS, viewTitle} from './viewKinds'
 
@@ -36,7 +35,7 @@ const {t} = useI18n()
 				'pointer-coarse:h-10',
 			)"
 		>
-			<UiIcon
+			<AuIcon
 				v-if="view.view_kind"
 				:icon="VIEW_ICONS[view.view_kind]"
 				size="sm"

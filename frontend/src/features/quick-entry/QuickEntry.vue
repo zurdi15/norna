@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {computed, onMounted, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {onKeyStroke, useEventListener} from '@vueuse/core'
@@ -8,7 +9,6 @@ import {ensureProjects} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import QuickAddComposer from '@/features/tasks/quick-add/QuickAddComposer.vue'
 import {useAuthStore} from '@/stores/auth'
-import UiButton from '@/ui/UiButton.vue'
 
 import {useQuickEntryWindow} from './useQuickEntryWindow'
 
@@ -70,13 +70,13 @@ useEventListener(document, 'visibilitychange', () => {
 			<p class="min-w-0 flex-1 text-sm text-ink-muted">
 				{{ t('quickEntry.signedOut') }}
 			</p>
-			<UiButton
+			<AuButton
 				variant="secondary"
 				size="sm"
 				@click="quickEntry.showMainWindow()"
 			>
 				{{ t('quickEntry.openNorna') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</div>
 </template>

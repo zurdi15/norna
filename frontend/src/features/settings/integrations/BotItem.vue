@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuChip, AuMenu, AuSkeleton, confirm, type AuMenuEntry} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Ellipsis, Pencil, Plus, Power, PowerOff, Trash2} from '@lucide/vue'
@@ -6,13 +7,7 @@ import {Ellipsis, Pencil, Plus, Power, PowerOff, Trash2} from '@lucide/vue'
 import type {ApiToken} from '@/client/generated'
 import {BOT_STATUS, useDeleteBotMutation, useUpdateBotMutation} from '@/client/queries/bots'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import {confirm} from '@/ui/confirm'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import ApiTokenDialog from './ApiTokenDialog.vue'
 import ApiTokenList from './ApiTokenList.vue'
@@ -56,7 +51,7 @@ async function removeBot() {
 	}
 }
 
-const menu = computed<UiMenuEntry[]>(() => [
+const menu = computed<AuMenuEntry[]>(() => [
 	{label: t('settingsIntegrations.bots.edit'), icon: Pencil, onSelect: () => emit('edit')},
 	disabled.value
 		? {label: t('settingsIntegrations.bots.enable'), icon: Power, onSelect: () => setStatus(BOT_STATUS.active)}
@@ -81,20 +76,20 @@ const menu = computed<UiMenuEntry[]>(() => [
 					:class="disabled ? 'text-ink-muted' : 'text-ink'"
 				>
 					<span class="truncate">{{ bot.name || bot.username }}</span>
-					<UiChip
+					<AuChip
 						v-if="disabled"
 						size="sm"
 						tone="warning"
 						class="shrink-0"
 					>
 						{{ t('settingsIntegrations.bots.disabled') }}
-					</UiChip>
+					</AuChip>
 				</p>
 				<p class="truncate font-mono text-xs text-ink-faint">
 					{{ bot.username }}
 				</p>
 			</div>
-			<UiMenu
+			<AuMenu
 				:items="menu"
 				:title="bot.username"
 			>
@@ -105,14 +100,14 @@ const menu = computed<UiMenuEntry[]>(() => [
 						class="-me-2"
 					/>
 				</template>
-			</UiMenu>
+			</AuMenu>
 		</div>
 		<div class="grid gap-1 border-t border-line pt-2">
 			<div class="flex items-center gap-2">
 				<h3 class="flex-1 caption">
 					{{ t('settingsIntegrations.bots.tokensTitle') }}
 				</h3>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					:icon="Plus"
@@ -120,7 +115,7 @@ const menu = computed<UiMenuEntry[]>(() => [
 					@click="tokenDialogOpen = true"
 				>
 					{{ t('settingsIntegrations.tokens.new') }}
-				</UiButton>
+				</AuButton>
 			</div>
 			<NewSecretNotice
 				v-if="created?.token"
@@ -129,7 +124,7 @@ const menu = computed<UiMenuEntry[]>(() => [
 				:value="created.token"
 				@done="created = null"
 			/>
-			<UiSkeleton
+			<AuSkeleton
 				v-if="tokens.isPending.value"
 				class="my-2 h-10"
 			/>

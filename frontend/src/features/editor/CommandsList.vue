@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {AuIcon} from 'audhumla'
 import {useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import type {Editor} from '@tiptap/core'
 
-import UiIcon from '@/ui/UiIcon.vue'
 
 import SuggestionList from './SuggestionList.vue'
 import type {CommandItem} from './suggestion'
@@ -38,7 +38,7 @@ defineExpose<SuggestionListHandle>({
 	>
 		<template #item="{item}">
 			<span class="grid size-7 shrink-0 place-items-center rounded-ctl border border-line bg-surface text-ink-muted">
-				<UiIcon :icon="item.icon" />
+				<AuIcon :icon="item.icon" />
 			</span>
 			<span class="grid min-w-0 flex-1">
 				<span class="truncate text-base pointer-coarse:text-md">{{ item.title }}</span>

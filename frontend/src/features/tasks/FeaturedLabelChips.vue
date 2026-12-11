@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import {AuChip} from 'audhumla'
 import type {Label} from '@/client/generated'
-import UiChip from '@/ui/UiChip.vue'
 
 /** A task's featured labels as small chips, before its title wherever the task shows up. */
 defineProps<{
@@ -13,7 +13,7 @@ defineProps<{
 		v-if="labels.length"
 		class="inline-flex shrink-0 gap-1"
 	>
-		<UiChip
+		<AuChip
 			v-for="label in labels"
 			:key="label.id"
 			size="sm"
@@ -21,6 +21,6 @@ defineProps<{
 			class="max-w-28"
 		>
 			{{ label.title }}
-		</UiChip>
+		</AuChip>
 	</span>
 </template>

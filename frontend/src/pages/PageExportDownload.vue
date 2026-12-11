@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuSkeleton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -9,9 +10,6 @@ import {useTitle} from '@/composables/useTitle'
 import DataExportSummary from '@/features/settings/data/DataExportSummary.vue'
 import ExportDownloadForm from '@/features/settings/data/ExportDownloadForm.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** Where the "your export is ready" email leads: the export, and the download. */
 defineOptions({inheritAttrs: false})
@@ -35,30 +33,30 @@ const dataExport = computed(() => current.data.value ?? null)
 			aria-hidden="true"
 		>
 			<div class="flex items-center gap-3">
-				<UiSkeleton class="size-9" />
+				<AuSkeleton class="size-9" />
 				<div class="grid flex-1 gap-1.5">
-					<UiSkeleton class="h-4 w-48" />
-					<UiSkeleton class="h-3 w-56" />
+					<AuSkeleton class="h-4 w-48" />
+					<AuSkeleton class="h-3 w-56" />
 				</div>
 			</div>
-			<UiSkeleton class="h-9" />
+			<AuSkeleton class="h-9" />
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!dataExport"
 			:title="t('settingsData.download.noneTitle')"
 			:description="t('settingsData.download.noneDescription')"
 		>
 			<template #actions>
-				<UiButton
+				<AuButton
 					:as="RouterLink"
 					:to="{name: 'user.settings.data-export'}"
 					variant="primary"
 					:icon="PackageOpen"
 				>
 					{{ t('settingsData.download.requestNew') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<template v-else>
 			<section class="grid gap-5 rounded-card border border-line bg-surface p-5">
 				<DataExportSummary :data-export="dataExport" />

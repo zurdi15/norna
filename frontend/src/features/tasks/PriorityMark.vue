@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {PRIORITIES} from '@/constants/priorities'
-import {cn} from '@/ui/cn'
 
 import {priorityLabelKey} from './priority'
 

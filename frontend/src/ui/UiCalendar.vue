@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 import {
 	CalendarCell,
@@ -18,8 +19,6 @@ import {CalendarDate, type DateValue} from '@internationalized/date'
 import {useI18n} from 'vue-i18n'
 import {ChevronLeft, ChevronRight} from '@lucide/vue'
 
-import {cn} from './cn'
-import UiIcon from './UiIcon.vue'
 
 const props = withDefaults(defineProps<{
 	// 0 = Sunday … 6 = Saturday; callers pass the user's setting.
@@ -84,13 +83,13 @@ const navButton = 'grid size-8 cursor-pointer place-items-center rounded-ctl tex
 				:class="navButton"
 				:aria-label="t('ui.calendar.previous')"
 			>
-				<UiIcon :icon="ChevronLeft" />
+				<AuIcon :icon="ChevronLeft" />
 			</CalendarPrev>
 			<CalendarNext
 				:class="navButton"
 				:aria-label="t('ui.calendar.next')"
 			>
-				<UiIcon :icon="ChevronRight" />
+				<AuIcon :icon="ChevronRight" />
 			</CalendarNext>
 		</CalendarHeader>
 		<CalendarGrid

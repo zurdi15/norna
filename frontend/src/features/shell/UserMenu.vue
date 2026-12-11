@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuMenu, cn, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -7,11 +8,6 @@ import {ChevronsUpDown, Info, Keyboard, LogOut, Monitor, Moon, Settings, Shield,
 import {useAdminAccess} from '@/features/admin/useAdminAccess'
 import {useAuthStore} from '@/stores/auth'
 import {useShellStore} from '@/stores/shell'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {useBackdropLink} from './useRouteBackdrop'
 import UserAvatar from './UserAvatar.vue'
@@ -39,7 +35,7 @@ function setColorScheme(value: 'auto' | 'light' | 'dark') {
 	authStore.saveFrontendSettings({color_schema: value})
 }
 
-const items = computed<UiMenuEntry[]>(() => [
+const items = computed<AuMenuEntry[]>(() => [
 	{label: t('shell.user.settings'), icon: Settings, onSelect: () => router.push({name: 'user.settings'})},
 	...(canAdminister.value
 		? [{label: t('shell.user.admin'), icon: Shield, onSelect: () => router.push({name: 'admin.overview'})}]
@@ -60,7 +56,7 @@ const items = computed<UiMenuEntry[]>(() => [
 </script>
 
 <template>
-	<UiMenu
+	<AuMenu
 		:items="items"
 		:title="authStore.userDisplayName ?? t('shell.user.account')"
 		:side="variant === 'row' ? 'top' : 'bottom'"
@@ -96,7 +92,7 @@ const items = computed<UiMenuEntry[]>(() => [
 				/>
 				<template v-if="!collapsed">
 					<span class="min-w-0 flex-1 truncate">{{ authStore.userDisplayName }}</span>
-					<UiIcon
+					<AuIcon
 						:icon="ChevronsUpDown"
 						size="sm"
 						class="text-ink-faint"
@@ -104,5 +100,5 @@ const items = computed<UiMenuEntry[]>(() => [
 				</template>
 			</button>
 		</template>
-	</UiMenu>
+	</AuMenu>
 </template>

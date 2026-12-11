@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuDialog, AuIcon, AuKbd, cn, matchesSearch, useListNavigation} from 'audhumla'
 import {computed, ref, watch, type Component} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -30,13 +31,7 @@ import {useBackdropLink} from './useRouteBackdrop'
 import {useAuthStore} from '@/stores/auth'
 import {useShellStore} from '@/stores/shell'
 import {useColorScheme} from '@/composables/useColorScheme'
-import {cn} from '@/ui/cn'
-import {useListNavigation} from '@/ui/composables/useListNavigation'
-import {matchesSearch} from '@/ui/search'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiKbd from '@/ui/UiKbd.vue'
 
 interface Command {
 	key: string
@@ -160,7 +155,7 @@ const listNav = useListNavigation({
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="shell.commandPaletteOpen"
 		:title="t('shell.palette.title')"
 		hide-title
@@ -168,7 +163,7 @@ const listNav = useListNavigation({
 		body-class="p-0"
 	>
 		<div class="flex items-center gap-2.5 border-b border-line px-4">
-			<UiIcon
+			<AuIcon
 				:icon="Search"
 				class="text-ink-faint"
 			/>
@@ -193,7 +188,7 @@ const listNav = useListNavigation({
 				"
 				@keydown="listNav.onKeydown"
 			>
-			<UiKbd
+			<AuKbd
 				shortcut="Escape"
 				class="hidden pointer-fine:inline-flex"
 			/>
@@ -235,13 +230,13 @@ const listNav = useListNavigation({
 						:color="command.color"
 						class="mx-1"
 					/>
-					<UiIcon
+					<AuIcon
 						v-else-if="command.icon"
 						:icon="command.icon"
 						class="text-ink-muted"
 					/>
 					<span class="min-w-0 flex-1 truncate">{{ command.label }}</span>
-					<UiKbd
+					<AuKbd
 						v-if="command.shortcut"
 						:shortcut="command.shortcut"
 						class="hidden pointer-fine:inline-flex"
@@ -255,5 +250,5 @@ const listNav = useListNavigation({
 				{{ t('shell.palette.empty', {query}) }}
 			</p>
 		</div>
-	</UiDialog>
+	</AuDialog>
 </template>

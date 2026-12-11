@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import {computed, useId} from 'vue'
 
-import {provideField} from '@/ui/field'
+import {provideField} from 'audhumla'
 
 /**
  * One setting: its name and what it does on the left, the control on the right;
  * stacked on narrow screens when `stack` is set (wide controls like selects).
- * Kit controls (UiSelect, UiInput, UiTextarea, UiSwitch) pick the ids up by themselves, as
- * inside a UiField; others get them from the slot: `<Picker :id="id" :aria-describedby="describedBy" />`.
+ * Kit controls (AuSelect, AuInput, AuTextarea, AuSwitch) pick the ids up by themselves, as
+ * inside an AuField; others get them from the slot: `<Picker :id="id" :aria-describedby="describedBy" />`.
  */
 const props = withDefaults(defineProps<{
 	label: string
@@ -23,7 +23,13 @@ const id = useId()
 const descriptionId = `${id}-description`
 const describedBy = computed(() => props.description ? descriptionId : undefined)
 
-provideField({id, describedBy, invalid: computed(() => false)})
+provideField({
+	id,
+	label: computed(() => props.label),
+	describedBy,
+	invalid: computed(() => false),
+	required: computed(() => false),
+})
 </script>
 
 <template>

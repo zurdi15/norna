@@ -1,10 +1,8 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuCheckbox} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {Columns3} from '@lucide/vue'
 
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiCheckbox from '@/ui/UiCheckbox.vue'
 
 import {TABLE_COLUMNS, type TableColumnKey} from './columns'
 
@@ -21,13 +19,13 @@ function toggle(key: TableColumnKey, shown: boolean | 'indeterminate') {
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		:title="t('projectView.table.columns')"
 		align="end"
 		class="w-60"
 	>
 		<template #trigger>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				size="sm"
 				:icon="Columns3"
@@ -35,10 +33,10 @@ function toggle(key: TableColumnKey, shown: boolean | 'indeterminate') {
 				class="shrink-0 text-ink-muted"
 			>
 				<span class="hidden @md:inline">{{ t('projectView.table.columns') }}</span>
-			</UiButton>
+			</AuButton>
 		</template>
 		<div class="grid gap-0.5 p-2">
-			<UiCheckbox
+			<AuCheckbox
 				v-for="column in TABLE_COLUMNS"
 				:key="column.key"
 				:model-value="visible.includes(column.key)"
@@ -47,7 +45,7 @@ function toggle(key: TableColumnKey, shown: boolean | 'indeterminate') {
 				@update:modelValue="shown => toggle(column.key, shown)"
 			>
 				{{ t(`projectView.table.column.${column.key}`) }}
-			</UiCheckbox>
+			</AuCheckbox>
 		</div>
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

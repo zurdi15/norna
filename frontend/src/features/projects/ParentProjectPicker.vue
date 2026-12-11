@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -6,7 +7,6 @@ import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {PERMISSIONS} from '@/constants/permissions'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiListbox from '@/ui/UiListbox.vue'
 
 /** Where a project sits: at the top, or inside another project that isn't itself or one of its children. */
 const props = defineProps<{
@@ -60,7 +60,7 @@ function pick(id: number) {
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		:model-value="parentId"
 		:items="items"
 		:item-key="item => item.id"
@@ -85,5 +85,5 @@ function pick(id: number) {
 				>{{ item.path }} / </span>{{ item.title }}
 			</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

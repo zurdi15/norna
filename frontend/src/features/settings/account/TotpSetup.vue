@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput, AuSkeleton} from 'audhumla'
 import {computed, onBeforeUnmount, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -6,12 +7,7 @@ import {Check, Copy, ShieldCheck} from '@lucide/vue'
 
 import {totpQrCodeQuery} from '@/client/queries/totp'
 import {useCopyFeedback} from '@/composables/useCopyToClipboard'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /**
  * The second half of the setup: add Norna to an authenticator app (QR code or the key
@@ -80,7 +76,7 @@ function submit() {
 					:alt="t('settingsAccount.totp.qrAlt')"
 					class="size-full object-contain"
 				>
-				<UiSkeleton
+				<AuSkeleton
 					v-else
 					class="size-full"
 				/>
@@ -109,11 +105,11 @@ function submit() {
 			<p class="text-base text-pretty">
 				<span class="me-1.5 font-mono text-xs text-ink-faint">2</span>{{ t('settingsAccount.totp.enterCode') }}
 			</p>
-			<UiField
+			<AuField
 				:label="t('settingsAccount.totp.code')"
 				:error="codeError"
 			>
-				<UiInput
+				<AuInput
 					v-model="passcode"
 					inputmode="numeric"
 					autocomplete="one-time-code"
@@ -121,19 +117,19 @@ function submit() {
 					class="w-36 font-mono tracking-widest tabular-nums"
 					@input="emit('input')"
 				/>
-			</UiField>
-			<UiAlert tone="info">
+			</AuField>
+			<AuAlert tone="info">
 				{{ t('settingsAccount.totp.signOutNotice') }}
-			</UiAlert>
+			</AuAlert>
 			<div>
-				<UiButton
+				<AuButton
 					type="submit"
 					variant="primary"
 					:icon="ShieldCheck"
 					:loading="confirming"
 				>
 					{{ t('settingsAccount.totp.turnOn') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</form>
 	</div>

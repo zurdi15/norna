@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput, AuSkeleton} from 'audhumla'
 import {computed, onBeforeMount, onUnmounted, reactive, ref, toRaw} from 'vue'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -16,11 +17,6 @@ import {validatePassword} from '@/helpers/validatePassword'
 import {problemCode, problemStatus} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 const INVITE_INVALID = 2005
 const EMAIL_NOT_CONFIRMED = 1012
@@ -156,55 +152,55 @@ async function submit() {
 		:title="t('auth.register.title')"
 		:description="viaInvite ? t('auth.register.inviteDescription') : t('auth.register.description')"
 	>
-		<UiAlert
+		<AuAlert
 			v-if="confirmEmail"
 			tone="success"
 		>
 			{{ t('auth.register.confirmEmail') }}
-		</UiAlert>
-		<UiAlert
+		</AuAlert>
+		<AuAlert
 			v-else-if="!registrationOpen"
 			tone="info"
 		>
 			{{ t('auth.register.disabled') }}
-		</UiAlert>
+		</AuAlert>
 		<div
 			v-else-if="invite.status === 'loading'"
 			class="grid gap-3"
 		>
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-9" />
-			<UiSkeleton class="h-9" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-9" />
+			<AuSkeleton class="h-9" />
 		</div>
-		<UiAlert
+		<AuAlert
 			v-else-if="invite.status === 'invalid' || invite.status === 'error'"
 			tone="danger"
 		>
 			{{ invite.status === 'invalid' ? t('auth.register.inviteInvalid') : t('auth.register.inviteFailed') }}
-		</UiAlert>
+		</AuAlert>
 		<form
 			v-else
 			class="grid gap-4"
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiAlert
+			<AuAlert
 				v-if="inviteTeams"
 				tone="info"
 			>
 				{{ t('auth.register.inviteTeams', {teams: inviteTeams}) }}
-			</UiAlert>
-			<UiAlert
+			</AuAlert>
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
-			<UiField
+			</AuAlert>
+			<AuField
 				:label="t('auth.register.username')"
 				:error="errors.username"
 			>
-				<UiInput
+				<AuInput
 					v-model="credentials.username"
 					name="username"
 					autocomplete="username"
@@ -215,12 +211,12 @@ async function submit() {
 					@blur="touched.username = true"
 					@input="delete serverErrors.username"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('auth.register.email')"
 				:error="errors.email"
 			>
-				<UiInput
+				<AuInput
 					v-model="credentials.email"
 					name="email"
 					type="email"
@@ -230,8 +226,8 @@ async function submit() {
 					@blur="touched.email = true"
 					@input="delete serverErrors.email"
 				/>
-			</UiField>
-			<UiField
+			</AuField>
+			<AuField
 				:label="t('auth.password')"
 				:hint="t('auth.register.passwordHint')"
 				:error="errors.password"
@@ -244,8 +240,8 @@ async function submit() {
 					@blur="touched.password = true"
 					@input="delete serverErrors.password"
 				/>
-			</UiField>
-			<UiButton
+			</AuField>
+			<AuButton
 				type="submit"
 				variant="primary"
 				size="lg"
@@ -254,7 +250,7 @@ async function submit() {
 				:icon="UserPlus"
 			>
 				{{ t('auth.register.submit') }}
-			</UiButton>
+			</AuButton>
 		</form>
 		<p class="mt-6 text-center text-sm text-ink-muted">
 			{{ t('auth.register.haveAccount') }}

@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner, useBreakpoints} from 'audhumla'
 import {computed, h} from 'vue'
 import {Toaster} from 'vue-sonner'
 import {CircleAlert, CircleCheck, Info, TriangleAlert, X} from '@lucide/vue'
 import {useI18n} from 'vue-i18n'
 
-import {useBreakpoints} from './composables/useBreakpoints'
-import UiIcon from './UiIcon.vue'
-import UiSpinner from './UiSpinner.vue'
 
 const {t} = useI18n()
 const {isMd} = useBreakpoints()
@@ -14,15 +12,15 @@ const {isMd} = useBreakpoints()
 // On phones toasts drop from the top so they never cover the bottom navigation.
 const position = computed(() => isMd.value ? 'bottom-right' : 'top-center')
 
-const icon = (component: typeof CircleCheck, tone: string) => h(UiIcon, {icon: component, class: tone})
+const icon = (component: typeof CircleCheck, tone: string) => h(AuIcon, {icon: component, class: tone})
 
 const icons = {
 	success: icon(CircleCheck, 'text-success'),
 	error: icon(CircleAlert, 'text-danger'),
 	warning: icon(TriangleAlert, 'text-warning'),
 	info: icon(Info, 'text-accent'),
-	loading: h(UiSpinner),
-	close: h(UiIcon, {icon: X, size: 'sm'}),
+	loading: h(AuSpinner),
+	close: h(AuIcon, {icon: X, size: 'sm'}),
 }
 
 // Inverted surface (ink on canvas) so a toast reads as transient chrome on either theme.

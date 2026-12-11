@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuIcon} from 'audhumla'
 import {watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -9,9 +10,6 @@ import {useTask} from '@/composables/useTask'
 import {useTitle} from '@/composables/useTitle'
 import TaskDetail from '@/features/tasks/detail/TaskDetail.vue'
 import TaskDetailSkeleton from '@/features/tasks/detail/TaskDetailSkeleton.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 const props = withDefaults(defineProps<{
 	taskId: number
@@ -52,33 +50,33 @@ watch(() => task.value?.is_unread ? task.value.id : undefined, id => {
 		v-else-if="isPending"
 		:in-panel="inPanel"
 	/>
-	<UiEmptyState
+	<AuEmptyState
 		v-else
 		:title="isNotFound ? t('taskDetail.notFound') : t('taskDetail.loadFailed')"
 		:description="isNotFound ? t('taskDetail.notFoundDescription') : undefined"
 		class="py-20"
 	>
 		<template #illustration>
-			<UiIcon
+			<AuIcon
 				:icon="SearchX"
 				size="xl"
 				class="mb-4 text-ink-faint"
 			/>
 		</template>
 		<template #actions>
-			<UiButton
+			<AuButton
 				v-if="inPanel"
 				@click="emit('close')"
 			>
 				{{ t('taskDetail.close') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				v-else
 				:as="RouterLink"
 				:to="{name: 'home'}"
 			>
 				{{ t('notFound.home') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiEmptyState>
+	</AuEmptyState>
 </template>

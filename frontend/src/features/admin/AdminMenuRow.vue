@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuIcon, AuMenu, type AuMenuEntry} from 'audhumla'
 import {Ellipsis} from '@lucide/vue'
 
-import type {UiMenuEntry} from '@/ui/menu'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 /** A row of an admin list that opens its actions: a menu on wide screens, an action sheet on phones. */
 defineProps<{
-	items: UiMenuEntry[]
+	items: AuMenuEntry[]
 	// Heads the action sheet.
 	title: string
 }>()
@@ -17,7 +15,7 @@ defineOptions({inheritAttrs: false})
 </script>
 
 <template>
-	<UiMenu
+	<AuMenu
 		:items="items"
 		:title="title"
 	>
@@ -35,11 +33,11 @@ defineOptions({inheritAttrs: false})
 				"
 			>
 				<slot />
-				<UiIcon
+				<AuIcon
 					:icon="Ellipsis"
 					class="shrink-0 text-ink-faint"
 				/>
 			</button>
 		</template>
-	</UiMenu>
+	</AuMenu>
 </template>

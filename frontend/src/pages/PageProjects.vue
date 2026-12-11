@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuChip, AuEmptyState, AuSectionHeading, AuSkeleton, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -11,13 +12,7 @@ import ProjectTreeItem from '@/features/projects/ProjectTreeItem.vue'
 import MobileRootActions from '@/features/shell/MobileRootActions.vue'
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useBackdropLink} from '@/features/shell/useRouteBackdrop'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -51,7 +46,7 @@ const favorites = computed(() => projects.favoriteProjects)
 		large
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				v-if="isMd"
 				variant="primary"
 				size="sm"
@@ -60,21 +55,21 @@ const favorites = computed(() => projects.favoriteProjects)
 				:to="backdropLink({name: 'project.create'})"
 			>
 				{{ t('projects.new') }}
-			</UiButton>
+			</AuButton>
 			<MobileRootActions />
 		</template>
 		<template #below>
 			<div class="flex items-center gap-2 px-4 pb-3 lg:px-6">
-				<UiChip
+				<AuChip
 					as="button"
 					:pressed="showArchived"
 					:icon="Archive"
 					@click="showArchived = !showArchived"
 				>
 					{{ t('projects.showArchived') }}
-				</UiChip>
+				</AuChip>
 				<span class="flex-1" />
-				<UiButton
+				<AuButton
 					v-if="!isMd"
 					variant="secondary"
 					size="sm"
@@ -83,7 +78,7 @@ const favorites = computed(() => projects.favoriteProjects)
 					:to="backdropLink({name: 'project.create'})"
 				>
 					{{ t('projects.new') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</template>
 	</PageHeader>
@@ -94,13 +89,13 @@ const favorites = computed(() => projects.favoriteProjects)
 			class="grid gap-3 p-6"
 			aria-hidden="true"
 		>
-			<UiSkeleton
+			<AuSkeleton
 				v-for="index in 6"
 				:key="index"
 				class="h-6 w-1/2"
 			/>
 		</div>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!roots.length && !savedFilters.length"
 			:title="t('projects.emptyTitle')"
 			:description="t('projects.emptyDescription')"
@@ -111,7 +106,7 @@ const favorites = computed(() => projects.favoriteProjects)
 				v-if="favorites.length"
 				class="pb-2"
 			>
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t('shell.nav.favorites')"
 					:count="favorites.length"
 					class="px-4 pt-4 pb-1.5 @xl:px-6"
@@ -140,7 +135,7 @@ const favorites = computed(() => projects.favoriteProjects)
 				</ul>
 			</section>
 			<section class="pb-2">
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t('shell.nav.projects')"
 					:count="roots.length"
 					class="px-4 pt-4 pb-1.5 @xl:px-6"
@@ -158,7 +153,7 @@ const favorites = computed(() => projects.favoriteProjects)
 				v-if="savedFilters.length"
 				class="pb-2"
 			>
-				<UiSectionHeading
+				<AuSectionHeading
 					:title="t('shell.nav.filters')"
 					:count="savedFilters.length"
 					class="px-4 pt-4 pb-1.5 @xl:px-6"

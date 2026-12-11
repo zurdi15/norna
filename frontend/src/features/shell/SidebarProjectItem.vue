@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronRight} from '@lucide/vue'
@@ -6,8 +7,6 @@ import {ChevronRight} from '@lucide/vue'
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {useBaseStore} from '@/stores/base'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 import SidebarLink from './SidebarLink.vue'
 import {useExpandedProjects} from './useExpandedProjects'
@@ -46,7 +45,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 				:aria-label="t(expanded ? 'shell.collapseProject' : 'shell.expandProject', {project: project.title})"
 				@click="toggle(project.id)"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="ChevronRight"
 					size="sm"
 					:class="cn('transition-transform duration-150', expanded && 'rotate-90')"

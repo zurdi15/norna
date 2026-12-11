@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuSpinner, cn, useBreakpoints} from 'audhumla'
 import {computed, onBeforeUnmount, provide, reactive, ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {EditorContent, useEditor, type Editor} from '@tiptap/vue-3'
@@ -7,9 +8,6 @@ import type {FocusPosition} from '@tiptap/core'
 import {useUploadAttachmentsMutation} from '@/client/queries/taskAttachments'
 import {useTask} from '@/composables/useTask'
 import {generateAttachmentUrl} from '@/modules/task/attachmentUrl'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import EditorBubbleMenus from './EditorBubbleMenus.vue'
 import EditorPrompt from './EditorPrompt.vue'
@@ -399,7 +397,7 @@ defineExpose({
 			class="flex items-center gap-2 px-1 pt-2 text-sm text-ink-faint"
 			role="status"
 		>
-			<UiSpinner />
+			<AuSpinner />
 			{{ t('editor.uploading') }}
 		</div>
 

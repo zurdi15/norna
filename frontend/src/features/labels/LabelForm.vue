@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuField, AuInput, AuTextarea} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {toCssHex} from '@/helpers/color/toCssHex'
 import UiColorSwatches from '@/ui/UiColorSwatches.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiTextarea from '@/ui/UiTextarea.vue'
 
 export interface LabelFormValue {
 	title: string
@@ -49,29 +47,29 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('labels.titleLabel')"
 			:error="titleError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="model.title"
 				data-autofocus
 				autocomplete="off"
 				@blur="touched = true"
 			/>
-		</UiField>
-		<UiField :label="t('labels.color')">
+		</AuField>
+		<AuField :label="t('labels.color')">
 			<UiColorSwatches
 				v-model="color"
 				:label="t('labels.color')"
 			/>
-		</UiField>
-		<UiField :label="t('labels.description')">
-			<UiTextarea
+		</AuField>
+		<AuField :label="t('labels.description')">
+			<AuTextarea
 				v-model="model.description"
 				rows="2"
 			/>
-		</UiField>
+		</AuField>
 	</form>
 </template>

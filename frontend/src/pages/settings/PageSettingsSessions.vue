@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuSkeleton, confirm} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -18,10 +19,6 @@ import {getToken} from '@/helpers/auth'
 import {getErrorText} from '@/message'
 import {identityFromToken} from '@/modules/session/identity'
 import {useAuthStore} from '@/stores/auth'
-import {confirm} from '@/ui/confirm'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 /** Where the account is signed in, with a way to sign out any other device, or all of them. */
 defineOptions({inheritAttrs: false})
@@ -75,23 +72,23 @@ async function revokeOthers() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-4 w-32" />
-			<UiSkeleton class="h-14" />
-			<UiSkeleton class="h-14" />
+			<AuSkeleton class="h-4 w-32" />
+			<AuSkeleton class="h-14" />
+			<AuSkeleton class="h-14" />
 		</div>
-		<UiAlert
+		<AuAlert
 			v-else-if="sessions.isError.value"
 			tone="danger"
 		>
 			{{ getErrorText(sessions.error.value) }}
-		</UiAlert>
+		</AuAlert>
 		<template v-else>
 			<SettingsSection :title="t('settingsAccount.sessions.listTitle')">
 				<template
 					v-if="others.length > 1"
 					#actions
 				>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="LogOut"
@@ -100,7 +97,7 @@ async function revokeOthers() {
 						@click="revokeOthers"
 					>
 						{{ t('settingsAccount.sessions.revokeOthers') }}
-					</UiButton>
+					</AuButton>
 				</template>
 				<SessionRow
 					v-if="current"

@@ -1,8 +1,7 @@
 <script setup lang="ts">
+import {AuSectionHeading, cn} from 'audhumla'
 import type {HTMLAttributes} from 'vue'
 
-import {cn} from '@/ui/cn'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 /** A titled group of settings, its rows separated by hairlines. */
 const props = withDefaults(defineProps<{
@@ -25,7 +24,7 @@ const props = withDefaults(defineProps<{
 			class="flex items-end gap-3 pb-1"
 		>
 			<div class="min-w-0 flex-1">
-				<UiSectionHeading
+				<AuSectionHeading
 					v-if="title"
 					:title="title"
 					:tone="tone"

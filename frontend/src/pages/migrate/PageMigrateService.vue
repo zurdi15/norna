@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState} from 'audhumla'
 import {computed, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink, useRoute, useRouter} from 'vue-router'
@@ -8,8 +9,6 @@ import {getMigrator, oauthCode} from '@/features/migration/migrators'
 import ServiceImport from '@/features/migration/ServiceImport.vue'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {useConfigStore} from '@/stores/config'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
 
 /** Importing from one service, and where an OAuth service sends the user back to. */
 const props = defineProps<{
@@ -56,21 +55,21 @@ function forgetCode() {
 			:code="code"
 			@codeUsed="forgetCode"
 		/>
-		<UiEmptyState
+		<AuEmptyState
 			v-else
 			:title="t('migration.unavailable.title')"
 			:description="t('migration.unavailable.description')"
 			class="py-8"
 		>
 			<template #actions>
-				<UiButton
+				<AuButton
 					:as="RouterLink"
 					:to="{name: 'migrate.start'}"
 					:icon="ArrowLeft"
 				>
 					{{ t('migration.allImporters') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 	</SettingsPage>
 </template>

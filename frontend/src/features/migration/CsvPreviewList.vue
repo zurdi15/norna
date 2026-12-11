@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuChip, AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {CalendarClock, Check, Folder} from '@lucide/vue'
 
 import type {PreviewResult} from '@/client/generated'
 import PriorityMark from '@/features/tasks/PriorityMark.vue'
-import {cn} from '@/ui/cn'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** The first tasks of a CSV import as the server would create them. */
 const props = defineProps<{
@@ -41,7 +39,7 @@ const more = computed(() => Math.max(0, total.value - tasks.value.length))
 					:aria-label="task.done ? t('migration.csv.preview.done') : undefined"
 					:role="task.done ? 'img' : undefined"
 				>
-					<UiIcon
+					<AuIcon
 						v-if="task.done"
 						:icon="Check"
 						size="xs"
@@ -74,7 +72,7 @@ const more = computed(() => Math.max(0, total.value - tasks.value.length))
 							v-if="task.due_date || task.start_date"
 							class="inline-flex items-center gap-1 font-mono text-2xs"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="CalendarClock"
 								size="xs"
 							/>
@@ -86,19 +84,19 @@ const more = computed(() => Math.max(0, total.value - tasks.value.length))
 							v-if="task.project"
 							class="inline-flex min-w-0 items-center gap-1"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="Folder"
 								size="xs"
 							/>
 							<span class="truncate">{{ task.project }}</span>
 						</span>
-						<UiChip
+						<AuChip
 							v-for="label in task.labels ?? []"
 							:key="label"
 							size="sm"
 						>
 							{{ label }}
-						</UiChip>
+						</AuChip>
 					</div>
 				</div>
 			</li>

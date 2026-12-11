@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuKbd, cn, type AuMenuAction, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {
 	ContextMenuItem,
@@ -9,15 +10,11 @@ import {
 	DropdownMenuSeparator,
 } from 'reka-ui'
 
-import {cn} from './cn'
-import type {UiMenuAction, UiMenuEntry} from './menu'
 import {Check} from '@lucide/vue'
 
-import UiIcon from './UiIcon.vue'
-import UiKbd from './UiKbd.vue'
 
 const props = defineProps<{
-	items: UiMenuEntry[]
+	items: AuMenuEntry[]
 	// dropdown and context render Reka menu items; sheet renders a touch list of buttons.
 	kind: 'dropdown' | 'context' | 'sheet'
 }>()
@@ -31,11 +28,11 @@ const parts = computed(() => props.kind === 'context'
 	? {item: ContextMenuItem, label: ContextMenuLabel, separator: ContextMenuSeparator}
 	: {item: DropdownMenuItem, label: DropdownMenuLabel, separator: DropdownMenuSeparator})
 
-function isAction(entry: UiMenuEntry): entry is UiMenuAction {
+function isAction(entry: AuMenuEntry): entry is AuMenuAction {
 	return entry.type === undefined || entry.type === 'item'
 }
 
-function runFromSheet(action: UiMenuAction) {
+function runFromSheet(action: AuMenuAction) {
 	emit('select')
 	action.onSelect()
 }
@@ -69,14 +66,14 @@ function runFromSheet(action: UiMenuAction) {
 				)"
 				@click="runFromSheet(entry)"
 			>
-				<UiIcon
+				<AuIcon
 					v-if="entry.icon"
 					:icon="entry.icon"
 					size="lg"
 					:class="entry.tone === 'danger' ? undefined : 'text-ink-muted'"
 				/>
 				<span class="flex-1">{{ entry.label }}</span>
-				<UiIcon
+				<AuIcon
 					v-if="entry.checked"
 					:icon="Check"
 					size="lg"
@@ -113,18 +110,18 @@ function runFromSheet(action: UiMenuAction) {
 				)"
 				@select="entry.onSelect"
 			>
-				<UiIcon
+				<AuIcon
 					v-if="entry.icon"
 					:icon="entry.icon"
 					:class="entry.tone === 'danger' ? undefined : 'text-ink-faint'"
 				/>
 				<span class="flex-1 truncate">{{ entry.label }}</span>
-				<UiIcon
+				<AuIcon
 					v-if="entry.checked"
 					:icon="Check"
 					class="text-accent"
 				/>
-				<UiKbd
+				<AuKbd
 					v-if="entry.shortcut"
 					:shortcut="entry.shortcut"
 				/>

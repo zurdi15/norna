@@ -1,11 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuInput} from 'audhumla'
 import {nextTick, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
 
 import {positionForIndex, useCreateBucketMutation} from '@/client/queries/taskBoard'
-import UiButton from '@/ui/UiButton.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import {useKanbanBoard} from './useKanbanBoard'
 
@@ -27,7 +26,7 @@ const create = useCreateBucketMutation()
 
 const open = ref(false)
 const title = ref('')
-const input = useTemplateRef<InstanceType<typeof UiInput>>('input')
+const input = useTemplateRef<InstanceType<typeof AuInput>>('input')
 
 async function start() {
 	open.value = true
@@ -75,7 +74,7 @@ function onBlur() {
 		class="grid gap-2"
 		@submit.prevent="submit"
 	>
-		<UiInput
+		<AuInput
 			ref="input"
 			v-model="title"
 			:aria-label="t('kanban.columnTitle')"
@@ -89,7 +88,7 @@ function onBlur() {
 			{{ t('kanban.addColumnHint') }}
 		</p>
 	</form>
-	<UiButton
+	<AuButton
 		v-else
 		:variant="prominent ? 'primary' : 'ghost'"
 		:icon="Plus"
@@ -97,5 +96,5 @@ function onBlur() {
 		@click="start"
 	>
 		{{ t('kanban.addColumn') }}
-	</UiButton>
+	</AuButton>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {X} from '@lucide/vue'
@@ -7,7 +8,6 @@ import type {Task} from '@/client/generated'
 import {useProjects} from '@/composables/useProjects'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 import TaskCheck from '../TaskCheck.vue'

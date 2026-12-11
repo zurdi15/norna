@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuField, AuIcon, AuInput} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronsUpDown} from '@lucide/vue'
@@ -6,12 +7,8 @@ import {ChevronsUpDown} from '@lucide/vue'
 import {useProjects} from '@/composables/useProjects'
 import TaskEditor from '@/features/editor/TaskEditor.vue'
 import {toCssHex} from '@/helpers/color/toCssHex'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiColorSwatches from '@/ui/UiColorSwatches.vue'
-import UiField from '@/ui/UiField.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import ParentProjectPicker from './ParentProjectPicker.vue'
 
@@ -74,21 +71,21 @@ function setParent(id: number) {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('projectSettings.titleLabel')"
 			:error="titleError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="model.title"
 				data-autofocus
 				autocomplete="off"
 				@blur="touched = true"
 			/>
-		</UiField>
+		</AuField>
 		<div class="grid gap-5 sm:grid-cols-2">
-			<UiField :label="t('projectSettings.parent')">
-				<UiAdaptivePopover
+			<AuField :label="t('projectSettings.parent')">
+				<AuAdaptivePopover
 					v-model:open="parentOpen"
 					:title="t('projectSettings.parent')"
 				>
@@ -110,7 +107,7 @@ function setParent(id: number) {
 								class="min-w-0 flex-1 truncate"
 								:class="!parent && 'text-ink-faint'"
 							>{{ parent?.title ?? t('projectSettings.noParent') }}</span>
-							<UiIcon
+							<AuIcon
 								:icon="ChevronsUpDown"
 								size="sm"
 								class="text-ink-faint"
@@ -122,13 +119,13 @@ function setParent(id: number) {
 						:project-id="projectId"
 						@select="setParent"
 					/>
-				</UiAdaptivePopover>
-			</UiField>
-			<UiField
+				</AuAdaptivePopover>
+			</AuField>
+			<AuField
 				:label="t('projectSettings.identifier')"
 				:hint="t('projectSettings.identifierHint')"
 			>
-				<UiInput
+				<AuInput
 					v-model="model.identifier"
 					maxlength="10"
 					autocomplete="off"
@@ -136,15 +133,15 @@ function setParent(id: number) {
 					spellcheck="false"
 					class="font-mono uppercase"
 				/>
-			</UiField>
+			</AuField>
 		</div>
-		<UiField :label="t('projectSettings.color')">
+		<AuField :label="t('projectSettings.color')">
 			<UiColorSwatches
 				v-model="color"
 				:label="t('projectSettings.color')"
 			/>
-		</UiField>
-		<UiField
+		</AuField>
+		<AuField
 			v-if="showDescription"
 			:label="t('projectSettings.description')"
 		>
@@ -155,6 +152,6 @@ function setParent(id: number) {
 					variant="description"
 				/>
 			</div>
-		</UiField>
+		</AuField>
 	</form>
 </template>

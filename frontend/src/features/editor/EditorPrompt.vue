@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuField, AuInput} from 'audhumla'
 import {ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ArrowUpRight, Unlink} from '@lucide/vue'
 
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 /**
  * A one-field form for the link url or the image alt text: a popover under the selection
@@ -62,7 +59,7 @@ function remove() {
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="title"
 		class="w-80"
@@ -80,8 +77,8 @@ function remove() {
 			@submit.prevent="submit"
 			@keydown.esc="emit('returnFocus')"
 		>
-			<UiField :label="label">
-				<UiInput
+			<AuField :label="label">
+				<AuInput
 					v-model="value"
 					:type="type"
 					:inputmode="type === 'url' ? 'url' : undefined"
@@ -92,10 +89,10 @@ function remove() {
 					enterkeyhint="done"
 					data-autofocus
 				/>
-			</UiField>
+			</AuField>
 			<div class="flex flex-wrap items-center gap-2">
 				<template v-if="href">
-					<UiButton
+					<AuButton
 						as="a"
 						:href="href"
 						target="_blank"
@@ -104,23 +101,23 @@ function remove() {
 						:icon="ArrowUpRight"
 					>
 						{{ t('editor.link.open') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="ghost"
 						:icon="Unlink"
 						@click="remove"
 					>
 						{{ t('editor.link.remove') }}
-					</UiButton>
+					</AuButton>
 				</template>
-				<UiButton
+				<AuButton
 					type="submit"
 					variant="primary"
 					class="ms-auto"
 				>
 					{{ t('editor.apply') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</form>
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

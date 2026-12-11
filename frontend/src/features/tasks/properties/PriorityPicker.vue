@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import {AuListbox} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
-import UiListbox from '@/ui/UiListbox.vue'
 
 import PriorityMark from '../PriorityMark.vue'
 import {PRIORITY_LEVELS, priorityLabelKey} from '../priority'
@@ -24,7 +24,7 @@ const items = computed(() => PRIORITY_LEVELS.map(level => ({id: level, title: t(
 </script>
 
 <template>
-	<UiListbox
+	<AuListbox
 		:model-value="priority"
 		:items="items"
 		:item-key="item => item.id"
@@ -43,5 +43,5 @@ const items = computed(() => PRIORITY_LEVELS.map(level => ({id: level, title: t(
 			</span>
 			<span class="min-w-0 flex-1 truncate">{{ item.title }}</span>
 		</template>
-	</UiListbox>
+	</AuListbox>
 </template>

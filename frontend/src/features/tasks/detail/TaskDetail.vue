@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import {computed, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -13,7 +14,6 @@ import {formatDateSince} from '@/helpers/time/formatDate'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useConfigStore} from '@/stores/config'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
 
 import TaskActivity from '../activity/TaskActivity.vue'
 import ReactionBar from '../activity/ReactionBar.vue'

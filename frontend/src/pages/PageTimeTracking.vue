@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuEmptyState, AuIcon, AuSectionHeading, AuSegmented, AuSkeleton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {keepPreviousData, useQuery} from '@tanstack/vue-query'
@@ -24,13 +25,6 @@ import {useEntryTasks} from '@/features/time-tracking/useEntryTasks'
 import {useTimeTrackingFilters} from '@/features/time-tracking/useTimeTrackingFilters'
 import {isSameDay, startOfDay} from '@/helpers/time/dateMath'
 import {useAuthStore} from '@/stores/auth'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 defineOptions({inheritAttrs: false})
 
@@ -121,19 +115,19 @@ const isOwn = (entry: TimeEntry) => entry.user_id === userId.value
 		large
 	>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="primary"
 				size="sm"
 				:icon="Plus"
 				@click="logTime"
 			>
 				{{ t('timeTracking.logTime') }}
-			</UiButton>
+			</AuButton>
 			<MobileRootActions />
 		</template>
 		<template #below>
 			<div class="flex flex-wrap items-center gap-2 px-4 pb-3 lg:px-6">
-				<UiSegmented
+				<AuSegmented
 					:model-value="filters.preset.value"
 					:items="rangeItems"
 					:label="t('timeTracking.ranges.label')"
@@ -180,45 +174,45 @@ const isOwn = (entry: TimeEntry) => entry.user_id === userId.value
 				</p>
 			</div>
 
-			<UiAlert
+			<AuAlert
 				v-if="entriesQuery.isError.value"
 				tone="danger"
 				class="mx-4 mt-4 @2xl:mx-6"
 			>
 				{{ t('timeTracking.loadFailed') }}
-			</UiAlert>
+			</AuAlert>
 			<div
 				v-else-if="entriesQuery.isPending.value"
 				class="grid gap-4 px-4 pt-6 @2xl:px-6"
 				aria-hidden="true"
 			>
-				<UiSkeleton
+				<AuSkeleton
 					v-for="index in 4"
 					:key="index"
 					class="h-8"
 				/>
 			</div>
-			<UiEmptyState
+			<AuEmptyState
 				v-else-if="!groups.length"
 				:title="t('timeTracking.emptyTitle')"
 				:description="t('timeTracking.emptyDescription')"
 				class="py-16"
 			>
 				<template #illustration>
-					<UiIcon
+					<AuIcon
 						:icon="Timer"
 						size="xl"
 						class="mb-4 text-ink-faint"
 					/>
 				</template>
-			</UiEmptyState>
+			</AuEmptyState>
 			<template v-else>
 				<section
 					v-for="group in groups"
 					:key="group.key"
 					class="pb-2"
 				>
-					<UiSectionHeading
+					<AuSectionHeading
 						:title="dates.long(group.day)"
 						:caption="dayCaption(group.day)"
 						as="h3"
@@ -227,7 +221,7 @@ const isOwn = (entry: TimeEntry) => entry.user_id === userId.value
 						<template #actions>
 							<span class="font-mono text-xs text-ink-muted tabular-nums">{{ formatDuration(group.seconds) }}</span>
 						</template>
-					</UiSectionHeading>
+					</AuSectionHeading>
 					<ul role="list">
 						<li
 							v-for="entry in group.entries"

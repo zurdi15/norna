@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuMenu, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -9,10 +10,8 @@ import {useSetTaskSubscriptionMutation} from '@/client/queries/subscriptions'
 import {useProjects} from '@/composables/useProjects'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {useTaskMenu} from '../useTaskMenu'
 
@@ -104,7 +103,7 @@ function toggleSubscription() {
 			:loading="subscription.isPending.value"
 			@click="toggleSubscription"
 		/>
-		<UiMenu
+		<AuMenu
 			:items="menuItems"
 			:title="task.title ?? ''"
 		>
@@ -114,7 +113,7 @@ function toggleSubscription() {
 					:label="t('tasks.row.actions')"
 				/>
 			</template>
-		</UiMenu>
+		</AuMenu>
 		<UiIconButton
 			v-if="inPanel"
 			:icon="X"

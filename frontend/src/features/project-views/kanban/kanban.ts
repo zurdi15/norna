@@ -1,6 +1,6 @@
+import {type AuMenuEntry} from 'audhumla'
 import type {ProjectView, Task} from '@/client/generated'
 import {positionForIndex, type BoardBucket} from '@/client/queries/taskBoard'
-import type {UiMenuEntry} from '@/ui/menu'
 
 /** How the view makes its columns: manual buckets the user edits, or one per saved filter. */
 export type BucketMode = 'manual' | 'filter'
@@ -86,7 +86,7 @@ export function parseLimit(input: string | number | null | undefined): number | 
 }
 
 /** Puts "Move to…" right after the first block of the task menu (open, complete). */
-export function withMoveEntry(entries: UiMenuEntry[], moveEntry: UiMenuEntry): UiMenuEntry[] {
+export function withMoveEntry(entries: AuMenuEntry[], moveEntry: AuMenuEntry): AuMenuEntry[] {
 	const separator = entries.findIndex(entry => entry.type === 'separator')
 	const at = separator === -1 ? entries.length : separator
 	return [...entries.slice(0, at), moveEntry, ...entries.slice(at)]

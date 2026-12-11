@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** Where a step-by-step import is. Phones name only the current step; the rest are numbers. */
 const props = defineProps<{
@@ -36,7 +35,7 @@ const currentIndex = computed(() => props.steps.findIndex(step => step.key === p
 				)"
 				aria-hidden="true"
 			>
-				<UiIcon
+				<AuIcon
 					v-if="index < currentIndex"
 					:icon="Check"
 					size="xs"

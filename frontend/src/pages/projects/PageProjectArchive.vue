@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 
@@ -6,7 +7,6 @@ import {createProjectDraft, useUpdateProjectMutation} from '@/client/queries/pro
 import {useProject} from '@/composables/useProject'
 import {useTitle} from '@/composables/useTitle'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 /** Archiving keeps a project and its tasks but takes them out of the way, read-only. */
 const props = withDefaults(defineProps<{
@@ -62,13 +62,13 @@ async function toggle() {
 				: t('projectSettings.archiveDescription', {project: project.title}) }}
 		</p>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="leave"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				:disabled="!isLoaded"
 				:loading="update.isPending.value"
@@ -76,7 +76,7 @@ async function toggle() {
 				@click="toggle"
 			>
 				{{ project.is_archived ? t('projectSettings.unarchive') : t('projectSettings.archive') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

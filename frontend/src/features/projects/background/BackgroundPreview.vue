@@ -1,11 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner, cn} from 'audhumla'
 import {ref} from 'vue'
 import {I18nT, useI18n} from 'vue-i18n'
 import {ImageOff, ImageUp} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import {UNSPLASH_URL, unsplashProfileUrl} from './useBackgroundSettings'
 
@@ -83,7 +81,7 @@ function onDrop(event: DragEvent) {
 				v-else
 				class="grid size-full place-content-center justify-items-center gap-2 text-center text-ink-faint"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="ImageOff"
 					size="lg"
 				/>
@@ -95,7 +93,7 @@ function onDrop(event: DragEvent) {
 				v-if="busy"
 				class="absolute inset-0 grid place-items-center bg-surface/70 text-accent backdrop-blur-xs"
 			>
-				<UiSpinner
+				<AuSpinner
 					class="size-6"
 					:label="t('projectBackground.saving')"
 				/>
@@ -107,7 +105,7 @@ function onDrop(event: DragEvent) {
 					border-dashed border-accent bg-surface/85 text-sm font-medium text-accent backdrop-blur-sm
 				"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="ImageUp"
 					size="lg"
 				/>

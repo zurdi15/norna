@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuMenu, AuProgress, cn, type AuMenuEntry} from 'audhumla'
 import {computed, reactive, ref, watch, type Component, type Ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {
@@ -27,13 +28,8 @@ import {describeReminder, describeRepeat, type RepeatSettings, type Translate} f
 import {getTaskDate, type TaskDateField} from '@/modules/task/task'
 import {getDisplayName} from '@/modules/user/displayName'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiColorSwatches from '@/ui/UiColorSwatches.vue'
-import UiMenu from '@/ui/UiMenu.vue'
-import UiProgress from '@/ui/UiProgress.vue'
 
 import PriorityMark from '../PriorityMark.vue'
 import DatePicker from '../pickers/DatePicker.vue'
@@ -135,7 +131,7 @@ const PROPERTIES: {key: PropertyKey, icon: Component, label: string}[] = [
 	{key: 'color', icon: Palette, label: 'taskDetail.properties.color'},
 ]
 
-const addable = computed<UiMenuEntry[]>(() => PROPERTIES
+const addable = computed<AuMenuEntry[]>(() => PROPERTIES
 	.filter(property => !shown(property.key))
 	.map(property => ({
 		label: t(property.label),
@@ -417,7 +413,7 @@ defineExpose({openProperty})
 			:editable="editable"
 		>
 			<template #value>
-				<UiProgress
+				<AuProgress
 					:value="Math.round((task.percent_done ?? 0) * 100)"
 					class="w-20"
 				/>
@@ -456,7 +452,7 @@ defineExpose({openProperty})
 			</template>
 		</PropertyRow>
 
-		<UiMenu
+		<AuMenu
 			v-if="editable && addable.length"
 			:items="addable"
 			:title="t('taskDetail.addProperty')"
@@ -464,15 +460,15 @@ defineExpose({openProperty})
 			align="start"
 		>
 			<template #trigger>
-				<UiButton
+				<AuButton
 					variant="ghost"
 					size="sm"
 					:icon="Plus"
 					class="-ms-2.5 mt-1 justify-self-start text-ink-faint"
 				>
 					{{ t('taskDetail.addProperty') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiMenu>
+		</AuMenu>
 	</div>
 </template>

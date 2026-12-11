@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuKbd, AuTooltip, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Bell, CalendarDays, FolderKanban, House, ListFilter, PanelLeft, Plus, Search, Star, Tag, Timer, Users} from '@lucide/vue'
@@ -10,11 +11,7 @@ import {useProjects} from '@/composables/useProjects'
 import {useBaseStore} from '@/stores/base'
 import {useConfigStore} from '@/stores/config'
 import {useShellStore} from '@/stores/shell'
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiKbd from '@/ui/UiKbd.vue'
-import UiTooltip from '@/ui/UiTooltip.vue'
 
 import NornaMark from './NornaMark.vue'
 import NotificationsPopover from './NotificationsPopover.vue'
@@ -89,7 +86,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 		</div>
 
 		<div :class="cn('grid shrink-0 gap-px px-2', collapsed && 'justify-items-center')">
-			<UiTooltip
+			<AuTooltip
 				:content="t('shell.search')"
 				:shortcut="SHORTCUTS.quickSearch"
 				side="right"
@@ -106,13 +103,13 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 					)"
 					@click="shell.commandPaletteOpen = true"
 				>
-					<UiIcon :icon="Search" />
+					<AuIcon :icon="Search" />
 					<template v-if="!collapsed">
 						<span class="flex-1 text-start">{{ t('shell.searchPlaceholder') }}</span>
-						<UiKbd :shortcut="SHORTCUTS.quickSearch" />
+						<AuKbd :shortcut="SHORTCUTS.quickSearch" />
 					</template>
 				</button>
-			</UiTooltip>
+			</AuTooltip>
 
 			<SidebarLink
 				:to="{name: 'home'}"
@@ -139,7 +136,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 						collapsed && 'relative justify-center px-0',
 					)"
 				>
-					<UiIcon :icon="Bell" />
+					<AuIcon :icon="Bell" />
 					<span
 						v-if="!collapsed"
 						class="flex-1 text-start"
@@ -208,7 +205,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 					class="grid size-5 place-items-center rounded-inner text-ink-faint hover:bg-surface hover:text-ink"
 					:aria-label="t('shell.nav.newProject')"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="Plus"
 						size="sm"
 					/>

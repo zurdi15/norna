@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuMenu, cn, type AuMenuEntry, useBreakpoints} from 'audhumla'
 import {computed, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Columns3, Ellipsis, ListChecks, ListTree, MessageSquare, Paperclip, Repeat} from '@lucide/vue'
@@ -19,14 +20,9 @@ import {attachmentKind} from '@/modules/task/attachmentKind'
 import {getTaskDate, getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
 import {useTaskActionsStore} from '@/stores/taskActions'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiContextMenu from '@/ui/UiContextMenu.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {withMoveEntry} from './kanban'
 import {useKanbanBoard} from './useKanbanBoard'
@@ -82,7 +78,7 @@ const cover = computed(() => {
 })
 const {url: coverUrl} = useAttachmentUrl(cover, 'md')
 
-const menuItems = computed<UiMenuEntry[]>(() => {
+const menuItems = computed<AuMenuEntry[]>(() => {
 	const entries = taskMenu(props.task, {readOnly: !board.canWrite.value})
 	if (!board.canWrite.value || !board.canMoveBetween.value || board.buckets.value.length < 2) {
 		return entries
@@ -191,7 +187,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:date="due"
 					:done="done"
 				/>
-				<UiIcon
+				<AuIcon
 					v-if="repeats"
 					:icon="Repeat"
 					:label="t('tasks.row.repeats')"
@@ -222,7 +218,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:class="countClass"
 					:title="t('tasks.row.subtasks', {done: subtasksDone, total: subtasks.length})"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="ListTree"
 						size="xs"
 					/>{{ subtasksDone }}/{{ subtasks.length }}
@@ -232,7 +228,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:class="countClass"
 					:title="t('tasks.row.checklist', {done: checklist.checked, total: checklist.total})"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="ListChecks"
 						size="xs"
 					/>{{ checklist.checked }}/{{ checklist.total }}
@@ -242,7 +238,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:class="countClass"
 					:title="t('tasks.row.comments', comments)"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="MessageSquare"
 						size="xs"
 					/>{{ comments }}
@@ -252,7 +248,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					:class="countClass"
 					:title="t('tasks.row.attachments', attachments)"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="Paperclip"
 						size="xs"
 					/>{{ attachments }}
@@ -273,7 +269,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 			</div>
 
 			<!-- Pointer screens get the menu on hover too, not only on right click. -->
-			<UiMenu
+			<AuMenu
 				v-if="hasFinePointer"
 				:items="menuItems"
 				:title="task.title ?? ''"
@@ -292,7 +288,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 						"
 					/>
 				</template>
-			</UiMenu>
+			</AuMenu>
 		</article>
 	</UiContextMenu>
 </template>

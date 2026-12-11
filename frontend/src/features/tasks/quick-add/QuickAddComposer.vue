@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuChip} from 'audhumla'
 import {computed, ref, useTemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -13,9 +14,6 @@ import {success} from '@/message'
 import {highlightMagic} from '@/modules/quickAddMagic/highlight'
 import {parseTaskText, PREFIXES} from '@/modules/quickAddMagic'
 import {resolveQuickAddProjectId} from '@/modules/task/quickAdd'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiChip from '@/ui/UiChip.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
@@ -201,7 +199,7 @@ defineExpose({focus})
 				:aria-label="t('quickAdd.featured')"
 				class="flex flex-wrap gap-1.5"
 			>
-				<UiChip
+				<AuChip
 					v-for="label in featured"
 					:key="label.id"
 					as="button"
@@ -212,53 +210,53 @@ defineExpose({focus})
 					@click="toggleFeatured(label.id ?? 0)"
 				>
 					{{ label.title }}
-				</UiChip>
+				</AuChip>
 			</div>
 
 			<div
 				v-if="hasChips"
 				class="flex flex-wrap gap-1.5"
 			>
-				<UiChip
+				<AuChip
 					v-if="lines.length > 1"
 					:icon="Rows3"
 					tone="accent"
 				>
 					{{ t('quickAdd.lines', {count: lines.length}) }}
-				</UiChip>
+				</AuChip>
 				<template v-else>
-					<UiChip
+					<AuChip
 						v-if="parsed.date"
 						:icon="Calendar"
 						tone="accent"
 					>
 						<span class="font-mono text-xs">{{ dates.dateTime(parsed.date) }}</span>
-					</UiChip>
-					<UiChip
+					</AuChip>
+					<AuChip
 						v-if="parsed.repeats"
 						:icon="Repeat"
 					>
 						{{ t('quickAdd.repeats') }}
-					</UiChip>
-					<UiChip
+					</AuChip>
+					<AuChip
 						v-for="label in parsed.labels"
 						:key="label"
 					>
 						{{ label }}
-					</UiChip>
-					<UiChip v-if="parsed.priority">
+					</AuChip>
+					<AuChip v-if="parsed.priority">
 						<PriorityMark
 							:priority="parsed.priority"
 							decorative
 						/>
 						{{ t(priorityLabelKey(parsed.priority)) }}
-					</UiChip>
-					<UiChip
+					</AuChip>
+					<AuChip
 						v-for="assignee in parsed.assignees"
 						:key="assignee"
 					>
 						@{{ assignee }}
-					</UiChip>
+					</AuChip>
 				</template>
 			</div>
 			<p
@@ -271,13 +269,13 @@ defineExpose({focus})
 		</div>
 
 		<div class="flex items-center gap-1 border-t border-line py-2 ps-2 pe-3">
-			<UiAdaptivePopover
+			<AuAdaptivePopover
 				v-model:open="projectPickerOpen"
 				:title="t('taskDetail.properties.project')"
 				side="top"
 			>
 				<template #trigger>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="targetProject ? undefined : FolderClosed"
@@ -288,13 +286,13 @@ defineExpose({focus})
 							:color="targetProject.hex_color"
 						/>
 						<span class="max-w-40 truncate">{{ targetProject?.title ?? t('quickAdd.noProject') }}</span>
-					</UiButton>
+					</AuButton>
 				</template>
 				<ProjectPicker
 					:model-value="projectId"
 					@select="pickProject"
 				/>
-			</UiAdaptivePopover>
+			</AuAdaptivePopover>
 			<span class="flex-1" />
 			<span class="hidden font-mono text-2xs text-ink-faint pointer-fine:inline">{{ t('quickAdd.newLineHint') }}</span>
 			<UiIconButton

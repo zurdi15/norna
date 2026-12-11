@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuSpinner} from 'audhumla'
 import {ref} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -12,10 +13,6 @@ import PasswordInput from '@/features/auth/PasswordInput.vue'
 import {problemCode, problemStatus} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
 import {useBaseStore} from '@/stores/base'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 const PASSWORD_REQUIRED = 13001
 const PASSWORD_INVALID = 13002
@@ -91,25 +88,25 @@ authenticate()
 		:description="needsPassword ? t('auth.share.passwordDescription') : undefined"
 	>
 		<div class="grid gap-4">
-			<UiAlert
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
+			</AuAlert>
 			<form
 				v-if="needsPassword"
 				class="grid gap-4"
 				@submit.prevent="authenticate"
 			>
-				<UiField :label="t('auth.password')">
+				<AuField :label="t('auth.password')">
 					<PasswordInput
 						v-model="password"
 						autocomplete="off"
 						autofocus
 					/>
-				</UiField>
-				<UiButton
+				</AuField>
+				<AuButton
 					type="submit"
 					variant="primary"
 					size="lg"
@@ -118,13 +115,13 @@ authenticate()
 					:icon="LockOpen"
 				>
 					{{ t('auth.share.open') }}
-				</UiButton>
+				</AuButton>
 			</form>
 			<p
 				v-else-if="loading"
 				class="flex items-center gap-2.5 text-ink-muted"
 			>
-				<UiSpinner />
+				<AuSpinner />
 				{{ t('auth.share.working') }}
 			</p>
 		</div>

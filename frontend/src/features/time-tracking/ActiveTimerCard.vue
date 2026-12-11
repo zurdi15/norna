@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuSkeleton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useQuery} from '@tanstack/vue-query'
@@ -12,10 +13,7 @@ import {useProjects} from '@/composables/useProjects'
 import {useTaskDateFormat} from '@/composables/useTaskDateFormat'
 import {useTaskLink} from '@/features/tasks/useTaskLink'
 import {isSameDay} from '@/helpers/time/dateMath'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import {entrySeconds, formatElapsed} from './duration'
 import TaskPicker, {type TaskWithId} from './TaskPicker.vue'
@@ -67,8 +65,8 @@ function start(picked: TaskWithId) {
 			class="grid gap-2 p-4"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-3 w-24" />
-			<UiSkeleton class="h-6 w-1/2" />
+			<AuSkeleton class="h-3 w-24" />
+			<AuSkeleton class="h-6 w-1/2" />
 		</div>
 
 		<div
@@ -109,14 +107,14 @@ function start(picked: TaskWithId) {
 					role="timer"
 					class="font-mono text-3xl font-medium tracking-tight tabular-nums"
 				>{{ elapsed }}</span>
-				<UiButton
+				<AuButton
 					variant="primary"
 					:icon="Square"
 					:loading="stop.isPending.value"
 					@click="stop.mutate()"
 				>
 					{{ t('timeTracking.stop') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</div>
 
@@ -132,26 +130,26 @@ function start(picked: TaskWithId) {
 					{{ t('timeTracking.timer.idleHint') }}
 				</p>
 			</div>
-			<UiAdaptivePopover
+			<AuAdaptivePopover
 				v-model:open="pickerOpen"
 				:title="t('timeTracking.timer.pickTask')"
 				align="end"
 			>
 				<template #trigger>
-					<UiButton
+					<AuButton
 						variant="primary"
 						:icon="Play"
 						:loading="create.isPending.value"
 						class="w-full @lg:w-auto"
 					>
 						{{ t('timeTracking.form.startTimer') }}
-					</UiButton>
+					</AuButton>
 				</template>
 				<TaskPicker
 					:recent="recentTasks"
 					@select="start"
 				/>
-			</UiAdaptivePopover>
+			</AuAdaptivePopover>
 		</div>
 	</section>
 </template>

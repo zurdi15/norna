@@ -1,3 +1,4 @@
+import {type AuMenuEntry} from 'audhumla'
 import type {Component} from 'vue'
 import type {Editor} from '@tiptap/core'
 import {
@@ -29,7 +30,6 @@ import {
 	Undo2,
 } from '@lucide/vue'
 
-import type {UiMenuEntry} from '@/ui/menu'
 
 /** One formatting control, shared by the bubble menu (pointer) and the keyboard toolbar (touch). */
 export interface EditorAction {
@@ -244,8 +244,8 @@ export const tableActions: EditorAction[] = [
 ]
 
 /** The table operations as an adaptive menu: a dropdown from md up, an action sheet below. */
-export function tableMenuEntries(editor: Editor, t: (key: string) => string): UiMenuEntry[] {
-	return tableActions.flatMap((action): UiMenuEntry[] => [
+export function tableMenuEntries(editor: Editor, t: (key: string) => string): AuMenuEntry[] {
+	return tableActions.flatMap((action): AuMenuEntry[] => [
 		...(action.id === 'toggleHeaderRow' || action.id === 'deleteRow' ? [{type: 'separator' as const}] : []),
 		{
 			label: t(action.label),

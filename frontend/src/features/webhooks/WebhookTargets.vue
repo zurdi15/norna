@@ -1,13 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuEmptyState, AuSectionHeading, confirm} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
 
 import {createWebhookDraft, type WebhookDraft} from '@/client/queries/projectWebhooks'
-import {confirm} from '@/ui/confirm'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 import type {ListedWebhook} from './useWebhooks'
 import WebhookForm from './WebhookForm.vue'
@@ -108,7 +105,7 @@ async function removeWebhook(webhook: ListedWebhook) {
 			v-if="webhooks.length"
 			class="grid gap-1"
 		>
-			<UiSectionHeading
+			<AuSectionHeading
 				:title="t('projectWebhooks.listTitle')"
 				:count="webhooks.length"
 			>
@@ -116,7 +113,7 @@ async function removeWebhook(webhook: ListedWebhook) {
 					v-if="editable && !creating"
 					#actions
 				>
-					<UiButton
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:icon="Plus"
@@ -124,9 +121,9 @@ async function removeWebhook(webhook: ListedWebhook) {
 						@click="startCreating"
 					>
 						{{ t('projectWebhooks.new') }}
-					</UiButton>
+					</AuButton>
 				</template>
-			</UiSectionHeading>
+			</AuSectionHeading>
 			<ul
 				role="list"
 				class="divide-y divide-line"
@@ -147,7 +144,7 @@ async function removeWebhook(webhook: ListedWebhook) {
 				/>
 			</ul>
 		</section>
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!creating"
 			:title="t('projectWebhooks.emptyTitle')"
 			:description="editable ? emptyDescription : undefined"
@@ -157,14 +154,14 @@ async function removeWebhook(webhook: ListedWebhook) {
 				v-if="editable"
 				#actions
 			>
-				<UiButton
+				<AuButton
 					variant="primary"
 					:icon="Plus"
 					@click="startCreating"
 				>
 					{{ t('projectWebhooks.new') }}
-				</UiButton>
+				</AuButton>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 	</div>
 </template>

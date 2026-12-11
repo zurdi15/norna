@@ -1,8 +1,8 @@
+import {confirm} from 'audhumla'
 import {useI18n} from 'vue-i18n'
 
 import type {TimeEntry} from '@/client/generated'
 import {useDeleteTimeEntryMutation} from '@/client/queries/timeEntries'
-import {confirm} from '@/ui/confirm'
 
 /** Deletes an entry once the user confirms it. */
 export function useDeleteTimeEntry() {

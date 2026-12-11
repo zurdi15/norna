@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuEmptyState, AuIcon, AuSpinner, cn, useBreakpoints} from 'audhumla'
 import {computed, ref, shallowRef, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useIntersectionObserver} from '@vueuse/core'
@@ -18,11 +19,6 @@ import TaskSelectionBar from '@/features/tasks/TaskSelectionBar.vue'
 import {useTaskListKeyboard} from '@/features/tasks/useTaskListKeyboard'
 import {calculateItemPosition} from '@/helpers/calculateItemPosition'
 import {nestTasks} from '@/modules/task/listNesting'
-import {cn} from '@/ui/cn'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import type {ViewFilters} from '../useViewFilters'
 import ListComposer from './ListComposer.vue'
@@ -123,20 +119,20 @@ const dragging = ref(false)
 		</div>
 
 		<TaskListSkeleton v-if="list.isPending.value" />
-		<UiEmptyState
+		<AuEmptyState
 			v-else-if="!items.length"
 			:title="filtering ? t('projectView.list.noMatches') : t('projectView.list.empty')"
 			:description="filtering ? t('projectView.list.noMatchesDescription') : t('projectView.list.emptyDescription')"
 			class="py-16"
 		>
 			<template #illustration>
-				<UiIcon
+				<AuIcon
 					:icon="filtering ? SearchX : ListTodo"
 					size="xl"
 					class="mb-4 text-ink-faint"
 				/>
 			</template>
-		</UiEmptyState>
+		</AuEmptyState>
 		<VueDraggable
 			v-else
 			v-model="items"
@@ -195,7 +191,7 @@ const dragging = ref(false)
 			ref="sentinel"
 			class="flex h-12 items-center justify-center"
 		>
-			<UiSpinner v-if="list.isLoadingMore.value" />
+			<AuSpinner v-if="list.isLoadingMore.value" />
 		</div>
 	</div>
 </template>

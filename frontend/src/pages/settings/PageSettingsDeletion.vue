@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuEmptyState, AuIcon} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -13,10 +14,6 @@ import {parseDateOrNull} from '@/helpers/parseDateOrNull'
 import {formatDateLong, formatDateSince} from '@/helpers/time/formatDate'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /**
  * Deleting the account takes two steps: a request here, then the link in the email.
@@ -83,7 +80,7 @@ async function submitCancel() {
 		:title="t('settings.nav.deletion')"
 		:description="configStore.user_deletion_enabled ? t('settingsData.deletion.description') : undefined"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			v-if="!configStore.user_deletion_enabled"
 			:title="t('settingsData.deletion.disabledTitle')"
 			:description="t('settingsData.deletion.disabledDescription')"
@@ -91,14 +88,14 @@ async function submitCancel() {
 		/>
 
 		<template v-else-if="scheduledAt">
-			<UiAlert tone="danger">
+			<AuAlert tone="danger">
 				<p class="font-medium">
 					{{ t('settingsData.deletion.scheduledTitle') }}
 				</p>
 				<p class="mt-0.5">
 					{{ t('settingsData.deletion.scheduled', {date: formatDateLong(scheduledAt), relative: formatDateSince(scheduledAt)}) }}
 				</p>
-			</UiAlert>
+			</AuAlert>
 			<SettingsSection :title="t('settingsData.deletion.keepTitle')">
 				<form
 					class="grid gap-4 py-4"
@@ -114,7 +111,7 @@ async function submitCancel() {
 						:error="fieldError"
 						class="md:max-w-sm"
 					/>
-					<UiButton
+					<AuButton
 						type="submit"
 						variant="primary"
 						:icon="Undo2"
@@ -122,7 +119,7 @@ async function submitCancel() {
 						class="max-md:w-full md:justify-self-start"
 					>
 						{{ t('settingsData.deletion.keep') }}
-					</UiButton>
+					</AuButton>
 				</form>
 			</SettingsSection>
 		</template>
@@ -142,7 +139,7 @@ async function submitCancel() {
 							:key="item.text"
 							class="flex gap-3 text-sm text-pretty text-ink-muted"
 						>
-							<UiIcon
+							<AuIcon
 								:icon="item.icon"
 								class="mt-0.5 text-ink-faint"
 							/>
@@ -169,21 +166,22 @@ async function submitCancel() {
 							:error="fieldError"
 							class="md:max-w-sm"
 						/>
-						<UiAlert
+						<AuAlert
 							v-if="emailSent"
 							tone="info"
 						>
 							{{ t('settingsData.deletion.emailSent') }}
-						</UiAlert>
-						<UiButton
+						</AuAlert>
+						<AuButton
 							type="submit"
-							variant="danger"
+							variant="secondary"
+							tone="danger"
 							:icon="Trash2"
 							:loading="requestDeletion.isPending.value"
 							class="max-md:w-full md:justify-self-start"
 						>
 							{{ t('settingsData.deletion.submit') }}
-						</UiButton>
+						</AuButton>
 					</form>
 				</div>
 			</SettingsSection>

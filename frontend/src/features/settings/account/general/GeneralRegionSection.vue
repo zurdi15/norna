@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuSegmented, AuSelect} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 
@@ -9,8 +10,6 @@ import SettingsSection from '@/features/settings/SettingsSection.vue'
 import {formatDateSince, formatDisplayDateFormat} from '@/helpers/time/formatDate'
 import {SUPPORTED_LOCALES} from '@/i18n'
 import type {UserSettings} from '@/modules/settings/userSettings'
-import UiSegmented from '@/ui/UiSegmented.vue'
-import UiSelect from '@/ui/UiSelect.vue'
 
 import TimezonePicker from '../TimezonePicker.vue'
 import {useAccountSettings} from '../useAccountSettings'
@@ -54,7 +53,7 @@ const dateItems = computed(() => {
 			:label="t('settingsAccount.general.language')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="languageItems"
 				:model-value="settings.language"
 				@update:modelValue="language => language && save({language})"
@@ -77,7 +76,7 @@ const dateItems = computed(() => {
 			:label="t('settingsAccount.general.weekStart')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="weekStartItems"
 				:model-value="settings.week_start"
 				@update:modelValue="day => day !== undefined && save({week_start: day as UserSettings['week_start']})"
@@ -86,7 +85,7 @@ const dateItems = computed(() => {
 		<SettingsRow
 			:label="t('settingsAccount.general.timeFormat')"
 		>
-			<UiSegmented
+			<AuSegmented
 				:items="clockItems"
 				:label="t('settingsAccount.general.timeFormat')"
 				:model-value="frontend.time_format"
@@ -98,7 +97,7 @@ const dateItems = computed(() => {
 			:description="t('settingsAccount.general.dateDisplayDescription')"
 			stack
 		>
-			<UiSelect
+			<AuSelect
 				:items="dateItems"
 				:model-value="frontend.date_display"
 				@update:modelValue="format => format && saveFrontend({date_display: format})"

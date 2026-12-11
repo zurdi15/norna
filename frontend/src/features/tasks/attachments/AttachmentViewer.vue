@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuSpinner} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useEventListener} from '@vueuse/core'
@@ -7,10 +8,7 @@ import {ChevronLeft, ChevronRight, Download} from '@lucide/vue'
 import type {TaskAttachment} from '@/client/generated'
 import {getHumanSize} from '@/helpers/getHumanSize'
 import {attachmentKind} from '@/modules/task/attachmentKind'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 import {useAttachmentUrl} from './useAttachmentUrl'
 
@@ -65,14 +63,14 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="attachment?.file?.name ?? ''"
 		size="lg"
 		body-class="p-0"
 	>
 		<div class="grid min-h-60 place-items-center bg-surface-sunken">
-			<UiSpinner v-if="!url && !failed" />
+			<AuSpinner v-if="!url && !failed" />
 			<p
 				v-else-if="failed"
 				class="p-8 text-sm text-ink-muted"
@@ -122,12 +120,12 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 					@click="step(1)"
 				/>
 			</template>
-			<UiButton
+			<AuButton
 				:icon="Download"
 				@click="attachment && emit('download', attachment)"
 			>
 				{{ t('taskDetail.attachments.download') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {useBreakpoints} from 'audhumla'
 import type {RouteLocationRaw} from 'vue-router'
 import {useRouter} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {ChevronLeft, Menu} from '@lucide/vue'
 
 import {useShellStore} from '@/stores/shell'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 /**

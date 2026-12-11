@@ -1,12 +1,9 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuField, AuInput} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {BOT_STATUS, BOT_USERNAME_PREFIX, useCreateBotMutation, useUpdateBotMutation} from '@/client/queries/bots'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import type {ListedBot} from './useIntegrations'
 
@@ -73,7 +70,7 @@ async function submit() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="bot ? t('settingsIntegrations.bots.editTitle') : t('settingsIntegrations.bots.new')"
 		size="sm"
@@ -84,13 +81,13 @@ async function submit() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiField
+			<AuField
 				:label="t('settingsIntegrations.bots.username')"
 				:hint="t('settingsIntegrations.bots.usernameHint')"
 				:error="usernameError"
 				required
 			>
-				<UiInput
+				<AuInput
 					v-model="username"
 					autocomplete="off"
 					autocapitalize="off"
@@ -101,34 +98,34 @@ async function submit() {
 					<template #leading>
 						<span class="-me-2 font-mono">{{ BOT_USERNAME_PREFIX }}</span>
 					</template>
-				</UiInput>
-			</UiField>
-			<UiField
+				</AuInput>
+			</AuField>
+			<AuField
 				:label="t('settingsIntegrations.bots.name')"
 				:hint="t('settingsIntegrations.bots.nameHint')"
 			>
-				<UiInput
+				<AuInput
 					v-model="name"
 					autocomplete="off"
 					:placeholder="t('settingsIntegrations.bots.namePlaceholder')"
 				/>
-			</UiField>
+			</AuField>
 		</form>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="pending"
 			>
 				{{ bot ? t('projectSettings.save') : t('settingsIntegrations.bots.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

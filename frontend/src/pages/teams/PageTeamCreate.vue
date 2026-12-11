@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -7,7 +8,6 @@ import {useCreateTeamMutation} from '@/client/queries/teams'
 import {useTitle} from '@/composables/useTitle'
 import ModalPage from '@/features/shell/ModalPage.vue'
 import TeamForm, {type TeamFormValue} from '@/features/teams/TeamForm.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 const props = withDefaults(defineProps<{
 	inModal?: boolean
@@ -58,20 +58,20 @@ async function submit() {
 			@submit="submit"
 		/>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="team-create"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('teams.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

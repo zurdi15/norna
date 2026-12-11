@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuListbox} from 'audhumla'
 import {computed, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {keepPreviousData, useInfiniteQuery} from '@tanstack/vue-query'
@@ -6,9 +7,6 @@ import {refDebounced} from '@vueuse/core'
 
 import {adminUsersQuery, useChangeProjectOwnerMutation, type AdminProject} from '@/client/queries/admin'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiListbox from '@/ui/UiListbox.vue'
 
 /** Hands a project to another account, the one thing its own settings can't do. */
 const props = defineProps<{
@@ -53,13 +51,13 @@ async function submit() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('admin.projects.changeOwnerTitle', {title: project?.title ?? ''})"
 		:description="project?.owner?.username ? t('admin.projects.currentOwner', {username: project.owner.username}) : undefined"
 		body-class="px-0 pb-2"
 	>
-		<UiListbox
+		<AuListbox
 			v-model="ownerId"
 			v-model:query="query"
 			:items="candidates"
@@ -84,22 +82,22 @@ async function submit() {
 					>@{{ item.username }}</span>
 				</span>
 			</template>
-		</UiListbox>
+		</AuListbox>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="primary"
 				:disabled="ownerId === undefined"
 				:loading="change.isPending.value"
 				@click="submit"
 			>
 				{{ t('admin.projects.changeOwner') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

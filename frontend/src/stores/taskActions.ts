@@ -1,3 +1,4 @@
+import {confirm} from 'audhumla'
 import {acceptHMRUpdate, defineStore} from 'pinia'
 import {useMutation} from '@tanstack/vue-query'
 
@@ -15,7 +16,6 @@ import {playPopSound} from '@/helpers/playPop'
 import {translate} from '@/i18n'
 import {error, success} from '@/message'
 import router from '@/router'
-import {confirm} from '@/ui/confirm'
 
 const t = translate
 

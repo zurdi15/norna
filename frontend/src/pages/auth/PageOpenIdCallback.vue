@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput, AuSpinner} from 'audhumla'
 import {onMounted, ref} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -11,11 +12,6 @@ import {getErrorText} from '@/message'
 import {problemCode} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 const TOTP_REQUIRED = 1017
 
@@ -87,19 +83,19 @@ onMounted(authenticate)
 		:description="needsTotp ? t('auth.openid.totpDescription') : undefined"
 	>
 		<div class="grid gap-4">
-			<UiAlert
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
+			</AuAlert>
 			<form
 				v-if="needsTotp"
 				class="grid gap-4"
 				@submit.prevent="submitTotp"
 			>
-				<UiField :label="t('auth.login.totpCode')">
-					<UiInput
+				<AuField :label="t('auth.login.totpCode')">
+					<AuInput
 						v-model="totpPasscode"
 						inputmode="numeric"
 						autocomplete="one-time-code"
@@ -108,21 +104,21 @@ onMounted(authenticate)
 						class="font-mono tracking-[0.3em]"
 						autofocus
 					/>
-				</UiField>
-				<UiButton
+				</AuField>
+				<AuButton
 					type="submit"
 					variant="primary"
 					size="lg"
 					block
 				>
 					{{ t('auth.login.verify') }}
-				</UiButton>
+				</AuButton>
 			</form>
 			<p
 				v-else-if="!errorMessage"
 				class="flex items-center gap-2.5 text-ink-muted"
 			>
-				<UiSpinner />
+				<AuSpinner />
 				{{ t('auth.openid.working') }}
 			</p>
 			<RouterLink

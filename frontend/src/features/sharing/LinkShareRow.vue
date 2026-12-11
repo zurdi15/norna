@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Check, Copy, Link2, Lock, Trash2} from '@lucide/vue'
@@ -7,7 +8,6 @@ import {useCopyFeedback} from '@/composables/useCopyToClipboard'
 import UserAvatar from '@/features/shell/UserAvatar.vue'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
 import {getDisplayName} from '@/modules/user/displayName'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {usePermissions} from './permissions'
@@ -48,7 +48,7 @@ function copy() {
 			class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-inner bg-accent-subtle text-accent"
 			aria-hidden="true"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="Link2"
 				size="xs"
 			/>
@@ -76,7 +76,7 @@ function copy() {
 						class="text-ink-faint"
 						aria-hidden="true"
 					>·</span>
-					<UiIcon
+					<AuIcon
 						:icon="Lock"
 						size="xs"
 						class="text-ink-faint"

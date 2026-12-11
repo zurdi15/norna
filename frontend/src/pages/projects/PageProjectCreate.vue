@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton} from 'audhumla'
 import {ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -7,7 +8,6 @@ import {createProjectDraft, useCreateProjectMutation} from '@/client/queries/pro
 import {useTitle} from '@/composables/useTitle'
 import ProjectForm, {type ProjectFormValue} from '@/features/projects/ProjectForm.vue'
 import ModalPage from '@/features/shell/ModalPage.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 const props = withDefaults(defineProps<{
 	parentProjectId?: number
@@ -69,20 +69,20 @@ function cancel() {
 			@submit="submit"
 		/>
 		<template #actions>
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="cancel"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				form="project-create"
 				variant="primary"
 				:loading="create.isPending.value"
 			>
 				{{ t('projectSettings.create') }}
-			</UiButton>
+			</AuButton>
 		</template>
 	</ModalPage>
 </template>

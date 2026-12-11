@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn, useKeyboardInset, usePageCovered} from 'audhumla'
 import {computed, onUnmounted, ref, watch, type Component} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
@@ -7,10 +8,6 @@ import {CalendarDays, FolderKanban, House, Plus, Search} from '@lucide/vue'
 
 import {isFormField} from '@/helpers/shortcut'
 import {useShellStore} from '@/stores/shell'
-import {cn} from '@/ui/cn'
-import {useKeyboardInset} from '@/ui/composables/useKeyboardInset'
-import {usePageCovered} from '@/ui/composables/useLayerStack'
-import UiIcon from '@/ui/UiIcon.vue'
 
 const {t} = useI18n()
 const route = useRoute()
@@ -100,7 +97,7 @@ const itemClass = 'flex flex-col items-center justify-center gap-0.5 text-3xs fo
 						:aria-label="t('shell.newTask')"
 						@click="shell.quickAddOpen = true"
 					>
-						<UiIcon
+						<AuIcon
 							:icon="Plus"
 							size="xl"
 							:stroke="2.25"
@@ -114,7 +111,7 @@ const itemClass = 'flex flex-col items-center justify-center gap-0.5 text-3xs fo
 						:aria-current="item.active ? 'page' : undefined"
 						:class="itemClass"
 					>
-						<UiIcon
+						<AuIcon
 							:icon="item.icon"
 							size="xl"
 							:class="cn(item.active && 'text-accent')"
@@ -127,7 +124,7 @@ const itemClass = 'flex flex-col items-center justify-center gap-0.5 text-3xs fo
 						:class="cn(itemClass, 'cursor-pointer')"
 						@click="item.onClick?.()"
 					>
-						<UiIcon
+						<AuIcon
 							:icon="item.icon"
 							size="xl"
 						/>

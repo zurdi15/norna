@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuChip, AuIcon, AuInput, cn} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Clock} from '@lucide/vue'
@@ -12,10 +13,6 @@ import {
 	stepTimeOfDay,
 	type TimeOfDay,
 } from '@/helpers/time/timeOfDay'
-import {cn} from '@/ui/cn'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 const props = withDefaults(defineProps<{
 	// What an empty field would get; shown as its placeholder.
@@ -83,10 +80,10 @@ function step(event: KeyboardEvent, direction: 1 | -1) {
 			:for="id"
 			class="flex shrink-0 items-center text-ink-faint"
 		>
-			<UiIcon :icon="Clock" />
+			<AuIcon :icon="Clock" />
 			<span class="sr-only">{{ t('pickers.date.time') }}</span>
 		</label>
-		<UiInput
+		<AuInput
 			:id="id"
 			v-model="draft"
 			type="text"
@@ -106,7 +103,7 @@ function step(event: KeyboardEvent, direction: 1 | -1) {
 			:aria-label="t('pickers.date.timePresets')"
 			class="ms-auto flex flex-wrap gap-1"
 		>
-			<UiChip
+			<AuChip
 				v-for="preset in PRESETS"
 				:key="preset.hours"
 				as="button"
@@ -115,7 +112,7 @@ function step(event: KeyboardEvent, direction: 1 | -1) {
 				@click="model = preset"
 			>
 				{{ presetLabel(preset) }}
-			</UiChip>
+			</AuChip>
 		</div>
 	</div>
 </template>

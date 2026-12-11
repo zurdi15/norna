@@ -1,9 +1,8 @@
 <script setup lang="ts">
+import {AuSectionHeading, cn} from 'audhumla'
 import {computed, type HTMLAttributes} from 'vue'
 
 import type {Task} from '@/client/generated'
-import {cn} from '@/ui/cn'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
 
 import {useTaskSelection} from './selection'
 import TaskRow from './TaskRow.vue'
@@ -46,7 +45,7 @@ const {activeId} = useTaskListKeyboard(allTasks, computed(() => props.keyboard),
 			:key="group.key"
 			class="pb-2"
 		>
-			<UiSectionHeading
+			<AuSectionHeading
 				v-if="group.title"
 				:title="group.title"
 				:caption="group.caption"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton, AuField, AuInput} from 'audhumla'
 import {computed, reactive, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Mail} from '@lucide/vue'
@@ -16,10 +17,6 @@ import {isEmail} from '@/helpers/isEmail'
 import {getErrorText, success} from '@/message'
 import {problemCode} from '@/modules/api/problem'
 import {useAuthStore} from '@/stores/auth'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 /**
  * Changes the account's email after the password confirms it. With the mailer on the
@@ -104,20 +101,20 @@ async function cancelChange() {
 		:title="t('settings.nav.email')"
 		:description="t('settingsAccount.email.description')"
 	>
-		<UiAlert
+		<AuAlert
 			v-if="!isLocal"
 			tone="info"
 		>
 			{{ t('settingsAccount.managedByProvider', {provider}) }}
-		</UiAlert>
+		</AuAlert>
 		<template v-else>
-			<UiAlert
+			<AuAlert
 				v-if="pendingEmail"
 				tone="warning"
 			>
 				<p>{{ t('settingsAccount.email.pending', {email: pendingEmail}) }}</p>
 				<div class="mt-2 flex flex-wrap gap-2">
-					<UiButton
+					<AuButton
 						size="sm"
 						:loading="resend.isPending.value"
 						:disabled="busy && !resend.isPending.value"
@@ -125,8 +122,8 @@ async function cancelChange() {
 						@click="resendConfirmation"
 					>
 						{{ t('settingsAccount.email.resend') }}
-					</UiButton>
-					<UiButton
+					</AuButton>
+					<AuButton
 						variant="ghost"
 						size="sm"
 						:loading="cancel.isPending.value"
@@ -135,21 +132,21 @@ async function cancelChange() {
 						@click="cancelChange"
 					>
 						{{ t('settingsAccount.email.cancel') }}
-					</UiButton>
+					</AuButton>
 				</div>
-			</UiAlert>
+			</AuAlert>
 			<SettingsSection :title="t('settingsAccount.email.changeTitle')">
 				<form
 					class="grid gap-4 py-4 md:max-w-sm"
 					novalidate
 					@submit.prevent="submit"
 				>
-					<UiAlert
+					<AuAlert
 						v-if="serverErrors.form"
 						tone="danger"
 					>
 						{{ serverErrors.form }}
-					</UiAlert>
+					</AuAlert>
 					<p
 						v-if="authStore.info?.email"
 						class="text-sm text-ink-muted"
@@ -157,11 +154,11 @@ async function cancelChange() {
 						{{ t('settingsAccount.email.current') }}
 						<span class="font-mono text-ink">{{ authStore.info.email }}</span>
 					</p>
-					<UiField
+					<AuField
 						:label="t('settingsAccount.email.newEmail')"
 						:error="errors.email"
 					>
-						<UiInput
+						<AuInput
 							v-model="form.email"
 							type="email"
 							inputmode="email"
@@ -170,8 +167,8 @@ async function cancelChange() {
 							spellcheck="false"
 							@input="delete serverErrors.email"
 						/>
-					</UiField>
-					<UiField
+					</AuField>
+					<AuField
 						:label="t('settingsAccount.currentPassword')"
 						:hint="t('settingsAccount.email.passwordHint')"
 						:error="errors.password"
@@ -181,9 +178,9 @@ async function cancelChange() {
 							autocomplete="current-password"
 							@input="delete serverErrors.password"
 						/>
-					</UiField>
+					</AuField>
 					<div>
-						<UiButton
+						<AuButton
 							type="submit"
 							variant="primary"
 							:icon="Mail"
@@ -191,7 +188,7 @@ async function cancelChange() {
 							:disabled="busy && !update.isPending.value"
 						>
 							{{ t('settingsAccount.email.submit') }}
-						</UiButton>
+						</AuButton>
 					</div>
 				</form>
 			</SettingsSection>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import {AuAdaptivePopover} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
 
 import NotificationList from './NotificationList.vue'
 
@@ -20,7 +20,7 @@ const open = ref(false)
 </script>
 
 <template>
-	<UiAdaptivePopover
+	<AuAdaptivePopover
 		v-model:open="open"
 		:title="t('notifications.title')"
 		:side="side"
@@ -31,5 +31,5 @@ const open = ref(false)
 			<slot />
 		</template>
 		<NotificationList @navigate="open = false" />
-	</UiAdaptivePopover>
+	</AuAdaptivePopover>
 </template>

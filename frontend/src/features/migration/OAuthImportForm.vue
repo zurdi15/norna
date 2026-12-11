@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import {AuAlert, AuButton} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {LogIn} from '@lucide/vue'
 
 import {useMigrationAuthUrl} from '@/client/queries/migration'
 import {getErrorText} from '@/message'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 import type {Migrator} from './migrators'
 
@@ -27,14 +26,14 @@ const authError = computed(() => authUrl.error.value ? getErrorText(authUrl.erro
 		<p class="text-sm text-pretty text-ink-muted">
 			{{ t('migration.oauth.description', {name: migrator.name}) }}
 		</p>
-		<UiAlert
+		<AuAlert
 			v-if="error || authError"
 			tone="danger"
 		>
 			{{ error || authError }}
-		</UiAlert>
+		</AuAlert>
 		<div class="flex md:justify-end">
-			<UiButton
+			<AuButton
 				as="a"
 				:href="authUrl.data.value || undefined"
 				variant="primary"
@@ -44,7 +43,7 @@ const authError = computed(() => authUrl.error.value ? getErrorText(authUrl.erro
 				class="max-md:w-full"
 			>
 				{{ t('migration.oauth.connect', {name: migrator.name}) }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</div>
 </template>

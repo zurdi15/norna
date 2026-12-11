@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, AuMenu, cn, type AuMenuEntry} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Download, Ellipsis, File, FileAudio, FileText, FileVideo, ImageOff, ImageUp, Maximize2, Trash2} from '@lucide/vue'
@@ -6,11 +7,7 @@ import {Download, Ellipsis, File, FileAudio, FileText, FileVideo, ImageOff, Imag
 import type {TaskAttachment} from '@/client/generated'
 import {getHumanSize} from '@/helpers/getHumanSize'
 import {attachmentExtension, attachmentKind} from '@/modules/task/attachmentKind'
-import {cn} from '@/ui/cn'
-import type {UiMenuEntry} from '@/ui/menu'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiMenu from '@/ui/UiMenu.vue'
 
 import {useAttachmentUrl} from './useAttachmentUrl'
 
@@ -37,7 +34,7 @@ const size = computed(() => props.attachment.file?.size ? getHumanSize(props.att
 
 const ICONS = {image: File, pdf: FileText, video: FileVideo, audio: FileAudio, file: File} as const
 
-const menuItems = computed<UiMenuEntry[]>(() => [
+const menuItems = computed<AuMenuEntry[]>(() => [
 	...(kind.value !== 'file' ? [{label: t('taskDetail.attachments.open'), icon: Maximize2, onSelect: () => emit('open')}] : []),
 	{label: t('taskDetail.attachments.download'), icon: Download, onSelect: () => emit('download')},
 	...(props.editable && kind.value === 'image' ? [{
@@ -84,7 +81,7 @@ function activate() {
 				v-else
 				class="flex flex-col items-start justify-between p-2"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="ICONS[kind]"
 					size="lg"
 					class="text-ink-faint"
@@ -105,7 +102,7 @@ function activate() {
 		<p class="font-mono text-3xs text-ink-faint">
 			{{ size }}
 		</p>
-		<UiMenu
+		<AuMenu
 			:items="menuItems"
 			:title="name"
 		>
@@ -124,6 +121,6 @@ function activate() {
 					"
 				/>
 			</template>
-		</UiMenu>
+		</AuMenu>
 	</div>
 </template>

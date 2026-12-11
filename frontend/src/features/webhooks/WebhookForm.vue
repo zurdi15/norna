@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import {AuButton, AuField, AuInput} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {KeyRound} from '@lucide/vue'
 
 import type {WebhookDraft} from '@/client/queries/projectWebhooks'
 import {isValidHttpUrl} from '@/helpers/isValidHttpUrl'
-import UiButton from '@/ui/UiButton.vue'
-import UiField from '@/ui/UiField.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import WebhookEventsPicker from './WebhookEventsPicker.vue'
 
@@ -69,12 +67,12 @@ function submit() {
 		novalidate
 		@submit.prevent="submit"
 	>
-		<UiField
+		<AuField
 			:label="t('projectWebhooks.targetUrl')"
 			:error="urlError"
 			required
 		>
-			<UiInput
+			<AuInput
 				v-model="targetUrl"
 				data-autofocus
 				type="url"
@@ -86,8 +84,8 @@ function submit() {
 				class="font-mono"
 				@blur="urlTouched = targetUrl !== ''"
 			/>
-		</UiField>
-		<UiField
+		</AuField>
+		<AuField
 			:label="t('projectWebhooks.events')"
 			:hint="t('projectWebhooks.eventsHint')"
 			:error="eventsError"
@@ -98,43 +96,43 @@ function submit() {
 				:events="events"
 				:loading="eventsLoading"
 			/>
-		</UiField>
-		<UiField
+		</AuField>
+		<AuField
 			:label="t('projectWebhooks.secret')"
 			:hint="t('projectWebhooks.secretHint')"
 		>
-			<UiInput
+			<AuInput
 				v-model="secret"
 				autocomplete="off"
 				autocapitalize="off"
 				spellcheck="false"
 				class="font-mono"
 			/>
-		</UiField>
+		</AuField>
 		<div
 			v-if="showBasicAuth"
 			class="grid gap-4 sm:grid-cols-2"
 		>
-			<UiField
+			<AuField
 				:label="t('projectWebhooks.basicAuthUser')"
 				:error="basicAuthError"
 			>
-				<UiInput
+				<AuInput
 					v-model="basicAuthUser"
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
 				/>
-			</UiField>
-			<UiField :label="t('projectWebhooks.basicAuthPassword')">
-				<UiInput
+			</AuField>
+			<AuField :label="t('projectWebhooks.basicAuthPassword')">
+				<AuInput
 					v-model="basicAuthPassword"
 					type="password"
 					autocomplete="new-password"
 				/>
-			</UiField>
+			</AuField>
 		</div>
-		<UiButton
+		<AuButton
 			v-else
 			variant="ghost"
 			size="sm"
@@ -143,21 +141,21 @@ function submit() {
 			@click="showBasicAuth = true"
 		>
 			{{ t('projectWebhooks.addBasicAuth') }}
-		</UiButton>
+		</AuButton>
 		<div class="flex flex-wrap items-center justify-end gap-2">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="emit('cancel')"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				variant="primary"
 				:loading="loading"
 			>
 				{{ t('projectWebhooks.create') }}
-			</UiButton>
+			</AuButton>
 		</div>
 	</form>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuEmptyState, AuIcon} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
@@ -7,8 +8,6 @@ import {ChevronRight} from '@lucide/vue'
 import {availableMigrators, migratorRoute} from '@/features/migration/migrators'
 import SettingsPage from '@/features/settings/SettingsPage.vue'
 import {useConfigStore} from '@/stores/config'
-import UiEmptyState from '@/ui/UiEmptyState.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** The services this server can import from, each opening its own import. */
 defineOptions({inheritAttrs: false})
@@ -23,7 +22,7 @@ const migrators = computed(() => availableMigrators(configStore.available_migrat
 		:title="t('settings.nav.import')"
 		:description="t('migration.description')"
 	>
-		<UiEmptyState
+		<AuEmptyState
 			v-if="migrators.length === 0"
 			:title="t('migration.empty.title')"
 			:description="t('migration.empty.description')"
@@ -60,7 +59,7 @@ const migrators = computed(() => availableMigrators(configStore.available_migrat
 							<span class="text-base font-medium text-ink pointer-coarse:text-md">{{ migrator.name }}</span>
 							<span class="text-sm text-pretty text-ink-muted">{{ t(`migration.services.${migrator.i18nKey}`) }}</span>
 						</span>
-						<UiIcon
+						<AuIcon
 							:icon="ChevronRight"
 							size="sm"
 							class="text-ink-faint transition-colors group-hover:text-ink-muted"

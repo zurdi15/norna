@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAdaptivePopover, AuButton, AuIcon, AuListbox, AuSectionHeading, AuSkeleton, confirm} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus, Users} from '@lucide/vue'
@@ -12,13 +13,6 @@ import {
 } from '@/client/queries/projectShares'
 import type {Permission} from '@/constants/permissions'
 import {useTeams} from '@/composables/useTeams'
-import {confirm} from '@/ui/confirm'
-import UiAdaptivePopover from '@/ui/UiAdaptivePopover.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiListbox from '@/ui/UiListbox.vue'
-import UiSectionHeading from '@/ui/UiSectionHeading.vue'
-import UiSkeleton from '@/ui/UiSkeleton.vue'
 
 import ShareRow from './ShareRow.vue'
 import {useProjectTeamShares, type TeamShare} from './useProjectShares'
@@ -75,7 +69,7 @@ async function removeShare(share: TeamShare) {
 
 <template>
 	<section class="grid gap-1">
-		<UiSectionHeading
+		<AuSectionHeading
 			:title="t('teams.title')"
 			:count="shares.length || undefined"
 		>
@@ -83,22 +77,22 @@ async function removeShare(share: TeamShare) {
 				v-if="canManage"
 				#actions
 			>
-				<UiAdaptivePopover
+				<AuAdaptivePopover
 					v-model:open="addOpen"
 					:title="t('projectShare.teams.add')"
 					align="end"
 				>
 					<template #trigger>
-						<UiButton
+						<AuButton
 							variant="ghost"
 							size="sm"
 							:icon="Plus"
 							class="-me-2 pointer-coarse:h-11"
 						>
 							{{ t('projectShare.teams.add') }}
-						</UiButton>
+						</AuButton>
 					</template>
-					<UiListbox
+					<AuListbox
 						:items="candidates"
 						:item-key="team => team.id"
 						:item-label="team => team.name ?? ''"
@@ -110,16 +104,16 @@ async function removeShare(share: TeamShare) {
 						@select="add"
 					>
 						<template #item="{item}">
-							<UiIcon
+							<AuIcon
 								:icon="Users"
 								class="text-ink-faint"
 							/>
 							<span class="min-w-0 flex-1 truncate">{{ item.name }}</span>
 						</template>
-					</UiListbox>
-				</UiAdaptivePopover>
+					</AuListbox>
+				</AuAdaptivePopover>
 			</template>
-		</UiSectionHeading>
+		</AuSectionHeading>
 		<ul
 			v-if="sortedShares.length"
 			role="list"
@@ -141,7 +135,7 @@ async function removeShare(share: TeamShare) {
 						class="grid size-5 shrink-0 place-items-center rounded-inner bg-surface-sunken text-ink-muted ring-1 ring-line"
 						aria-hidden="true"
 					>
-						<UiIcon
+						<AuIcon
 							:icon="Users"
 							size="xs"
 						/>
@@ -154,7 +148,7 @@ async function removeShare(share: TeamShare) {
 			class="grid gap-2 py-1"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-8" />
+			<AuSkeleton class="h-8" />
 		</div>
 		<p
 			v-else

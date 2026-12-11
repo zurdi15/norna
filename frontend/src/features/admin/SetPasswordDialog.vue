@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuField} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 
 import {useSetUserPasswordMutation, type AdminUserWithId} from '@/client/queries/admin'
 import PasswordInput from '@/features/auth/PasswordInput.vue'
-import UiButton from '@/ui/UiButton.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
 
 /** Sets a new password for a local account; the server then signs the user out everywhere. */
 const props = defineProps<{
@@ -50,7 +48,7 @@ async function submit() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="t('admin.users.setPasswordTitle', {username: user?.username ?? ''})"
 		:description="t('admin.users.setPasswordDescription')"
@@ -61,7 +59,7 @@ async function submit() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiField
+			<AuField
 				:label="t('admin.users.form.newPassword')"
 				:error="error"
 			>
@@ -69,23 +67,23 @@ async function submit() {
 					v-model="password"
 					autocomplete="new-password"
 				/>
-			</UiField>
+			</AuField>
 		</form>
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="setPassword.isPending.value"
 			>
 				{{ t('admin.users.setPassword') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

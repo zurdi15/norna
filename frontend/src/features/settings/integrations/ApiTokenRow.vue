@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuChip, AuIcon, cn} from 'audhumla'
 import {computed, ref, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronDown, KeyRound, Trash2} from '@lucide/vue'
@@ -6,9 +7,6 @@ import {ChevronDown, KeyRound, Trash2} from '@lucide/vue'
 import {normalizePermissions, type TokenPermissions} from '@/client/queries/apiTokens'
 import {useGlobalNow} from '@/composables/useGlobalNow'
 import {formatDateSince, formatDisplayDate} from '@/helpers/time/formatDate'
-import {cn} from '@/ui/cn'
-import UiChip from '@/ui/UiChip.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
 
 import {formatAgo, formatDay, hasExpired, neverExpires} from './format'
@@ -59,7 +57,7 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 			)"
 			aria-hidden="true"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="KeyRound"
 				size="xs"
 			/>
@@ -78,19 +76,19 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 					:aria-label="t('settingsIntegrations.tokens.permissions')"
 				>
 					<li v-if="fullAccess">
-						<UiChip
+						<AuChip
 							tone="accent"
 							size="sm"
 						>
 							{{ t('settingsIntegrations.tokens.presetNames.fullAccess') }}
-						</UiChip>
+						</AuChip>
 					</li>
 					<template v-else>
 						<li
 							v-for="{group, list, total} in shown"
 							:key="group"
 						>
-							<UiChip
+							<AuChip
 								size="sm"
 								class="font-mono"
 							>
@@ -98,15 +96,15 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 									v-if="total && list.length < total"
 									class="ms-1 text-ink-faint"
 								>{{ list.length }}/{{ total }}</span>
-							</UiChip>
+							</AuChip>
 						</li>
 						<li v-if="hidden.length">
-							<UiChip
+							<AuChip
 								size="sm"
 								class="font-mono text-ink-muted"
 							>
 								+{{ hidden.length }}
-							</UiChip>
+							</AuChip>
 						</li>
 					</template>
 				</ul>
@@ -125,7 +123,7 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 					@click="showDetails = !showDetails"
 				>
 					{{ t('settingsIntegrations.tokens.details') }}
-					<UiIcon
+					<AuIcon
 						:icon="ChevronDown"
 						size="xs"
 						class="transition-transform duration-150"

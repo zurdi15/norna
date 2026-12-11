@@ -1,10 +1,9 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {ChevronRight} from '@lucide/vue'
 
-import {cn} from '@/ui/cn'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /**
  * The filter syntax at a glance: fields, operators, relative dates and two examples.
@@ -77,7 +76,7 @@ function tokenClass(tone: Tone) {
 			"
 			@click="open = !open"
 		>
-			<UiIcon
+			<AuIcon
 				:icon="ChevronRight"
 				size="sm"
 				:class="cn('transition-transform duration-150', open && 'rotate-90')"

@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import {AuChip} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
 
 import {sortLabelsAlphabetically} from '@/client/queries/labels'
 import {useLabels} from '@/composables/useLabels'
-import UiChip from '@/ui/UiChip.vue'
 
 /** Which labels are task types: one toggle per label, in the order they get marked. */
 defineProps<{
@@ -46,7 +46,7 @@ function toggle(id: number) {
 		:aria-label="label"
 		class="flex flex-wrap gap-1.5"
 	>
-		<UiChip
+		<AuChip
 			v-for="type in sorted"
 			:key="type.id"
 			as="button"
@@ -56,6 +56,6 @@ function toggle(id: number) {
 			@click="toggle(type.id ?? 0)"
 		>
 			{{ type.title }}
-		</UiChip>
+		</AuChip>
 	</div>
 </template>

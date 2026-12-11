@@ -2,12 +2,12 @@
 import {computed, ref, watch, type HTMLAttributes} from 'vue'
 
 import {avatarCacheVersions, fetchAvatarBlobUrl} from '@/modules/user/avatar'
-import UiAvatar, {type UiAvatarSize} from '@/ui/UiAvatar.vue'
+import {AuAvatar, type AuAvatarSize} from 'audhumla'
 
 const props = withDefaults(defineProps<{
 	username?: string
 	name?: string
-	size?: UiAvatarSize
+	size?: AuAvatarSize
 	class?: HTMLAttributes['class']
 }>(), {
 	username: undefined,
@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<{
 })
 
 // Requested at twice the rendered size for sharp avatars on high-density screens.
-const PIXELS: Record<UiAvatarSize, number> = {
+const PIXELS: Record<AuAvatarSize, number> = {
 	xs: 32,
 	sm: 40,
 	md: 48,
@@ -46,7 +46,7 @@ const displayName = computed(() => props.name || props.username || '?')
 </script>
 
 <template>
-	<UiAvatar
+	<AuAvatar
 		:name="displayName"
 		:src="src"
 		:size="size"

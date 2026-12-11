@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, useBreakpoints} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {FolderKanban, LayoutDashboard, Link2, Users} from '@lucide/vue'
@@ -7,8 +8,6 @@ import {PRO_FEATURE} from '@/constants/proFeatures'
 import {useTitle} from '@/composables/useTitle'
 import PageHeader from '@/features/shell/PageHeader.vue'
 import {useConfigStore} from '@/stores/config'
-import {useBreakpoints} from '@/ui/composables/useBreakpoints'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** The admin area: its sections as tabs under the header (scrolling sideways on phones), the open one below. */
 defineOptions({inheritAttrs: false})
@@ -50,7 +49,7 @@ const tabs = computed(() => [
 						pointer-coarse:h-11
 					"
 				>
-					<UiIcon
+					<AuIcon
 						:icon="tab.icon"
 						size="sm"
 					/>

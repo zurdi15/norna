@@ -1,12 +1,11 @@
 <script setup lang="ts">
+import {AuIcon, AuSpinner} from 'audhumla'
 import {ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Plus} from '@lucide/vue'
 
 import {useQuickAddTaskMutation} from '@/client/queries/tasks'
 import {useQuickAddSettings} from '@/features/tasks/useQuickAddSettings'
-import UiIcon from '@/ui/UiIcon.vue'
-import UiSpinner from '@/ui/UiSpinner.vue'
 
 /** Adds a task to the project from the top of its list; quick add magic works here too. */
 const props = defineProps<{
@@ -41,8 +40,8 @@ async function add() {
 		"
 		@submit.prevent="add"
 	>
-		<UiSpinner v-if="quickAdd.isPending.value" />
-		<UiIcon
+		<AuSpinner v-if="quickAdd.isPending.value" />
+		<AuIcon
 			v-else
 			:icon="Plus"
 		/>

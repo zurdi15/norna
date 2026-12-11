@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuAlert, AuButton} from 'audhumla'
 import {computed, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
@@ -9,8 +10,6 @@ import AuthLayout from '@/features/auth/AuthLayout.vue'
 import {getDisplayName} from '@/modules/user/displayName'
 import {getErrorText} from '@/message'
 import {useAuthStore} from '@/stores/auth'
-import UiAlert from '@/ui/UiAlert.vue'
-import UiButton from '@/ui/UiButton.vue'
 
 /**
  * An app (the desktop client, a phone app, a local tool) asks for access to the
@@ -85,12 +84,12 @@ function decline() {
 		:title="state === 'redirected' ? t('oauth.redirectedTitle') : t('oauth.title')"
 		:description="state === 'redirected' ? t('oauth.redirectedDescription') : undefined"
 	>
-		<UiAlert
+		<AuAlert
 			v-if="missing.length"
 			tone="danger"
 		>
 			{{ t('oauth.missingParams', {params: missing.join(', ')}) }}
-		</UiAlert>
+		</AuAlert>
 		<div
 			v-else-if="state !== 'redirected'"
 			class="grid gap-6"
@@ -119,14 +118,14 @@ function decline() {
 			<p class="text-sm text-pretty text-ink-muted">
 				{{ t('oauth.grants') }}
 			</p>
-			<UiAlert
+			<AuAlert
 				v-if="errorMessage"
 				tone="danger"
 			>
 				{{ errorMessage }}
-			</UiAlert>
+			</AuAlert>
 			<div class="grid gap-2">
-				<UiButton
+				<AuButton
 					variant="primary"
 					size="lg"
 					block
@@ -134,8 +133,8 @@ function decline() {
 					@click="allow"
 				>
 					{{ t('oauth.allow') }}
-				</UiButton>
-				<UiButton
+				</AuButton>
+				<AuButton
 					variant="ghost"
 					size="lg"
 					block
@@ -143,7 +142,7 @@ function decline() {
 					@click="decline"
 				>
 					{{ t('oauth.decline') }}
-				</UiButton>
+				</AuButton>
 			</div>
 		</div>
 	</AuthLayout>

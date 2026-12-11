@@ -1,7 +1,7 @@
+import {cn} from 'audhumla'
 import {defineComponent, h, type PropType} from 'vue'
 
 import type {MagicKind, MagicSegment} from '@/modules/quickAddMagic/highlight'
-import {cn} from '@/ui/cn'
 
 const HIGHLIGHT: Record<MagicKind, string> = {
 	date: 'bg-accent-subtle text-accent ring-accent-subtle',

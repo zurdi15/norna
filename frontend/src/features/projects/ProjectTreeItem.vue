@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuIcon, cn} from 'audhumla'
 import {computed} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {Archive, ChevronRight} from '@lucide/vue'
@@ -6,9 +7,7 @@ import {Archive, ChevronRight} from '@lucide/vue'
 import type {ProjectResponse} from '@/client/queries/projects'
 import {useProjects} from '@/composables/useProjects'
 import {useExpandedProjects} from '@/features/shell/useExpandedProjects'
-import {cn} from '@/ui/cn'
 import UiColorDot from '@/ui/UiColorDot.vue'
-import UiIcon from '@/ui/UiIcon.vue'
 
 /** A project in the projects page, with its sub-projects folded under it (shared with the sidebar). */
 const props = withDefaults(defineProps<{
@@ -52,7 +51,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 				:aria-label="t(expanded ? 'shell.collapseProject' : 'shell.expandProject', {project: project.title})"
 				@click="toggle(project.id)"
 			>
-				<UiIcon
+				<AuIcon
 					:icon="ChevronRight"
 					:class="cn('transition-transform duration-150', expanded && 'rotate-90')"
 				/>
@@ -77,7 +76,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 			>
 				{{ project.title }}
 			</RouterLink>
-			<UiIcon
+			<AuIcon
 				v-if="project.is_archived"
 				:icon="Archive"
 				:label="t('projects.archived')"

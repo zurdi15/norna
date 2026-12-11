@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {AuButton, AuDialog, AuField, AuInput} from 'audhumla'
 import {computed, ref, useId, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
@@ -14,12 +15,8 @@ import {parseTimeOfDay, timeOfDayOf, withTimeOfDay, type TimeOfDay} from '@/help
 import {formatLongDate} from '@/modules/task/dueDate'
 import {getTaskIdentifier} from '@/modules/task/task'
 import {useAuthStore} from '@/stores/auth'
-import UiButton from '@/ui/UiButton.vue'
 import UiCalendar from '@/ui/UiCalendar.vue'
-import UiDialog from '@/ui/UiDialog.vue'
-import UiField from '@/ui/UiField.vue'
 import UiIconButton from '@/ui/UiIconButton.vue'
-import UiInput from '@/ui/UiInput.vue'
 
 import ClockInput from './ClockInput.vue'
 import {formatDuration, parseDuration} from './duration'
@@ -237,7 +234,7 @@ function remove() {
 </script>
 
 <template>
-	<UiDialog
+	<AuDialog
 		v-model:open="open"
 		:title="editing ? t('timeTracking.editEntry') : t('timeTracking.logTime')"
 	>
@@ -247,7 +244,7 @@ function remove() {
 			novalidate
 			@submit.prevent="submit"
 		>
-			<UiField
+			<AuField
 				v-if="!lockTask"
 				v-slot="{id}"
 				:label="t('timeTracking.form.task')"
@@ -276,9 +273,9 @@ function remove() {
 						@click="openTask"
 					/>
 				</div>
-			</UiField>
+			</AuField>
 
-			<UiField
+			<AuField
 				v-slot="{id}"
 				:label="t('timeTracking.form.day')"
 			>
@@ -296,30 +293,30 @@ function remove() {
 						/>
 					</div>
 				</PickerField>
-			</UiField>
+			</AuField>
 
 			<div class="grid grid-cols-3 gap-3">
-				<UiField
+				<AuField
 					:label="t('timeTracking.form.start')"
 					class="grid-cols-1"
 				>
 					<ClockInput v-model="startTime" />
-				</UiField>
-				<UiField
+				</AuField>
+				<AuField
 					v-if="!running"
 					:label="t('timeTracking.form.end')"
 					class="grid-cols-1"
 					:hint="endsNextDay ? t('timeTracking.form.nextDay') : undefined"
 				>
 					<ClockInput v-model="endTime" />
-				</UiField>
-				<UiField
+				</AuField>
+				<AuField
 					v-if="!running"
 					:label="t('timeTracking.form.duration')"
 					class="grid-cols-1"
 					:error="durationError"
 				>
-					<UiInput
+					<AuInput
 						v-model="durationDraft"
 						type="text"
 						inputmode="text"
@@ -331,7 +328,7 @@ function remove() {
 						@blur="commitDuration"
 						@keydown.enter="commitDuration"
 					/>
-				</UiField>
+				</AuField>
 				<p
 					v-else
 					class="col-span-2 self-end pb-2 text-sm text-ink-muted"
@@ -340,18 +337,18 @@ function remove() {
 				</p>
 			</div>
 
-			<UiField :label="t('timeTracking.form.note')">
-				<UiInput
+			<AuField :label="t('timeTracking.form.note')">
+				<AuInput
 					v-model="comment"
 					type="text"
 					maxlength="250"
 					:placeholder="t('timeTracking.form.commentPlaceholder')"
 				/>
-			</UiField>
+			</AuField>
 		</form>
 
 		<template #footer="{close}">
-			<UiButton
+			<AuButton
 				v-if="editing"
 				variant="ghost"
 				:icon="Trash2"
@@ -359,21 +356,21 @@ function remove() {
 				@click="remove"
 			>
 				{{ t('timeTracking.delete') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				variant="ghost"
 				@click="close"
 			>
 				{{ t('ui.cancel') }}
-			</UiButton>
-			<UiButton
+			</AuButton>
+			<AuButton
 				type="submit"
 				:form="formId"
 				variant="primary"
 				:loading="saving"
 			>
 				{{ editing ? t('timeTracking.form.update') : t('timeTracking.form.save') }}
-			</UiButton>
+			</AuButton>
 		</template>
-	</UiDialog>
+	</AuDialog>
 </template>

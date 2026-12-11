@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import {cn} from 'audhumla'
 import type {HTMLAttributes} from 'vue'
-import {cn} from '@/ui/cn'
 
 const props = defineProps<{
 	class?: HTMLAttributes['class']
