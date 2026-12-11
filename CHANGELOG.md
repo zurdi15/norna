@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.4.3 - 2026-12-11
+
+### Cambiado
+- Los avisos (toasts), el calendario, los selectores de color, el menú contextual y los botones con atajo vienen ahora de Audhumla, así que se comportan igual que en el resto de apps. Se ven igual que antes.
+- El selector de origen del avatar usa los radios de Audhumla.
+- Un mismo aviso repetido se sustituye en vez de apilarse.
+
+### Arreglado
+- El guardia de Audhumla (colores crudos, medidas arbitrarias, utilidades que Tailwind descarta) ahora corre en cada PR.
+
 ## 0.4.2 - 2026-12-11
 
 ### Cambiado
