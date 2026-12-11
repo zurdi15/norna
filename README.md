@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo.svg" width="96" alt="Norna logo" />
-  </picture>
+  <img src="docs/assets/logo.svg" width="96" alt="Norna logo" />
 </p>
 
 <h1 align="center">Norna</h1>
@@ -13,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/zurdi15/norna/actions/workflows/ci.yml"><img src="https://github.com/zurdi15/norna/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="https://github.com/zurdi15/norna/releases"><img src="https://img.shields.io/github/v/release/zurdi15/norna?sort=semver&amp;color=steelblue" alt="Release" /></a>
+  <a href="https://github.com/zurdi15/norna/tags"><img src="https://img.shields.io/github/v/tag/zurdi15/norna?sort=semver&amp;label=release&amp;color=orange" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/zurdi15/norna" alt="License" /></a>
 </p>
 
@@ -86,7 +83,7 @@ Open `http://localhost:3456` and register the first account. To make it an insta
 
 ## Configuration
 
-Every setting is an environment variable with the `NORNA_` prefix, built from its path in the config file: `service.publicurl` is `NORNA_SERVICE_PUBLICURL`. A `config.yml` in `/app/norna/` works too; [config.yml.sample](config.yml.sample) lists every option with its default.
+Every setting is an environment variable with the `NORNA_` prefix, built from its path in the config file: `service.publicurl` is `NORNA_SERVICE_PUBLICURL`. A `config.yml` in `/app/norna/` works too; [config-raw.json](config-raw.json) lists every option with its default.
 
 | Variable | Default | Description |
 |---|---|---|
