@@ -64,7 +64,7 @@ function onDrop(event: DragEvent) {
 	<figure class="grid gap-1.5">
 		<div
 			:class="cn(
-				'relative overflow-hidden rounded-lg border bg-canvas-subtle',
+				'relative overflow-hidden rounded-card border bg-surface-sunken',
 				src || blurHashUrl ? 'aspect-video max-h-72 w-full border-line' : 'h-32 border-dashed border-line-strong',
 			)"
 			:aria-busy="busy || undefined"
@@ -103,7 +103,7 @@ function onDrop(event: DragEvent) {
 			<div
 				v-else-if="dragging"
 				class="
-					absolute inset-2 grid place-content-center justify-items-center gap-2 rounded-md border-2
+					absolute inset-2 grid place-content-center justify-items-center gap-2 rounded-ctl border-2
 					border-dashed border-accent bg-surface/85 text-sm font-medium text-accent backdrop-blur-sm
 				"
 			>

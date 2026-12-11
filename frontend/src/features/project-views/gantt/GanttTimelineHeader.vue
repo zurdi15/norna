@@ -61,7 +61,7 @@ const weeks = computed(() => timelineWeeks(props.days))
 					<span class="text-3xs/none uppercase">{{ format.weekday(day.date) }}</span>
 					<span
 						:class="cn(
-							'rounded-sm px-1 py-0.5 font-mono text-2xs/none tabular-nums',
+							'rounded-inner px-1 py-0.5 font-mono text-2xs/none tabular-nums',
 							day.index === todayIndex && 'bg-accent font-medium text-on-accent',
 						)"
 					>{{ day.date.getDate() }}</span>
@@ -83,7 +83,7 @@ const weeks = computed(() => timelineWeeks(props.days))
 			</template>
 			<span
 				v-if="nowOffset !== null"
-				class="absolute bottom-0 h-1 w-2 -translate-x-1/2 rounded-t-sm bg-accent"
+				class="absolute bottom-0 h-1 w-2 -translate-x-1/2 rounded-t-inner bg-accent"
 				:style="{left: `${nowOffset}px`}"
 				aria-hidden="true"
 			/>

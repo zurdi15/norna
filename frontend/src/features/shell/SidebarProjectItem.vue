@@ -38,7 +38,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 				v-if="children.length"
 				type="button"
 				class="
-					grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-faint
+					grid size-6 shrink-0 cursor-pointer place-items-center rounded-inner text-ink-faint
 					hover:bg-surface hover:text-ink
 					pointer-coarse:size-8
 				"

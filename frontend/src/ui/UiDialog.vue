@@ -132,8 +132,8 @@ function close() {
 						`
 						: [
 							position === 'top'
-								? 'top-[12dvh] left-1/2 max-h-[76dvh] w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border'
-								: 'top-1/2 left-1/2 max-h-[85dvh] w-[calc(100vw-2rem)] -translate-1/2 rounded-lg border',
+								? 'top-[12dvh] left-1/2 max-h-[76dvh] w-[calc(100vw-2rem)] -translate-x-1/2 rounded-card border'
+								: 'top-1/2 left-1/2 max-h-[85dvh] w-[calc(100vw-2rem)] -translate-1/2 rounded-card border',
 							'data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in',
 							SIZES[size],
 						],

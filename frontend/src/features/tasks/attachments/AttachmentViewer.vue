@@ -71,7 +71,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 		size="lg"
 		body-class="p-0"
 	>
-		<div class="grid min-h-60 place-items-center bg-canvas-subtle">
+		<div class="grid min-h-60 place-items-center bg-surface-sunken">
 			<UiSpinner v-if="!url && !failed" />
 			<p
 				v-else-if="failed"

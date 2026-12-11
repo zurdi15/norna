@@ -45,7 +45,7 @@ function copy() {
 <template>
 	<li class="flex gap-3 py-2.5">
 		<span
-			class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-sm bg-accent-subtle text-accent"
+			class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-inner bg-accent-subtle text-accent"
 			aria-hidden="true"
 		>
 			<UiIcon

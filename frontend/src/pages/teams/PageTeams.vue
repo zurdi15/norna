@@ -81,13 +81,13 @@ const backdropLink = useBackdropLink()
 					:to="{name: 'teams.edit', params: {id: team.id}}"
 					class="
 						flex min-h-12 items-center gap-3 px-4
-						hover:bg-canvas-subtle
+						hover:bg-surface-sunken
 						focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent
 						@xl:px-6
 						pointer-coarse:min-h-14
 					"
 				>
-					<span class="grid size-8 shrink-0 place-items-center rounded-md bg-accent-subtle font-semibold text-accent">
+					<span class="grid size-8 shrink-0 place-items-center rounded-ctl bg-accent-subtle font-semibold text-accent">
 						{{ (team.name ?? '?').charAt(0).toUpperCase() }}
 					</span>
 					<span class="min-w-0 flex-1">

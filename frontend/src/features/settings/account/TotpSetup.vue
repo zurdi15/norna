@@ -73,7 +73,7 @@ function submit() {
 				<span class="me-1.5 font-mono text-xs text-ink-faint">1</span>{{ t('settingsAccount.totp.scan') }}
 			</p>
 			<!-- The image brings its own white margin, which scanners need in dark mode too. -->
-			<div class="grid size-44 place-items-center overflow-hidden rounded-lg border border-line bg-surface">
+			<div class="grid size-44 place-items-center overflow-hidden rounded-card border border-line bg-surface">
 				<img
 					v-if="qrUrl"
 					:src="qrUrl"

@@ -36,7 +36,7 @@ const emit = defineEmits<{
 	/>
 	<div
 		v-else-if="empty"
-		class="rounded-lg border border-dashed border-line px-4 py-6 text-center"
+		class="rounded-card border border-dashed border-line px-4 py-6 text-center"
 	>
 		<p class="text-base font-medium text-ink">
 			{{ emptyTitle }}

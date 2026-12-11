@@ -84,7 +84,7 @@ const items = computed<UiMenuEntry[]>(() => [
 				type="button"
 				:aria-label="collapsed ? t('shell.user.account') : undefined"
 				:class="cn(
-					'flex h-10 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-md px-1.5 text-start text-base',
+					'flex h-10 w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-ctl px-1.5 text-start text-base',
 					'text-ink transition-colors duration-150 hover:bg-surface',
 					collapsed && 'justify-center px-0',
 				)"

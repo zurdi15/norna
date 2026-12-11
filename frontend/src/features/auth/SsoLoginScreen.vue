@@ -20,7 +20,7 @@ const {t} = useI18n()
 
 <template>
 	<main class="flex min-h-dvh items-center justify-center px-4 pt-safe pb-safe">
-		<div class="w-full max-w-sm rounded-lg border border-line bg-surface p-6 text-center shadow-raised">
+		<div class="w-full max-w-sm rounded-card border border-line bg-surface p-6 text-center shadow-raised">
 			<NornaMark class="mx-auto block size-16 rounded-sheet" />
 			<h1 class="mt-4 text-lg font-semibold">
 				Norna

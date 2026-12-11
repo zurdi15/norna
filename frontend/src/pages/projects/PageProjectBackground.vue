@@ -110,7 +110,7 @@ async function removeBackground() {
 			class="grid gap-3"
 			aria-hidden="true"
 		>
-			<UiSkeleton class="h-32 rounded-lg" />
+			<UiSkeleton class="h-32 rounded-card" />
 			<UiSkeleton class="h-9 w-40" />
 		</div>
 		<div

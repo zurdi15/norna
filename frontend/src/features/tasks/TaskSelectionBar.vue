@@ -84,7 +84,7 @@ onKeyStroke('Escape', event => {
 			:aria-label="t('tasks.bulk.toolbar')"
 			class="
 				fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-(--z-overlay) mx-auto flex max-w-lg
-				items-center gap-0.5 rounded-lg border border-line bg-surface-raised p-1.5 shadow-overlay
+				items-center gap-0.5 rounded-card border border-line bg-surface-raised p-1.5 shadow-overlay
 				md:bottom-6
 			"
 		>

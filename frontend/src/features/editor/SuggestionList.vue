@@ -80,7 +80,7 @@ defineExpose({onKeyDown})
 		:aria-label="label"
 		:class="cn(
 			'max-h-[min(20rem,45dvh)] w-72 max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain',
-			'rounded-lg border border-line bg-surface-raised p-1 text-ink shadow-overlay',
+			'rounded-card border border-line bg-surface-raised p-1 text-ink shadow-overlay',
 			'animate-pop-in',
 			props.class,
 		)"
@@ -94,8 +94,8 @@ defineExpose({onKeyDown})
 			:aria-selected="nav.activeIndex.value === index"
 			:data-highlighted="nav.activeIndex.value === index ? '' : undefined"
 			class="
-				flex min-h-9 cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1 select-none
-				data-highlighted:bg-canvas-subtle
+				flex min-h-9 cursor-pointer items-center gap-2.5 rounded-inner px-2 py-1 select-none
+				data-highlighted:bg-surface-sunken
 				pointer-coarse:min-h-11
 			"
 			@mousemove="nav.activeIndex.value === index || nav.setActive(index)"

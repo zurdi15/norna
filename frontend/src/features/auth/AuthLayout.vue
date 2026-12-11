@@ -24,7 +24,7 @@ const legal = computed(() => configStore.legal)
 	<div class="grid min-h-dvh grid-rows-[1fr_auto] px-4 pt-safe pb-safe">
 		<main class="mx-auto flex w-full max-w-sm flex-col justify-center py-10">
 			<div class="mb-10 flex items-center gap-3">
-				<NornaMark class="size-8 rounded-lg" />
+				<NornaMark class="size-8 rounded-card" />
 				<span class="text-xl font-semibold tracking-tight">Norna</span>
 			</div>
 			<p

@@ -95,7 +95,7 @@ function focusMain() {
 		href="#main-content"
 		class="
 			sr-only
-			focus:not-sr-only focus:fixed focus:inset-s-3 focus:top-3 focus:z-(--z-toast) focus:rounded-md
+			focus:not-sr-only focus:fixed focus:inset-s-3 focus:top-3 focus:z-(--z-toast) focus:rounded-ctl
 			focus:bg-surface-raised focus:px-3 focus:py-2 focus:shadow-overlay
 		"
 		@click.prevent="focusMain"

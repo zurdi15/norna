@@ -34,7 +34,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 		<div
 			class="
 				group/project relative flex min-h-11 items-center gap-1 pe-4
-				hover:bg-canvas-subtle
+				hover:bg-surface-sunken
 				@xl:pe-6
 				pointer-coarse:min-h-13
 			"
@@ -44,7 +44,7 @@ const expanded = computed(() => isExpanded(props.project.id))
 				v-if="children.length"
 				type="button"
 				class="
-					z-10 grid size-8 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-faint
+					z-10 grid size-8 shrink-0 cursor-pointer place-items-center rounded-inner text-ink-faint
 					hover:text-ink
 					pointer-coarse:size-10
 				"

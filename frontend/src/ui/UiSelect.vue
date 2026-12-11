@@ -81,7 +81,7 @@ const selected = computed(() => props.items.find(item => item.value === model.va
 				:side-offset="4"
 				class="
 					z-(--z-popover) max-h-(--reka-select-content-available-height) min-w-(--reka-select-trigger-width)
-					overflow-hidden rounded-lg border border-line bg-surface-raised p-1 shadow-overlay
+					overflow-hidden rounded-card border border-line bg-surface-raised p-1 shadow-overlay
 					data-[state=closed]:animate-pop-out
 					data-[state=open]:animate-pop-in
 				"
@@ -93,10 +93,10 @@ const selected = computed(() => props.items.find(item => item.value === model.va
 						:value="item.value"
 						:disabled="item.disabled"
 						class="
-							flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2 text-base outline-none
+							flex h-8 cursor-pointer items-center gap-2 rounded-inner px-2 text-base outline-none
 							select-none
 							data-disabled:opacity-50
-							data-highlighted:bg-canvas-subtle
+							data-highlighted:bg-surface-sunken
 							pointer-coarse:h-11 pointer-coarse:text-md
 						"
 					>

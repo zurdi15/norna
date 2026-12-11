@@ -139,7 +139,7 @@ async function removeToken(token: ListedCaldavToken) {
 						class="flex items-center gap-3 py-3"
 					>
 						<span
-							class="grid size-5 shrink-0 place-items-center rounded-sm bg-accent-subtle text-accent"
+							class="grid size-5 shrink-0 place-items-center rounded-inner bg-accent-subtle text-accent"
 							aria-hidden="true"
 						>
 							<UiIcon

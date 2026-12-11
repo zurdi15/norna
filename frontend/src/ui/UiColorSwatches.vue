@@ -41,7 +41,7 @@ const SWATCHES = [
 const current = computed(() => toCssHex(model.value)?.toLowerCase() ?? '')
 const isCustom = computed(() => current.value !== '' && !SWATCHES.some(s => s.hex === current.value))
 
-const swatchClass = 'relative grid size-7 cursor-pointer place-items-center rounded-md ring-offset-2 ring-offset-surface transition-shadow duration-150 pointer-coarse:size-9'
+const swatchClass = 'relative grid size-7 cursor-pointer place-items-center rounded-ctl ring-offset-2 ring-offset-surface transition-shadow duration-150 pointer-coarse:size-9'
 </script>
 
 <template>

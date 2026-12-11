@@ -58,7 +58,7 @@ const value = computed<DateValue | undefined>({
 	},
 })
 
-const navButton = 'grid size-8 cursor-pointer place-items-center rounded-md text-ink-muted hover:bg-canvas-subtle hover:text-ink pointer-coarse:size-10'
+const navButton = 'grid size-8 cursor-pointer place-items-center rounded-ctl text-ink-muted hover:bg-surface-sunken hover:text-ink pointer-coarse:size-10'
 </script>
 
 <template>
@@ -125,9 +125,9 @@ const navButton = 'grid size-8 cursor-pointer place-items-center rounded-md text
 							:day="day"
 							:month="month.value"
 							class="
-								grid size-8 cursor-pointer place-items-center rounded-md font-mono text-xs text-ink
+								grid size-8 cursor-pointer place-items-center rounded-ctl font-mono text-xs text-ink
 								tabular-nums transition-colors duration-100
-								hover:bg-canvas-subtle
+								hover:bg-surface-sunken
 								focus-visible:outline-2 focus-visible:outline-accent
 								data-disabled:pointer-events-none data-disabled:opacity-40
 								data-outside-view:text-ink-faint

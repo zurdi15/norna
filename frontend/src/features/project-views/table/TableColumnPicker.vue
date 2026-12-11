@@ -43,7 +43,7 @@ function toggle(key: TableColumnKey, shown: boolean | 'indeterminate') {
 				:key="column.key"
 				:model-value="visible.includes(column.key)"
 				:disabled="column.required"
-				class="rounded-sm px-2 py-1.5 hover:bg-canvas-subtle pointer-coarse:py-2.5"
+				class="rounded-inner px-2 py-1.5 hover:bg-surface-sunken pointer-coarse:py-2.5"
 				@update:modelValue="shown => toggle(column.key, shown)"
 			>
 				{{ t(`projectView.table.column.${column.key}`) }}

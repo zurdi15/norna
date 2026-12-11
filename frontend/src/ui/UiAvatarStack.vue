@@ -38,7 +38,7 @@ const hidden = computed(() => Math.max(0, props.people.length - props.max))
 		<span
 			v-if="hidden > 0"
 			class="
-				relative inline-grid h-6 min-w-6 place-items-center rounded-full bg-canvas-subtle px-1 font-mono
+				relative inline-grid h-6 min-w-6 place-items-center rounded-full bg-surface-sunken px-1 font-mono
 				text-2xs text-ink-muted ring-2 ring-surface
 			"
 		>+{{ hidden }}</span>

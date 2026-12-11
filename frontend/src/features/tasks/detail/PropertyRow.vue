@@ -53,11 +53,11 @@ const valueId = useId()
 					type="button"
 					:aria-labelledby="`${labelId} ${valueId}`"
 					class="
-						-mx-2 flex min-h-8 min-w-0 cursor-pointer items-center rounded-md px-2 text-start text-base
+						-mx-2 flex min-h-8 min-w-0 cursor-pointer items-center rounded-ctl px-2 text-start text-base
 						transition-colors
-						hover:bg-canvas-subtle
+						hover:bg-surface-sunken
 						focus-visible:outline-2 focus-visible:outline-accent
-						data-[state=open]:bg-canvas-subtle
+						data-[state=open]:bg-surface-sunken
 						pointer-coarse:min-h-10 pointer-coarse:text-md
 					"
 				>

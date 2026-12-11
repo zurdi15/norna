@@ -141,7 +141,7 @@ function submit() {
 				<div
 					v-for="(bucket, index) in model.bucket_configuration"
 					:key="index"
-					class="grid gap-2 rounded-md border border-line p-3"
+					class="grid gap-2 rounded-ctl border border-line p-3"
 				>
 					<div class="flex items-center gap-2">
 						<UiInput

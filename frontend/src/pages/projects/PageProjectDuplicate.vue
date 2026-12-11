@@ -87,7 +87,7 @@ async function submit() {
 					<button
 						type="button"
 						class="
-							flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-md border border-line-strong
+							flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-ctl border border-line-strong
 							bg-surface px-3 text-start text-base
 							focus-visible:border-accent focus-visible:outline-none
 							pointer-coarse:h-11 pointer-coarse:text-lg

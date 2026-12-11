@@ -38,8 +38,8 @@ const otherProject = computed(() => props.task.project_id !== props.projectId
 <template>
 	<div
 		class="
-			group/related relative -mx-2 flex min-h-9 items-center gap-2.5 rounded-md px-2
-			hover:bg-canvas-subtle
+			group/related relative -mx-2 flex min-h-9 items-center gap-2.5 rounded-ctl px-2
+			hover:bg-surface-sunken
 			pointer-coarse:min-h-11
 		"
 	>
@@ -57,7 +57,7 @@ const otherProject = computed(() => props.task.project_id !== props.projectId
 			:to="taskLink(task.id ?? 0)"
 			:class="cn(
 				'min-w-0 flex-1 truncate text-base after:absolute after:inset-0 focus-visible:outline-none',
-				'focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-accent',
+				'focus-visible:after:rounded-ctl focus-visible:after:ring-2 focus-visible:after:ring-accent',
 				'pointer-coarse:text-md',
 				task.done && 'text-ink-faint line-through decoration-line-strong',
 			)"

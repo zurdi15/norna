@@ -61,7 +61,7 @@ const row = 'grid items-center gap-1.5 sm:grid-cols-[8rem_1fr] sm:gap-3'
 			caption="Fechas · recordatorios · repetición"
 		/>
 		<div class="grid gap-6 md:grid-cols-2">
-			<div class="grid content-start gap-3 rounded-lg border border-line bg-surface p-4">
+			<div class="grid content-start gap-3 rounded-card border border-line bg-surface p-4">
 				<div :class="row">
 					<span class="caption">Vencimiento</span>
 					<UiAdaptivePopover
@@ -160,7 +160,7 @@ const row = 'grid items-center gap-1.5 sm:grid-cols-[8rem_1fr] sm:gap-3'
 				</div>
 			</div>
 
-			<pre class="overflow-x-auto rounded-lg border border-line bg-canvas-subtle p-4 font-mono text-2xs text-ink-muted">{{ payload }}</pre>
+			<pre class="overflow-x-auto rounded-card border border-line bg-surface-sunken p-4 font-mono text-2xs text-ink-muted">{{ payload }}</pre>
 		</div>
 	</section>
 </template>

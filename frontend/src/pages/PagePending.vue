@@ -29,7 +29,7 @@ const route = useRoute()
 			:description="t('pending.description')"
 		>
 			<template #actions>
-				<code class="rounded-sm bg-canvas-subtle px-2 py-1 font-mono text-xs text-ink-muted">{{ String(route.name) }}</code>
+				<code class="rounded-inner bg-surface-sunken px-2 py-1 font-mono text-xs text-ink-muted">{{ String(route.name) }}</code>
 			</template>
 		</UiEmptyState>
 	</div>

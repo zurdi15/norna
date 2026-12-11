@@ -67,8 +67,8 @@ const comment = computed(() => props.entry.comment?.trim() ?? '')
 			'group/entry relative flex items-center gap-3',
 			showTask
 				? 'min-h-12 px-4 py-1.5 @2xl:px-6 pointer-coarse:min-h-14'
-				: '-mx-2 min-h-9 rounded-md px-2 pointer-coarse:min-h-11',
-			editable && 'hover:bg-canvas-subtle',
+				: '-mx-2 min-h-9 rounded-ctl px-2 pointer-coarse:min-h-11',
+			editable && 'hover:bg-surface-sunken',
 		)"
 		data-time-entry
 	>
@@ -140,7 +140,7 @@ const comment = computed(() => props.entry.comment?.trim() ?? '')
 					cursor-pointer
 					after:absolute after:inset-0
 					focus-visible:outline-none
-					focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-accent
+					focus-visible:after:rounded-ctl focus-visible:after:ring-2 focus-visible:after:ring-accent
 				`,
 			)"
 			@click="editable && emit('edit')"

@@ -43,12 +43,12 @@ const emit = defineEmits<{
 const {t} = useI18n()
 
 const chipVariants = cva(
-	'inline-flex max-w-full items-center gap-1.5 rounded-sm border whitespace-nowrap transition-colors duration-150',
+	'inline-flex max-w-full items-center gap-1.5 rounded-inner border whitespace-nowrap transition-colors duration-150',
 	{
 		variants: {
 			tone: {
 				neutral: 'border-line bg-surface text-ink',
-				accent: 'border-accent-line bg-accent-subtle text-accent',
+				accent: 'border-accent/40 bg-accent-subtle text-accent',
 				success: 'border-success/35 bg-success-subtle text-success',
 				warning: 'border-warning/40 bg-warning-subtle text-warning',
 				danger: 'border-danger/35 bg-danger-subtle text-danger',
@@ -90,8 +90,8 @@ const effectiveTone = computed<Tone>(() => props.pressed ? 'accent' : props.tone
 			v-if="removable"
 			type="button"
 			class="
-				-me-1 grid size-4 cursor-pointer place-items-center rounded-sm text-ink-faint
-				hover:bg-canvas-subtle hover:text-ink
+				-me-1 grid size-4 cursor-pointer place-items-center rounded-inner text-ink-faint
+				hover:bg-surface-sunken hover:text-ink
 			"
 			:aria-label="label ? t('ui.chip.removeNamed', {label}) : t('ui.chip.remove')"
 			@click.stop="emit('remove')"

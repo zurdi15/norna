@@ -167,7 +167,7 @@ function startOver() {
 			aria-hidden="true"
 		>
 			<UiSkeleton class="h-5 w-48" />
-			<UiSkeleton class="h-36 rounded-lg" />
+			<UiSkeleton class="h-36 rounded-card" />
 		</div>
 		<ImportStatusPanel
 			v-else-if="following && phase !== 'idle' && status.data.value"
@@ -280,9 +280,9 @@ function startOver() {
 					class="grid gap-2"
 					aria-hidden="true"
 				>
-					<UiSkeleton class="h-14 rounded-lg" />
-					<UiSkeleton class="h-14 rounded-lg" />
-					<UiSkeleton class="h-14 rounded-lg" />
+					<UiSkeleton class="h-14 rounded-card" />
+					<UiSkeleton class="h-14 rounded-card" />
+					<UiSkeleton class="h-14 rounded-card" />
 				</div>
 				<div
 					v-else
@@ -299,7 +299,7 @@ function startOver() {
 					/>
 					<p
 						v-if="previewReady && total === 0"
-						class="rounded-lg border border-dashed border-line-strong px-4 py-6 text-center text-sm text-ink-muted"
+						class="rounded-card border border-dashed border-line-strong px-4 py-6 text-center text-sm text-ink-muted"
 					>
 						{{ t('migration.csv.preview.none') }}
 					</p>

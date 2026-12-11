@@ -96,8 +96,8 @@ function setParent(id: number) {
 						<button
 							type="button"
 							class="
-								flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-md border border-line-strong
-								bg-surface px-3 text-start text-base
+								flex h-8.5 w-full cursor-pointer items-center gap-2 rounded-ctl border
+								border-line-strong bg-surface px-3 text-start text-base
 								focus-visible:border-accent focus-visible:outline-none
 								pointer-coarse:h-11 pointer-coarse:text-lg
 							"
@@ -148,7 +148,7 @@ function setParent(id: number) {
 			v-if="showDescription"
 			:label="t('projectSettings.description')"
 		>
-			<div class="rounded-md border border-line-strong bg-surface px-3 py-2">
+			<div class="rounded-ctl border border-line-strong bg-surface px-3 py-2">
 				<TaskEditor
 					v-model="model.description"
 					:placeholder="t('projectSettings.descriptionPlaceholder')"

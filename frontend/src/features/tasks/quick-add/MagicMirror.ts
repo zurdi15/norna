@@ -7,7 +7,7 @@ const HIGHLIGHT: Record<MagicKind, string> = {
 	date: 'bg-accent-subtle text-accent ring-accent-subtle',
 	label: 'bg-success-subtle text-success ring-success-subtle',
 	priority: 'bg-warning-subtle text-warning ring-warning-subtle',
-	project: 'bg-canvas-subtle text-ink ring-line',
+	project: 'bg-surface-sunken text-ink ring-line',
 	assignee: 'bg-accent-subtle text-accent ring-accent-subtle',
 }
 
@@ -26,7 +26,7 @@ export default defineComponent({
 			...props.lines.flatMap((line, index) => [
 				...(index > 0 ? ['\n'] : []),
 				...line.map(segment => segment.kind
-					? h('mark', {class: cn('rounded-sm ring-2', HIGHLIGHT[segment.kind])}, segment.text)
+					? h('mark', {class: cn('rounded-inner ring-2', HIGHLIGHT[segment.kind])}, segment.text)
 					: segment.text),
 			]),
 			// Gives a trailing empty line its height.

@@ -69,9 +69,9 @@ function onDrop(event: DragEvent) {
 <template>
 	<div
 		:class="cn(
-			'relative grid min-h-36 place-content-center justify-items-center gap-3 rounded-lg border border-dashed px-4 py-6',
+			'relative grid min-h-36 place-content-center justify-items-center gap-3 rounded-card border border-dashed px-4 py-6',
 			'text-center transition-colors',
-			dragging ? 'border-accent bg-accent-subtle' : 'border-line-strong bg-canvas-subtle',
+			dragging ? 'border-accent bg-accent-subtle' : 'border-line-strong bg-surface-sunken',
 		)"
 		:aria-busy="busy || undefined"
 		@dragenter.prevent="onDragEnter"
@@ -82,7 +82,7 @@ function onDrop(event: DragEvent) {
 		<div
 			v-if="file"
 			class="
-				flex w-full max-w-sm min-w-0 items-center gap-3 rounded-md border border-line bg-surface px-3 py-2.5
+				flex w-full max-w-sm min-w-0 items-center gap-3 rounded-ctl border border-line bg-surface px-3 py-2.5
 				text-start
 			"
 		>
@@ -139,7 +139,7 @@ function onDrop(event: DragEvent) {
 		<div
 			v-if="dragging"
 			class="
-				pointer-events-none absolute inset-2 grid place-content-center rounded-md border-2 border-dashed
+				pointer-events-none absolute inset-2 grid place-content-center rounded-ctl border-2 border-dashed
 				border-accent bg-surface/85 text-sm font-medium text-accent backdrop-blur-sm
 			"
 		>

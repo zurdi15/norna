@@ -27,7 +27,7 @@ const WIDTHS = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3'] as const
 			:key="index"
 			class="flex items-start gap-3 py-2.5"
 		>
-			<UiSkeleton class="size-4.5 shrink-0 rounded-sm" />
+			<UiSkeleton class="size-4.5 shrink-0 rounded-inner" />
 			<div class="grid flex-1 gap-1.5">
 				<UiSkeleton
 					class="h-4"

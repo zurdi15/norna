@@ -55,7 +55,7 @@ useEventListener(document, 'visibilitychange', () => {
 <template>
 	<div
 		ref="card"
-		class="overflow-hidden rounded-lg border border-line-strong bg-surface-raised shadow-overlay"
+		class="overflow-hidden rounded-card border border-line-strong bg-surface-raised shadow-overlay"
 	>
 		<QuickAddComposer
 			v-if="authStore.authUser"

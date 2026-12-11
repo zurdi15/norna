@@ -30,7 +30,7 @@ const layer = useLayerStack(open)
 				v-bind="NO_DESCRIPTION"
 				:style="layer.contentStyle.value"
 				:class="cn(
-					'fixed inset-y-0 inset-s-0 flex w-[min(20rem,85vw)] flex-col border-e border-line bg-canvas-subtle',
+					'fixed inset-y-0 inset-s-0 flex w-[min(20rem,85vw)] flex-col border-e border-line bg-surface-sunken',
 					'pt-safe pb-safe shadow-overlay focus:outline-none',
 					'data-[state=closed]:animate-drawer-out data-[state=open]:animate-drawer-in',
 					props.class,

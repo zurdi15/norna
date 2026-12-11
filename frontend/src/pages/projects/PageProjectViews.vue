@@ -128,7 +128,7 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 			<li
 				v-for="view in views"
 				:key="view.id"
-				class="rounded-md border border-line"
+				class="rounded-ctl border border-line"
 			>
 				<div class="flex min-h-11 items-center gap-2 ps-1 pe-2">
 					<span
@@ -196,7 +196,7 @@ const saving = computed(() => create.isPending.value || update.isPending.value)
 
 		<div
 			v-if="editingId === 'new'"
-			class="grid gap-4 rounded-md border border-accent-line p-4"
+			class="grid gap-4 rounded-ctl border border-accent/40 p-4"
 		>
 			<ViewForm
 				v-model="draft"

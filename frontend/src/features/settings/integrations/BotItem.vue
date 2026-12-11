@@ -67,7 +67,7 @@ const menu = computed<UiMenuEntry[]>(() => [
 </script>
 
 <template>
-	<li class="grid gap-3 rounded-lg border border-line bg-surface p-4">
+	<li class="grid gap-3 rounded-card border border-line bg-surface p-4">
 		<div class="flex items-center gap-3">
 			<UserAvatar
 				:username="bot.username"

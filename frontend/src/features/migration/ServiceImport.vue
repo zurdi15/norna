@@ -127,7 +127,7 @@ function again() {
 		aria-hidden="true"
 	>
 		<UiSkeleton class="h-4 w-3/4" />
-		<UiSkeleton class="h-36 rounded-lg" />
+		<UiSkeleton class="h-36 rounded-card" />
 	</div>
 	<ImportStatusPanel
 		v-else-if="view === 'status' && status.data.value"
@@ -138,7 +138,7 @@ function again() {
 	<div
 		v-else-if="view === 'starting'"
 		class="
-			flex items-center justify-center gap-3 rounded-lg border border-line bg-surface px-5 py-10 text-sm
+			flex items-center justify-center gap-3 rounded-card border border-line bg-surface px-5 py-10 text-sm
 			text-ink-muted
 		"
 		role="status"
@@ -148,7 +148,7 @@ function again() {
 	</div>
 	<section
 		v-else-if="view === 'confirm'"
-		class="grid gap-4 rounded-lg border border-line bg-surface p-4"
+		class="grid gap-4 rounded-card border border-line bg-surface p-4"
 	>
 		<div class="grid gap-1">
 			<h3 class="text-base font-semibold">

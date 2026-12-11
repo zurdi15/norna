@@ -138,7 +138,7 @@ async function removeShare(share: TeamShare) {
 			>
 				<template #avatar>
 					<span
-						class="grid size-5 shrink-0 place-items-center rounded-sm bg-canvas-subtle text-ink-muted ring-1 ring-line"
+						class="grid size-5 shrink-0 place-items-center rounded-inner bg-surface-sunken text-ink-muted ring-1 ring-line"
 						aria-hidden="true"
 					>
 						<UiIcon

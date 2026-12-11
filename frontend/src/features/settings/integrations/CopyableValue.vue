@@ -40,7 +40,7 @@ function copy() {
 		>
 			{{ label }}
 		</p>
-		<div class="flex min-w-0 items-start gap-1 rounded-md border border-line bg-canvas-subtle py-0.5 ps-3 pe-0.5">
+		<div class="flex min-w-0 items-start gap-1 rounded-ctl border border-line bg-surface-sunken py-0.5 ps-3 pe-0.5">
 			<!-- Selectable in one tap, for when the clipboard isn't available. -->
 			<code
 				:class="cn(

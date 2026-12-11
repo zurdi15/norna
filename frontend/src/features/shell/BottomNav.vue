@@ -94,7 +94,7 @@ const itemClass = 'flex flex-col items-center justify-center gap-0.5 text-3xs fo
 					<button
 						type="button"
 						class="
-							grid h-10 w-12 cursor-pointer place-items-center rounded-md bg-accent text-on-accent
+							grid h-10 w-12 cursor-pointer place-items-center rounded-ctl bg-accent text-on-accent
 							active:bg-accent-hover
 						"
 						:aria-label="t('shell.newTask')"

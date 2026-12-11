@@ -126,11 +126,11 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 		<article
 			:data-done="done || undefined"
 			:class="cn(
-				'group/card relative flex flex-col gap-1.5 overflow-hidden rounded-lg border border-line bg-surface',
+				'group/card relative flex flex-col gap-1.5 overflow-hidden rounded-card border border-line bg-surface',
 				'px-3 pt-2.5 pb-3 transition-[border-color,box-shadow] duration-150 select-none touch-callout-none',
 				'hover:border-line-strong',
-				'in-[.kanban-lift]:border-accent-line in-[.kanban-lift]:shadow-overlay',
-				'pointer-coarse:in-[.kanban-chosen]:border-accent-line pointer-coarse:in-[.kanban-chosen]:shadow-overlay',
+				'in-[.kanban-lift]:border-accent/40 in-[.kanban-lift]:shadow-overlay',
+				'pointer-coarse:in-[.kanban-chosen]:border-accent/40 pointer-coarse:in-[.kanban-chosen]:shadow-overlay',
 			)"
 			@click.capture="onClickCapture"
 		>
@@ -139,7 +139,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				:src="coverUrl"
 				alt=""
 				draggable="false"
-				class="-mx-3 -mt-2.5 mb-1 aspect-video max-h-36 w-[calc(100%+1.5rem)] max-w-none bg-canvas-subtle object-cover"
+				class="-mx-3 -mt-2.5 mb-1 aspect-video max-h-36 w-[calc(100%+1.5rem)] max-w-none bg-surface-sunken object-cover"
 			>
 
 			<div class="flex min-h-4 items-center gap-2">
@@ -173,7 +173,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 					draggable="false"
 					:class="cn(
 						'min-w-0 flex-1 text-md/snug text-pretty wrap-break-word pointer-fine:text-base/snug',
-						'after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none',
+						'after:absolute after:inset-0 after:rounded-card focus-visible:outline-none',
 						'focus-visible:after:ring-2 focus-visible:after:ring-accent focus-visible:after:ring-inset',
 						done && 'text-ink-faint line-through decoration-line-strong',
 					)"

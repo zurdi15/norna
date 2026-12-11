@@ -41,15 +41,15 @@ const {t} = useI18n()
 
 // Tasks carry their own color; the tint and edge are mixed from it so any hue reads on both themes.
 const style = computed(() => {
-	const color = getTaskColor(props.task) ?? 'var(--color-accent)'
+	const color = getTaskColor(props.task) ?? 'var(--au-accent)'
 	return {
 		left: `${props.left}px`,
 		width: `${props.width}px`,
 		height: `${props.height}px`,
-		'--bar-fill': `color-mix(in oklch, ${color} 24%, var(--color-surface))`,
-		'--bar-fill-strong': `color-mix(in oklch, ${color} 36%, var(--color-surface))`,
-		'--bar-fill-open': `color-mix(in oklch, ${color} 44%, var(--color-surface))`,
-		'--bar-edge': `color-mix(in oklch, ${color} 72%, var(--color-ink))`,
+		'--bar-fill': `color-mix(in oklch, ${color} 24%, var(--au-surface))`,
+		'--bar-fill-strong': `color-mix(in oklch, ${color} 36%, var(--au-surface))`,
+		'--bar-fill-open': `color-mix(in oklch, ${color} 44%, var(--au-surface))`,
+		'--bar-edge': `color-mix(in oklch, ${color} 72%, var(--au-ink))`,
 	}
 })
 
@@ -68,7 +68,7 @@ const canResizeEnd = computed(() => props.editable && !props.derived && !props.c
 		:aria-keyshortcuts="editable && !derived ? 'ArrowLeft ArrowRight Shift+ArrowLeft Shift+ArrowRight Control+ArrowLeft Control+ArrowRight' : undefined"
 		data-gantt-bar
 		:class="cn(
-			'group/bar absolute top-1/2 z-2 flex -translate-y-1/2 items-center rounded-sm text-start text-xs text-ink',
+			'group/bar absolute top-1/2 z-2 flex -translate-y-1/2 items-center rounded-inner text-start text-xs text-ink',
 			'cursor-pointer outline-offset-2 select-none focus-visible:outline-2 focus-visible:outline-accent',
 			'transition-[background-color,box-shadow] duration-150',
 			type === 'both' && !derived && 'border border-(--bar-edge)/50 bg-(--bar-fill) hover:bg-(--bar-fill-strong)',
@@ -124,7 +124,7 @@ const canResizeEnd = computed(() => props.editable && !props.derived && !props.c
 
 		<span
 			:class="cn(
-				'pointer-events-none absolute bottom-full mb-1 rounded-sm bg-ink px-1.5 py-0.5 font-mono text-3xs',
+				'pointer-events-none absolute bottom-full mb-1 rounded-inner bg-ink px-1.5 py-0.5 font-mono text-3xs',
 				'whitespace-nowrap text-canvas shadow-overlay transition-opacity duration-150',
 				active
 					? 'opacity-100'

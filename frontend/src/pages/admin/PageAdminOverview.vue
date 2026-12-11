@@ -72,14 +72,14 @@ const validatedAt = computed(() => knownDate(license.value?.validated_at))
 				<UiSkeleton
 					v-for="index in 5"
 					:key="index"
-					class="h-22 rounded-lg"
+					class="h-22 rounded-card"
 				/>
 			</template>
 			<template v-else>
 				<div
 					v-for="stat in stats"
 					:key="stat.key"
-					class="grid content-start gap-3 rounded-lg border border-line bg-surface p-4"
+					class="grid content-start gap-3 rounded-card border border-line bg-surface p-4"
 				>
 					<p class="caption">
 						{{ stat.label }}

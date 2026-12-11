@@ -18,7 +18,7 @@ const {t} = useI18n()
 <template>
 	<div class="flex min-w-0 flex-1 items-center gap-3">
 		<span
-			class="grid size-9 shrink-0 place-items-center rounded-md bg-accent-subtle text-accent"
+			class="grid size-9 shrink-0 place-items-center rounded-ctl bg-accent-subtle text-accent"
 			aria-hidden="true"
 		>
 			<UiIcon

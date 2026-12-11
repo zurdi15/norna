@@ -34,7 +34,7 @@ const legal = computed(() => configStore.legal)
 		:in-modal="inModal"
 	>
 		<div class="flex items-center gap-3">
-			<NornaMark class="size-10 rounded-lg" />
+			<NornaMark class="size-10 rounded-card" />
 			<div>
 				<p class="text-lg font-semibold tracking-tight">
 					Norna

@@ -131,8 +131,8 @@ function unrelate(kind: RelationKind, other: Task) {
 		<form
 			v-if="editable"
 			class="
-				-mx-2 flex min-h-9 items-center gap-2.5 rounded-md px-2 text-ink-faint
-				focus-within:bg-canvas-subtle
+				-mx-2 flex min-h-9 items-center gap-2.5 rounded-ctl px-2 text-ink-faint
+				focus-within:bg-surface-sunken
 				pointer-coarse:min-h-11
 			"
 			@submit.prevent="addSubtask"

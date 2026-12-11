@@ -226,7 +226,7 @@ const VIEW_COMPONENTS = {
 							:aria-label="t('projectView.search')"
 							:placeholder="t('projectView.search')"
 							class="
-								h-7 w-40 rounded-md border border-line bg-surface ps-7 pe-2 text-sm transition-[width]
+								h-7 w-40 rounded-ctl border border-line bg-surface ps-7 pe-2 text-sm transition-[width]
 								placeholder:text-ink-faint
 								focus:w-56 focus:border-accent focus:outline-none
 							"
@@ -256,7 +256,7 @@ const VIEW_COMPONENTS = {
 						:aria-label="t('projectView.search')"
 						:placeholder="t('projectView.search')"
 						class="
-							h-10 w-full rounded-md border border-line bg-surface ps-9 pe-9 text-lg
+							h-10 w-full rounded-ctl border border-line bg-surface ps-9 pe-9 text-lg
 							placeholder:text-ink-faint
 							focus:border-accent focus:outline-none
 						"

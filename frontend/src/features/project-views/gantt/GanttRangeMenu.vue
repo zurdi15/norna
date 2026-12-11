@@ -78,8 +78,8 @@ const calendarDay = computed<Date | null>({
 			<button
 				type="button"
 				:class="cn(
-					'inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-md border border-line bg-surface px-2.5',
-					'text-ink transition-colors hover:bg-canvas-subtle focus-visible:outline-2 focus-visible:outline-accent',
+					'inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-ctl border border-line bg-surface px-2.5',
+					'text-ink transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-accent',
 					'pointer-coarse:h-10',
 				)"
 				:aria-label="`${t('projectView.gantt.range')}: ${format.span({start: range.from, end: range.to})}`"
@@ -110,8 +110,8 @@ const calendarDay = computed<Date | null>({
 					type="button"
 					:aria-pressed="activePreset === preset"
 					class="
-						flex h-8 cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-sm text-ink
-						hover:bg-canvas-subtle
+						flex h-8 cursor-pointer items-center justify-between gap-3 rounded-ctl px-2 text-sm text-ink
+						hover:bg-surface-sunken
 						focus-visible:outline-2 focus-visible:outline-accent
 						pointer-coarse:h-11 pointer-coarse:text-md
 					"

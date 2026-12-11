@@ -64,7 +64,7 @@ function runFromSheet(action: UiMenuAction) {
 				:disabled="entry.disabled"
 				:class="cn(
 					'flex h-12 w-full cursor-pointer items-center gap-3.5 px-5 text-start text-md',
-					'active:bg-canvas-subtle disabled:opacity-50',
+					'active:bg-surface-sunken disabled:opacity-50',
 					entry.tone === 'danger' ? 'text-danger' : 'text-ink',
 				)"
 				@click="runFromSheet(entry)"
@@ -107,8 +107,8 @@ function runFromSheet(action: UiMenuAction) {
 				v-else-if="isAction(entry)"
 				:disabled="entry.disabled"
 				:class="cn(
-					'flex h-8 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-base outline-none select-none',
-					'data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-canvas-subtle',
+					'flex h-8 cursor-pointer items-center gap-2.5 rounded-inner px-2 text-base outline-none select-none',
+					'data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-surface-sunken',
 					entry.tone === 'danger' ? 'text-danger' : 'text-ink',
 				)"
 				@select="entry.onSelect"

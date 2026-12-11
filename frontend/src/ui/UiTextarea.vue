@@ -34,7 +34,7 @@ const {textarea} = useTextareaAutosize({input: model})
 		:aria-describedby="(attrs['aria-describedby'] as string | undefined) ?? field?.describedBy.value"
 		:aria-invalid="isInvalid ? 'true' : undefined"
 		:class="cn(
-			'block min-h-20 w-full resize-none rounded-md border bg-surface px-2.5 py-2 text-base text-ink',
+			'block min-h-20 w-full resize-none rounded-ctl border bg-surface px-2.5 py-2 text-base text-ink',
 			`
 				transition-[border-color,box-shadow] duration-150
 				placeholder:text-ink-faint

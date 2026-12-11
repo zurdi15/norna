@@ -80,7 +80,7 @@ async function save() {
 				:src="source"
 				:stencil-props="{aspectRatio: 1}"
 				:canvas="{maxWidth: MAX_SIZE, maxHeight: MAX_SIZE}"
-				class="h-72 overflow-hidden rounded-md bg-canvas-subtle md:h-80"
+				class="h-72 overflow-hidden rounded-ctl bg-surface-sunken md:h-80"
 				@ready="ready = true"
 				@change="onChange"
 			/>

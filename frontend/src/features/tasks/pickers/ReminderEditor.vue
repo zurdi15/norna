@@ -220,11 +220,11 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 					<button
 						type="button"
 						class="
-							flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1
+							flex min-h-9 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-inner px-2 py-1
 							text-start
 							pointer-coarse:min-h-12
-							pointer-coarse:active:bg-canvas-subtle
-							pointer-fine:hover:bg-canvas-subtle
+							pointer-coarse:active:bg-surface-sunken
+							pointer-fine:hover:bg-surface-sunken
 						"
 						@click="edit(row.index)"
 					>
@@ -388,7 +388,7 @@ const touchButton = 'pointer-coarse:h-11 pointer-coarse:px-4 pointer-coarse:text
 							class="flex w-full *:flex-1"
 						/>
 					</div>
-					<div class="flex items-start gap-2.5 rounded-md bg-canvas-subtle px-2.5 py-2">
+					<div class="flex items-start gap-2.5 rounded-ctl bg-surface-sunken px-2.5 py-2">
 						<UiIcon
 							:icon="BellRing"
 							class="mt-0.5 text-ink-faint"

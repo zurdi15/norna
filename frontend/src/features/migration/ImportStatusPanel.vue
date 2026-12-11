@@ -44,7 +44,7 @@ onMounted(() => panel.value?.focus())
 		role="status"
 		aria-live="polite"
 		class="
-			grid justify-items-center gap-5 rounded-lg border border-line bg-surface px-5 py-8 text-center
+			grid justify-items-center gap-5 rounded-card border border-line bg-surface px-5 py-8 text-center
 			focus:outline-none
 		"
 	>
@@ -56,7 +56,7 @@ onMounted(() => panel.value?.focus())
 				<img
 					:src="migrator.icon"
 					alt=""
-					class="size-9 rounded-md object-contain"
+					class="size-9 rounded-ctl object-contain"
 				>
 				<span class="flex items-center gap-1.5 px-1">
 					<span

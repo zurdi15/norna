@@ -61,9 +61,9 @@ const theme = ref<Theme>('system')
 watch(theme, value => {
 	const root = document.documentElement
 	if (value === 'system') {
-		root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+		root.dataset.scheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 	} else {
-		root.dataset.theme = value
+		root.dataset.scheme = value
 	}
 })
 
@@ -482,7 +482,7 @@ function simulateSave() {
 				>
 					<div
 						class="
-							rounded-lg border border-dashed border-line-strong p-4 text-sm text-ink-muted select-none
+							rounded-card border border-dashed border-line-strong p-4 text-sm text-ink-muted select-none
 							touch-callout-none
 						"
 					>
@@ -515,7 +515,7 @@ function simulateSave() {
 					title="Calendario"
 					caption="Fechas"
 				/>
-				<div class="max-w-72 rounded-lg border border-line bg-surface p-3">
+				<div class="max-w-72 rounded-card border border-line bg-surface p-3">
 					<UiCalendar v-model="dueDate" />
 				</div>
 				<p class="font-mono text-xs text-ink-muted">
@@ -531,7 +531,7 @@ function simulateSave() {
 				<UiEmptyState
 					title="Nada pendiente para esta semana"
 					description="Las tareas con fecha en los próximos siete días aparecerán aquí."
-					class="rounded-lg border border-line bg-surface"
+					class="rounded-card border border-line bg-surface"
 				>
 					<template #actions>
 						<UiButton

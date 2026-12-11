@@ -78,7 +78,7 @@ function toggleSubscription() {
 			<RouterLink
 				v-if="project"
 				:to="{name: 'project.index', params: {projectId: project.id}}"
-				class="flex min-w-0 items-center gap-1.5 rounded-sm hover:text-ink"
+				class="flex min-w-0 items-center gap-1.5 rounded-inner hover:text-ink"
 			>
 				<UiColorDot :color="project.hex_color" />
 				<span class="truncate">{{ project.title }}</span>

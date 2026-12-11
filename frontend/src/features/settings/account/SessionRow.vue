@@ -35,7 +35,7 @@ const name = computed(() => deviceName(props.session.device_info, t))
 
 <template>
 	<div class="flex items-center gap-3 py-3">
-		<span class="grid size-8 shrink-0 place-items-center rounded-md bg-canvas-subtle text-ink-muted">
+		<span class="grid size-8 shrink-0 place-items-center rounded-ctl bg-surface-sunken text-ink-muted">
 			<UiIcon :icon="ICONS[device.kind]" />
 		</span>
 		<div class="min-w-0 flex-1">

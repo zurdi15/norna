@@ -34,7 +34,11 @@ async function add() {
 
 <template>
 	<form
-		class="flex h-9 items-center gap-2.5 rounded-md px-1 text-ink-faint focus-within:bg-canvas-subtle pointer-coarse:h-11"
+		class="
+			flex h-9 items-center gap-2.5 rounded-ctl px-1 text-ink-faint
+			focus-within:bg-surface-sunken
+			pointer-coarse:h-11
+		"
 		@submit.prevent="add"
 	>
 		<UiSpinner v-if="quickAdd.isPending.value" />

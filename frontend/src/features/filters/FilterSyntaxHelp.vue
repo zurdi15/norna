@@ -53,8 +53,8 @@ const TONES: Record<Tone, string> = {
 function tokenClass(tone: Tone) {
 	return cn(
 		`
-			inline-flex h-6 cursor-pointer items-center rounded-sm border border-line bg-canvas-subtle px-1.5 font-mono
-			text-xs whitespace-nowrap transition-colors duration-150
+			inline-flex h-6 cursor-pointer items-center rounded-inner border border-line bg-surface-sunken px-1.5
+			font-mono text-xs whitespace-nowrap transition-colors duration-150
 			hover:border-line-strong hover:bg-surface
 			pointer-coarse:h-8 pointer-coarse:px-2 pointer-coarse:text-sm
 		`,
@@ -70,7 +70,7 @@ function tokenClass(tone: Tone) {
 			:aria-expanded="open"
 			:aria-controls="panelId"
 			class="
-				-ms-1 flex h-7 cursor-pointer items-center gap-1 justify-self-start rounded-sm px-1 text-sm
+				-ms-1 flex h-7 cursor-pointer items-center gap-1 justify-self-start rounded-inner px-1 text-sm
 				text-ink-muted
 				hover:text-ink
 				pointer-coarse:h-10 pointer-coarse:text-md

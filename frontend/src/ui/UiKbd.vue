@@ -26,7 +26,7 @@ const keySteps = computed(() => props.steps?.map(step => step.map(capitalize))
 </script>
 
 <template>
-	<kbd :class="cn('inline-flex items-center gap-1 font-sans', props.class)">
+	<kbd :class="cn('inline-flex items-center gap-1 font-body', props.class)">
 		<template
 			v-for="(step, s) in keySteps"
 			:key="s"
@@ -40,8 +40,8 @@ const keySteps = computed(() => props.steps?.map(step => step.map(capitalize))
 					v-for="(key, i) in step"
 					:key="i"
 					class="
-						inline-grid min-w-4.5 place-items-center rounded-sm border border-b-2 border-line
-						bg-canvas-subtle px-1 font-mono text-2xs/4 text-ink-muted
+						inline-grid min-w-4.5 place-items-center rounded-inner border border-b-2 border-line
+						bg-surface-sunken px-1 font-mono text-2xs/4 text-ink-muted
 					"
 				>{{ key }}</span>
 			</span>

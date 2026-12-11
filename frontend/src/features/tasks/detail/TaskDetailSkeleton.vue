@@ -13,7 +13,7 @@ defineProps<{
 		:class="cn('grid gap-3 pt-18', inPanel ? 'px-5' : 'mx-auto max-w-3xl px-4 md:px-6')"
 	>
 		<div class="flex items-center gap-3">
-			<UiSkeleton class="size-5.5 rounded-sm" />
+			<UiSkeleton class="size-5.5 rounded-inner" />
 			<UiSkeleton class="h-6 w-3/4" />
 		</div>
 		<div

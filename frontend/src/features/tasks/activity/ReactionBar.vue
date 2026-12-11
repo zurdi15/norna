@@ -68,7 +68,7 @@ function pick(value: string) {
 	}
 }
 
-const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-md text-xl hover:bg-canvas-subtle focus-visible:outline-2 focus-visible:outline-accent pointer-coarse:size-11'
+const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-ctl text-xl hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-accent pointer-coarse:size-11'
 </script>
 
 <template>
@@ -87,7 +87,7 @@ const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-md te
 			:class="cn(
 				'inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border px-2 text-sm transition-colors',
 				'disabled:cursor-default pointer-coarse:h-9',
-				entry.mine ? 'border-accent-line bg-accent-subtle' : 'border-line bg-surface hover:bg-canvas-subtle',
+				entry.mine ? 'border-accent/40 bg-accent-subtle' : 'border-line bg-surface hover:bg-surface-sunken',
 			)"
 			@click="toggle(entry.value)"
 		>
@@ -128,7 +128,7 @@ const emojiButton = 'grid size-9 cursor-pointer place-items-center rounded-md te
 					:aria-label="t('taskDetail.reactions.search')"
 					:placeholder="t('taskDetail.reactions.search')"
 					class="
-						h-9 rounded-md border border-line bg-surface px-2.5 text-base
+						h-9 rounded-ctl border border-line bg-surface px-2.5 text-base
 						placeholder:text-ink-faint
 						focus:border-accent focus:outline-none
 						pointer-coarse:h-11 pointer-coarse:text-lg

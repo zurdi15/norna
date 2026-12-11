@@ -23,7 +23,7 @@ export function useFieldContext() {
 export const fieldBoxVariants = cva(
 	[
 		`
-			flex w-full items-center gap-2 rounded-md border bg-surface text-ink transition-[border-color,box-shadow]
+			flex w-full items-center gap-2 rounded-ctl border bg-surface text-ink transition-[border-color,box-shadow]
 			duration-150
 		`,
 		'focus-within:ring-3 has-disabled:cursor-not-allowed has-disabled:opacity-60',

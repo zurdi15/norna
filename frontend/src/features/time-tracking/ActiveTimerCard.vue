@@ -60,7 +60,7 @@ function start(picked: TaskWithId) {
 <template>
 	<section
 		:aria-label="t('timeTracking.timer.label')"
-		class="@container rounded-lg border border-line bg-surface"
+		class="@container rounded-card border border-line bg-surface"
 	>
 		<div
 			v-if="isPending"

@@ -142,7 +142,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								v-else-if="column.sort"
 								type="button"
 								class="
-									inline-flex cursor-pointer items-center gap-1 rounded-sm
+									inline-flex cursor-pointer items-center gap-1 rounded-inner
 									hover:text-ink
 									focus-visible:outline-2 focus-visible:outline-accent
 								"
@@ -173,7 +173,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 							:key="column.key"
 							:class="cn(
 								cellClass,
-								'group-hover/tr:bg-canvas-subtle',
+								'group-hover/tr:bg-surface-sunken',
 								column.key === 'title' && [stickyClass, 'max-w-96 truncate'],
 								column.key === 'done' && 'w-10 pe-0',
 							)"
@@ -199,7 +199,7 @@ const stickyClass = 'sticky inset-s-0 z-10 bg-canvas'
 								<RouterLink
 									:to="taskLink(task.id ?? 0)"
 									:class="cn(
-										'rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-accent',
+										'rounded-inner hover:underline focus-visible:outline-2 focus-visible:outline-accent',
 										task.done && 'text-ink-faint line-through decoration-line-strong',
 									)"
 								>

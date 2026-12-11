@@ -53,7 +53,7 @@ const submitted = ref('')
 const empty = ref<TaskFilterValue>({filter: '', filter_include_nulls: false})
 const inProject = ref<TaskFilterValue>({filter: 'done = false && labels in 6 && due_date < now+7d', filter_include_nulls: true})
 
-const panel = 'grid content-start gap-3 rounded-lg border border-line bg-surface p-4'
+const panel = 'grid content-start gap-3 rounded-card border border-line bg-surface p-4'
 </script>
 
 <template>

@@ -61,7 +61,7 @@ onBeforeUnmount(stopReclaiming)
 	<section
 		ref="panel"
 		tabindex="-1"
-		class="grid scroll-mt-20 gap-3 rounded-lg border border-success/35 bg-success-subtle p-4 focus:outline-none"
+		class="grid scroll-mt-20 gap-3 rounded-card border border-success/35 bg-success-subtle p-4 focus:outline-none"
 		:aria-label="title"
 	>
 		<div class="flex items-start gap-2.5">

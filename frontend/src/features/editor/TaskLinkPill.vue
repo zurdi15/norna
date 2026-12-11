@@ -58,7 +58,10 @@ function onClick(event: MouseEvent) {
 		:href="href"
 		:title="task.title"
 		:class="cn(
-			'inline-flex max-w-full items-baseline gap-1.5 rounded-sm border border-line bg-canvas-subtle px-1.5 align-baseline',
+			`
+				inline-flex max-w-full items-baseline gap-1.5 rounded-inner border border-line bg-surface-sunken px-1.5
+				align-baseline
+			`,
 			'leading-snug text-ink no-underline transition-colors duration-150 hover:border-line-strong',
 			selected && 'outline-2 outline-accent',
 		)"

@@ -414,7 +414,7 @@ defineExpose({scrollToDate})
 					<div
 						v-for="day in weekends"
 						:key="day.index"
-						class="absolute inset-y-0 bg-canvas-subtle"
+						class="absolute inset-y-0 bg-surface-sunken"
 						:style="{left: `${day.index * dayWidth}px`, width: `${dayWidth}px`}"
 					/>
 					<div
@@ -449,7 +449,7 @@ defineExpose({scrollToDate})
 						class="
 							sticky left-0 z-10 flex shrink-0 items-center gap-1.5 border-e border-b border-line
 							bg-canvas pe-2
-							group-hover/row:bg-canvas-subtle
+							group-hover/row:bg-surface-sunken
 						"
 						:style="{
 							width: `${titleWidth}px`,
@@ -461,7 +461,7 @@ defineExpose({scrollToDate})
 								v-if="item.row.isParent"
 								type="button"
 								class="
-									grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-faint
+									grid size-5 shrink-0 cursor-pointer place-items-center rounded-inner text-ink-faint
 									hover:bg-line hover:text-ink
 									focus-visible:outline-2 focus-visible:outline-accent
 								"
@@ -490,7 +490,7 @@ defineExpose({scrollToDate})
 							<RouterLink
 								:to="taskLink(item.row.id)"
 								class="
-									flex min-w-0 flex-1 items-baseline gap-2 rounded-sm text-base
+									flex min-w-0 flex-1 items-baseline gap-2 rounded-inner text-base
 									focus-visible:outline-2 focus-visible:outline-accent
 								"
 							>
@@ -523,7 +523,7 @@ defineExpose({scrollToDate})
 
 					<div
 						:class="cn(
-							'relative flex shrink-0 items-center border-b border-line/50 group-hover/row:bg-canvas-subtle/60',
+							'relative flex shrink-0 items-center border-b border-line/50 group-hover/row:bg-surface-sunken/60',
 							!hasFinePointer && 'cursor-pointer',
 							editable && !item.row.bar && 'cursor-crosshair',
 						)"
@@ -554,14 +554,14 @@ defineExpose({scrollToDate})
 						<div
 							v-else-if="!item.row.bar && item.span && item.visible"
 							class="
-								pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-sm border border-dashed
+								pointer-events-none absolute top-1/2 -translate-y-1/2 rounded-inner border border-dashed
 								border-accent bg-accent-subtle
 							"
 							:style="{left: `${item.left}px`, width: `${item.width}px`, height: `${barHeight}px`}"
 						>
 							<span
 								class="
-									absolute inset-s-0 bottom-full mb-1 rounded-sm bg-ink px-1.5 py-0.5 font-mono
+									absolute inset-s-0 bottom-full mb-1 rounded-inner bg-ink px-1.5 py-0.5 font-mono
 									text-3xs whitespace-nowrap text-canvas
 								"
 							>{{ format.span(item.span) }}</span>

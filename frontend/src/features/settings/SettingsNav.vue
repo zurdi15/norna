@@ -65,12 +65,12 @@ function isCurrent(item: SettingsNavItem, isActive: boolean): boolean {
 								'flex items-center gap-3 transition-colors focus-visible:outline-2 focus-visible:outline-accent',
 								variant === 'aside'
 									? `
-										h-8 rounded-md px-2 text-sm text-ink-muted
-										hover:bg-canvas-subtle hover:text-ink
+										h-8 rounded-ctl px-2 text-sm text-ink-muted
+										hover:bg-surface-sunken hover:text-ink
 										aria-[current=page]:bg-accent-subtle aria-[current=page]:font-medium
 										aria-[current=page]:text-accent
 									`
-									: 'h-12 px-4 text-md text-ink active:bg-canvas-subtle',
+									: 'h-12 px-4 text-md text-ink active:bg-surface-sunken',
 								item.tone === 'danger' && 'text-danger hover:text-danger',
 							)"
 							@click="navigate"
@@ -107,7 +107,7 @@ function isCurrent(item: SettingsNavItem, isActive: boolean): boolean {
 					rel="noopener"
 					:class="cn(
 						'flex items-center gap-3 text-ink-muted transition-colors hover:text-ink',
-						variant === 'aside' ? 'h-8 rounded-md px-2 text-sm hover:bg-canvas-subtle' : 'h-12 px-4 text-md',
+						variant === 'aside' ? 'h-8 rounded-ctl px-2 text-sm hover:bg-surface-sunken' : 'h-12 px-4 text-md',
 					)"
 				>
 					<UiIcon

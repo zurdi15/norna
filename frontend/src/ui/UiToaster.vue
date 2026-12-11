@@ -30,14 +30,14 @@ const toastOptions = {
 	unstyled: true,
 	closeButtonAriaLabel: t('ui.close'),
 	classes: {
-		toast: 'flex w-(--width) items-center gap-3 rounded-lg bg-ink py-2.5 ps-3.5 pe-2.5 text-sm text-canvas shadow-overlay',
+		toast: 'flex w-(--width) items-center gap-3 rounded-card bg-ink py-2.5 ps-3.5 pe-2.5 text-sm text-canvas shadow-overlay',
 		content: 'min-w-0 flex-1',
 		title: 'font-medium text-pretty',
 		description: 'mt-0.5 text-xs text-canvas/70',
 		icon: 'shrink-0',
-		actionButton: 'shrink-0 cursor-pointer rounded-sm px-2 py-1 font-semibold text-canvas/85 hover:bg-canvas/10 hover:text-canvas',
-		cancelButton: 'shrink-0 cursor-pointer rounded-sm px-2 py-1 text-canvas/70 hover:bg-canvas/10',
-		closeButton: 'order-last grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-canvas/60 hover:bg-canvas/10 hover:text-canvas',
+		actionButton: 'shrink-0 cursor-pointer rounded-inner px-2 py-1 font-semibold text-canvas/85 hover:bg-canvas/10 hover:text-canvas',
+		cancelButton: 'shrink-0 cursor-pointer rounded-inner px-2 py-1 text-canvas/70 hover:bg-canvas/10',
+		closeButton: 'order-last grid size-6 shrink-0 cursor-pointer place-items-center rounded-inner text-canvas/60 hover:bg-canvas/10 hover:text-canvas',
 	},
 }
 </script>

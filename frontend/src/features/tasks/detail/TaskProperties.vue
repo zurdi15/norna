@@ -357,7 +357,7 @@ defineExpose({openProperty})
 				<span
 					v-for="label in task.labels ?? []"
 					:key="label.id"
-					class="inline-flex h-6 items-center gap-1.5 rounded-sm border border-line bg-surface px-2 text-sm"
+					class="inline-flex h-6 items-center gap-1.5 rounded-inner border border-line bg-surface px-2 text-sm"
 				>
 					<UiColorDot :color="label.hex_color" />
 					{{ label.title }}

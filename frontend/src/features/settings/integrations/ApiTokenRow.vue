@@ -54,8 +54,8 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 	<li class="flex gap-3 py-3">
 		<span
 			:class="cn(
-				'mt-0.5 grid size-5 shrink-0 place-items-center rounded-sm',
-				expired ? 'bg-canvas-subtle text-ink-faint' : 'bg-accent-subtle text-accent',
+				'mt-0.5 grid size-5 shrink-0 place-items-center rounded-inner',
+				expired ? 'bg-surface-sunken text-ink-faint' : 'bg-accent-subtle text-accent',
 			)"
 			aria-hidden="true"
 		>
@@ -114,7 +114,7 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 					v-if="groups.length"
 					type="button"
 					class="
-						-my-1 inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-sm px-1.5 text-xs
+						-my-1 inline-flex h-7 cursor-pointer items-center gap-0.5 rounded-inner px-1.5 text-xs
 						text-ink-muted
 						hover:text-ink
 						focus-visible:outline-2 focus-visible:outline-accent
@@ -136,7 +136,7 @@ const expired = computed(() => hasExpired(props.token.expires_at, now.value))
 			<dl
 				v-if="showDetails"
 				:id="detailsId"
-				class="grid gap-1 rounded-md border border-line bg-canvas-subtle px-3 py-2 font-mono text-xs"
+				class="grid gap-1 rounded-ctl border border-line bg-surface-sunken px-3 py-2 font-mono text-xs"
 			>
 				<div
 					v-for="{group, list} in groups"

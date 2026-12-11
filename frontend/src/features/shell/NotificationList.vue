@@ -95,8 +95,8 @@ function open(notification: DatabaseNotification, to: ReturnType<typeof describe
 				<button
 					type="button"
 					:class="cn(
-						'flex w-full cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-start',
-						'transition-colors duration-150 hover:bg-canvas-subtle',
+						'flex w-full cursor-pointer items-start gap-3 rounded-ctl px-3 py-2.5 text-start',
+						'transition-colors duration-150 hover:bg-surface-sunken',
 						!description.to && 'cursor-default',
 					)"
 					@click="open(notification, description.to)"

@@ -65,7 +65,7 @@ function submit() {
 
 <template>
 	<form
-		class="grid gap-4 rounded-lg border border-line bg-canvas-subtle p-4"
+		class="grid gap-4 rounded-card border border-line bg-surface-sunken p-4"
 		novalidate
 		@submit.prevent="submit"
 	>

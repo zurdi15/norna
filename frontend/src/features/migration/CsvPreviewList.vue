@@ -26,7 +26,7 @@ const more = computed(() => Math.max(0, total.value - tasks.value.length))
 		<ul
 			v-if="tasks.length"
 			role="list"
-			class="divide-y divide-line rounded-lg border border-line bg-surface"
+			class="divide-y divide-line rounded-card border border-line bg-surface"
 		>
 			<li
 				v-for="(task, index) in tasks"
@@ -35,7 +35,7 @@ const more = computed(() => Math.max(0, total.value - tasks.value.length))
 			>
 				<span
 					:class="cn(
-						'mt-0.5 grid size-4 shrink-0 place-items-center rounded-sm border',
+						'mt-0.5 grid size-4 shrink-0 place-items-center rounded-inner border',
 						task.done ? 'border-accent bg-accent text-on-accent' : 'border-line-strong',
 					)"
 					:aria-label="task.done ? t('migration.csv.preview.done') : undefined"

@@ -44,17 +44,17 @@ const migrators = computed(() => availableMigrators(configStore.available_migrat
 					<RouterLink
 						:to="migratorRoute(migrator)"
 						class="
-							group flex h-full items-center gap-3 rounded-lg border border-line bg-surface p-3
+							group flex h-full items-center gap-3 rounded-card border border-line bg-surface p-3
 							transition-colors
-							hover:border-line-strong hover:bg-canvas-subtle
+							hover:border-line-strong hover:bg-surface-sunken
 							focus-visible:outline-2 focus-visible:outline-accent
-							active:bg-canvas-subtle
+							active:bg-surface-sunken
 						"
 					>
 						<img
 							:src="migrator.icon"
 							alt=""
-							class="size-9 shrink-0 rounded-md object-contain"
+							class="size-9 shrink-0 rounded-ctl object-contain"
 						>
 						<span class="grid min-w-0 flex-1 gap-0.5">
 							<span class="text-base font-medium text-ink pointer-coarse:text-md">{{ migrator.name }}</span>

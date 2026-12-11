@@ -31,7 +31,7 @@ const dataExport = computed(() => current.data.value ?? null)
 	<div class="mx-auto grid w-full max-w-md gap-5 px-4 py-8 md:py-14">
 		<div
 			v-if="current.isPending.value"
-			class="grid gap-4 rounded-lg border border-line bg-surface p-5"
+			class="grid gap-4 rounded-card border border-line bg-surface p-5"
 			aria-hidden="true"
 		>
 			<div class="flex items-center gap-3">
@@ -60,7 +60,7 @@ const dataExport = computed(() => current.data.value ?? null)
 			</template>
 		</UiEmptyState>
 		<template v-else>
-			<section class="grid gap-5 rounded-lg border border-line bg-surface p-5">
+			<section class="grid gap-5 rounded-card border border-line bg-surface p-5">
 				<DataExportSummary :data-export="dataExport" />
 				<p class="text-sm text-pretty text-ink-muted">
 					{{ t('settingsData.download.description') }}
@@ -69,7 +69,7 @@ const dataExport = computed(() => current.data.value ?? null)
 			</section>
 			<RouterLink
 				:to="{name: 'user.settings.data-export'}"
-				class="justify-self-center rounded-sm px-2 py-1 text-sm text-ink-muted hover:text-ink pointer-coarse:py-2.5"
+				class="justify-self-center rounded-inner px-2 py-1 text-sm text-ink-muted hover:text-ink pointer-coarse:py-2.5"
 			>
 				{{ t('settingsData.download.requestNew') }}
 			</RouterLink>

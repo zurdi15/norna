@@ -116,7 +116,7 @@ export function useSwipeDismiss(options: {
 		}
 		return {
 			transform: `translateY(${offset.value}px)`,
-			transition: settling.value ? 'transform var(--duration-base) var(--ease-out)' : 'none',
+			transition: settling.value ? 'transform var(--au-dur-base) var(--ease-out)' : 'none',
 		}
 	})
 

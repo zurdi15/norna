@@ -154,7 +154,7 @@ async function deleteLabel() {
 						flex min-h-11 w-full items-center gap-3 px-4 text-start
 						focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent
 						enabled:cursor-pointer
-						enabled:hover:bg-canvas-subtle
+						enabled:hover:bg-surface-sunken
 						@xl:px-6
 						pointer-coarse:min-h-13
 					"

@@ -116,8 +116,8 @@ function clear() {
 				<template v-if="active">
 					<span
 						class="
-							-me-1 inline-grid h-4 min-w-4 place-items-center rounded-sm bg-accent-subtle px-1 font-mono
-							text-2xs text-accent tabular-nums
+							-me-1 inline-grid h-4 min-w-4 place-items-center rounded-inner bg-accent-subtle px-1
+							font-mono text-2xs text-accent tabular-nums
 						"
 						aria-hidden="true"
 					>{{ conditions }}</span>

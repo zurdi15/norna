@@ -67,7 +67,7 @@ function pick(option: typeof options.value[number]) {
 					:aria-disabled="!option.allowed || undefined"
 					:class="cn(
 						'flex h-12 w-full cursor-pointer items-center gap-3 px-5 text-start text-md text-ink',
-						'active:bg-canvas-subtle md:h-9 md:rounded-md md:px-3 md:text-base md:hover:bg-canvas-subtle',
+						'active:bg-surface-sunken md:h-9 md:rounded-ctl md:px-3 md:text-base md:hover:bg-surface-sunken',
 						'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
 					)"
 					@click="pick(option)"

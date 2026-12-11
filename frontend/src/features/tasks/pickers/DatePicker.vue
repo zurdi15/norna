@@ -215,8 +215,8 @@ const section = 'px-3 pointer-coarse:px-4'
 					v-if="parsedDate"
 					type="button"
 					class="
-						flex h-8 w-full cursor-pointer items-center gap-2 rounded-sm bg-canvas-subtle px-2 text-start
-						text-ink
+						flex h-8 w-full cursor-pointer items-center gap-2 rounded-inner bg-surface-sunken px-2
+						text-start text-ink
 						pointer-coarse:h-11
 					"
 					:aria-label="t('pickers.date.apply', {date: formatScheduleDate(parsedDate, now, format)})"

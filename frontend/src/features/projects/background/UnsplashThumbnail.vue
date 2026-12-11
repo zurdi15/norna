@@ -43,7 +43,7 @@ const blurHashUrl = useBlurHashUrl(() => props.image.blur_hash ?? '')
 			:aria-pressed="current"
 			:aria-busy="pending || undefined"
 			class="
-				relative aspect-16/10 cursor-pointer overflow-hidden rounded-md bg-canvas-subtle bg-cover bg-center
+				relative aspect-16/10 cursor-pointer overflow-hidden rounded-ctl bg-surface-sunken bg-cover bg-center
 				ring-offset-2 ring-offset-surface-raised outline-none
 				focus-visible:ring-2 focus-visible:ring-accent
 				aria-pressed:ring-2 aria-pressed:ring-accent

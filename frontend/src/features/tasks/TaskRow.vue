@@ -173,7 +173,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 				:style="swipe.style.value"
 				:class="cn(
 					'group/row relative isolate flex gap-3 bg-canvas px-4 py-2.5 transition-colors duration-150',
-					'hover:bg-canvas-subtle data-active:bg-canvas-subtle data-selected:bg-accent-subtle',
+					'hover:bg-surface-sunken data-active:bg-surface-sunken data-selected:bg-accent-subtle',
 					'@xl:min-h-9.5 @xl:items-center @xl:px-6 @xl:py-1.5',
 				)"
 			>
@@ -323,7 +323,7 @@ const countClass = 'inline-flex items-center gap-1 font-mono text-2xs text-ink-f
 							:label="t('tasks.row.actions')"
 							size="sm"
 							class="
-								absolute inset-e-2 top-1/2 z-10 -translate-y-1/2 bg-canvas-subtle opacity-0
+								absolute inset-e-2 top-1/2 z-10 -translate-y-1/2 bg-surface-sunken opacity-0
 								group-hover/row:opacity-100
 								focus-visible:opacity-100
 								data-[state=open]:opacity-100

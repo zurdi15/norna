@@ -58,8 +58,8 @@ watch(() => props.active, async index => {
 			>
 				<span
 					:class="cn(
-						'flex h-8 max-w-48 items-center gap-2 rounded-sm border px-3 text-sm whitespace-nowrap transition-colors',
-						index === active ? 'border-accent-line bg-accent-subtle text-accent' : 'border-line bg-surface text-ink',
+						'flex h-8 max-w-48 items-center gap-2 rounded-inner border px-3 text-sm whitespace-nowrap transition-colors',
+						index === active ? 'border-accent/40 bg-accent-subtle text-accent' : 'border-line bg-surface text-ink',
 					)"
 				>
 					<span class="truncate">{{ bucket.title }}</span>

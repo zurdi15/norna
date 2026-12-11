@@ -66,8 +66,8 @@ function activate() {
 			type="button"
 			:class="cn(
 				`
-					relative grid aspect-4/3 w-full cursor-pointer overflow-hidden rounded-md border border-line
-					bg-canvas-subtle text-start
+					relative grid aspect-4/3 w-full cursor-pointer overflow-hidden rounded-ctl border border-line
+					bg-surface-sunken text-start
 				`,
 				'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 			)"
@@ -94,8 +94,8 @@ function activate() {
 			<span
 				v-if="isCover"
 				class="
-					absolute inset-s-1.5 top-1.5 rounded-sm bg-canvas/85 px-1.5 py-0.5 font-mono text-3xs tracking-wide
-					text-ink uppercase backdrop-blur-sm
+					absolute inset-s-1.5 top-1.5 rounded-inner bg-canvas/85 px-1.5 py-0.5 font-mono text-3xs
+					tracking-wide text-ink uppercase backdrop-blur-sm
 				"
 			>{{ t('taskDetail.attachments.cover') }}</span>
 		</button>

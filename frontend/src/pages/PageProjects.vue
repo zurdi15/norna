@@ -125,7 +125,7 @@ const favorites = computed(() => projects.favoriteProjects)
 							:to="{name: 'project.index', params: {projectId: project.id}}"
 							class="
 								flex min-h-11 items-center gap-2.5 px-4 text-base
-								hover:bg-canvas-subtle
+								hover:bg-surface-sunken
 								@xl:px-6
 								pointer-coarse:min-h-13 pointer-coarse:text-md
 							"
@@ -172,7 +172,7 @@ const favorites = computed(() => projects.favoriteProjects)
 							:to="{name: 'project.index', params: {projectId: filter.id}}"
 							class="
 								flex min-h-11 items-center gap-2.5 px-4 text-base
-								hover:bg-canvas-subtle
+								hover:bg-surface-sunken
 								@xl:px-6
 								pointer-coarse:min-h-13 pointer-coarse:text-md
 							"

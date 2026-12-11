@@ -98,7 +98,7 @@ function decline() {
 			<p class="text-pretty text-ink-muted">
 				{{ t('oauth.question', {user: authStore.info ? getDisplayName(authStore.info) : ''}) }}
 			</p>
-			<dl class="grid gap-3 rounded-lg border border-line bg-surface p-4">
+			<dl class="grid gap-3 rounded-card border border-line bg-surface p-4">
 				<div class="grid gap-0.5">
 					<dt class="caption">
 						{{ t('oauth.app') }}

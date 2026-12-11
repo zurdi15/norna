@@ -216,7 +216,7 @@ const SKELETON_TITLES = ['w-3/5', 'w-4/5', 'w-2/5', 'w-3/4', 'w-1/2', 'w-2/3', '
 				</div>
 				<div class="relative h-full flex-1 border-b border-line/50">
 					<UiSkeleton
-						class="absolute top-1/2 h-5.5 -translate-y-1/2 rounded-sm"
+						class="absolute top-1/2 h-5.5 -translate-y-1/2 rounded-inner"
 						:style="{left: `${left}%`, width: `${width}%`}"
 					/>
 				</div>

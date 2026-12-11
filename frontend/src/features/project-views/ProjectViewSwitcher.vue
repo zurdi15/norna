@@ -30,7 +30,7 @@ const {t} = useI18n()
 			:class="cn(
 				'flex shrink-0 items-center gap-1.5 text-sm whitespace-nowrap text-ink-muted transition-colors hover:text-ink',
 				// Pills on phones, underlined tabs from md up.
-				'h-8 rounded-md px-2.5 aria-[current=page]:bg-canvas-subtle aria-[current=page]:text-ink',
+				'h-8 rounded-ctl px-2.5 aria-[current=page]:bg-surface-sunken aria-[current=page]:text-ink',
 				'md:-mb-px md:h-10 md:rounded-none md:border-b-[1.5px] md:border-transparent md:px-0',
 				'md:aria-[current=page]:border-ink md:aria-[current=page]:bg-transparent',
 				'pointer-coarse:h-10',

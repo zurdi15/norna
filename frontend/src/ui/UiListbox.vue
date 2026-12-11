@@ -116,9 +116,9 @@ function onListKeydown(event: KeyboardEvent) {
 
 // Touch has no keyboard cursor to show: a tap only flashes the row it lands on.
 const optionClass = [
-	'flex h-8 cursor-pointer items-center gap-2.5 rounded-sm px-2 text-base select-none',
-	'pointer-fine:data-highlighted:bg-canvas-subtle',
-	'pointer-coarse:h-11 pointer-coarse:text-md pointer-coarse:active:bg-canvas-subtle',
+	'flex h-8 cursor-pointer items-center gap-2.5 rounded-inner px-2 text-base select-none',
+	'pointer-fine:data-highlighted:bg-surface-sunken',
+	'pointer-coarse:h-11 pointer-coarse:text-md pointer-coarse:active:bg-surface-sunken',
 ]
 </script>
 

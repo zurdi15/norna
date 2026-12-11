@@ -18,14 +18,14 @@ const COLUMNS = [3, 2, 1]
 		<div
 			v-for="(cards, column) in COLUMNS"
 			:key="column"
-			class="grid w-[86vw] shrink-0 gap-2 rounded-lg bg-canvas-subtle p-2 md:w-72"
+			class="grid w-[86vw] shrink-0 gap-2 rounded-card bg-surface-sunken p-2 md:w-72"
 			aria-hidden="true"
 		>
 			<UiSkeleton class="mx-1 my-2 h-3.5 w-24 bg-line" />
 			<div
 				v-for="card in cards"
 				:key="card"
-				class="grid gap-2.5 rounded-lg border border-line bg-surface p-3"
+				class="grid gap-2.5 rounded-card border border-line bg-surface p-3"
 			>
 				<UiSkeleton class="h-2.5 w-10" />
 				<UiSkeleton :class="card % 2 ? 'h-3.5 w-4/5' : 'h-3.5 w-3/5'" />

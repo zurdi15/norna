@@ -38,7 +38,7 @@ function select(value: unknown) {
 		:model-value="model"
 		type="single"
 		:aria-label="label"
-		:class="cn('inline-flex gap-0.5 rounded-md border border-line bg-canvas-subtle p-0.5', props.class)"
+		:class="cn('inline-flex gap-0.5 rounded-ctl border border-line bg-surface-sunken p-0.5', props.class)"
 		@update:modelValue="select"
 	>
 		<ToggleGroupItem
@@ -47,7 +47,10 @@ function select(value: unknown) {
 			:value="item.value"
 			:aria-label="item.iconOnly ? item.label : undefined"
 			:class="cn(
-				'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-sm px-2.5 whitespace-nowrap text-ink-muted',
+				`
+					inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-inner px-2.5
+					whitespace-nowrap text-ink-muted
+				`,
 				'transition-colors duration-150 hover:text-ink',
 				'data-[state=on]:bg-surface-raised data-[state=on]:text-ink data-[state=on]:shadow-raised',
 				'data-[state=on]:ring-1 data-[state=on]:ring-line',

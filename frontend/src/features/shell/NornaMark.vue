@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
 	<!-- Three threads, one per Norn, woven at a single knot. Brand colors, the same in both themes. -->
 	<span
-		:class="cn('inline-block size-6 shrink-0 overflow-hidden rounded-md', props.class)"
+		:class="cn('inline-block size-6 shrink-0 overflow-hidden rounded-ctl', props.class)"
 		aria-hidden="true"
 	>
 		<svg

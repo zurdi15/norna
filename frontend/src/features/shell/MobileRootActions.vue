@@ -20,7 +20,7 @@ const {unreadCount} = useNotifications()
 		<NotificationsPopover>
 			<button
 				type="button"
-				class="relative grid size-10 cursor-pointer place-items-center rounded-md text-ink-muted"
+				class="relative grid size-10 cursor-pointer place-items-center rounded-ctl text-ink-muted"
 				:aria-label="unreadCount > 0 ? t('notifications.titleWithUnread', {count: unreadCount}) : t('notifications.title')"
 			>
 				<UiIcon

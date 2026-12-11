@@ -57,9 +57,9 @@ test.describe('Shell navigation', () => {
 		await page.getByRole('button', {name: currentUser.username}).click()
 		await page.getByRole('menuitem', {name: 'Dark'}).click()
 
-		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+		await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
 		await page.reload()
-		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+		await expect(page.locator('html')).toHaveAttribute('data-scheme', 'dark')
 	})
 })
 

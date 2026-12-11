@@ -112,7 +112,7 @@ function onBlur() {
 <template>
 	<form
 		v-if="open"
-		class="relative rounded-lg border border-accent bg-surface px-3 py-2 ring-3 ring-accent/20"
+		class="relative rounded-card border border-accent bg-surface px-3 py-2 ring-3 ring-accent/20"
 		@submit.prevent="submit"
 	>
 		<!-- The textarea's text is transparent over a copy that carries the magic's highlights. -->
@@ -155,7 +155,7 @@ function onBlur() {
 			type="button"
 			:aria-disabled="full || undefined"
 			:class="cn(
-				'flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-ink-faint',
+				'flex h-8 w-full cursor-pointer items-center gap-2 rounded-ctl px-2 text-sm text-ink-faint',
 				'transition-colors duration-150 hover:bg-surface hover:text-ink pointer-coarse:h-11 pointer-coarse:text-md',
 				'aria-disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:hover:bg-transparent',
 				'aria-disabled:hover:text-ink-faint',

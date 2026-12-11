@@ -37,7 +37,7 @@ defineExpose<SuggestionListHandle>({
 		@select="command"
 	>
 		<template #item="{item}">
-			<span class="grid size-7 shrink-0 place-items-center rounded-md border border-line bg-surface text-ink-muted">
+			<span class="grid size-7 shrink-0 place-items-center rounded-ctl border border-line bg-surface text-ink-muted">
 				<UiIcon :icon="item.icon" />
 			</span>
 			<span class="grid min-w-0 flex-1">

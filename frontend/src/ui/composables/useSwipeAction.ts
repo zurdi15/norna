@@ -113,7 +113,7 @@ export function useSwipeAction(options: {
 
 	const style = computed(() => ({
 		transform: offset.value === 0 ? undefined : `translateX(${offset.value}px)`,
-		transition: settling.value ? 'transform var(--duration-base) var(--ease-out)' : undefined,
+		transition: settling.value ? 'transform var(--au-dur-base) var(--ease-out)' : undefined,
 	}))
 
 	return {offset, swiping, armed, direction, style}

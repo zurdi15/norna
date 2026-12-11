@@ -198,7 +198,9 @@ async function removeAttachment(attachment: TaskAttachment) {
 					v-for="(name, index) in uploading"
 					:key="`${name}-${index}`"
 				>
-					<div class="grid aspect-4/3 place-items-center rounded-md border border-dashed border-line-strong bg-canvas-subtle">
+					<div
+						class="grid aspect-4/3 place-items-center rounded-ctl border border-dashed border-line-strong bg-surface-sunken"
+					>
 						<UiSpinner />
 					</div>
 					<p class="mt-1 truncate text-xs text-ink-faint">
@@ -208,14 +210,14 @@ async function removeAttachment(attachment: TaskAttachment) {
 			</div>
 			<p
 				v-else-if="editable"
-				class="rounded-md border border-dashed border-line px-4 py-5 text-center text-sm text-ink-faint"
+				class="rounded-ctl border border-dashed border-line px-4 py-5 text-center text-sm text-ink-faint"
 			>
 				{{ hasFinePointer ? t('taskDetail.attachments.emptyDrop') : t('taskDetail.attachments.empty') }}
 			</p>
 			<div
 				v-if="dragging"
 				class="
-					pointer-events-none absolute -inset-2 grid place-items-center rounded-lg border-2 border-dashed
+					pointer-events-none absolute -inset-2 grid place-items-center rounded-card border-2 border-dashed
 					border-accent bg-accent-subtle/90 text-sm font-medium text-accent
 				"
 			>

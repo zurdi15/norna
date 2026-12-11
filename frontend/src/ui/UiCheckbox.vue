@@ -30,7 +30,7 @@ const indicator = computed(() => model.value === 'indeterminate' ? Minus : Check
 			v-model="model"
 			:disabled="disabled"
 			class="
-				grid size-4.5 shrink-0 place-items-center rounded-sm border-[1.5px] border-line-strong bg-surface
+				grid size-4.5 shrink-0 place-items-center rounded-inner border-[1.5px] border-line-strong bg-surface
 				text-on-accent transition-colors duration-150
 				hover:border-accent
 				data-[state=checked]:border-accent data-[state=checked]:bg-accent

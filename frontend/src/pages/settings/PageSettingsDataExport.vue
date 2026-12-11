@@ -108,7 +108,7 @@ async function download() {
 				class="flex items-center gap-3 py-3"
 				role="status"
 			>
-				<span class="grid size-9 shrink-0 place-items-center rounded-md bg-canvas-subtle text-accent">
+				<span class="grid size-9 shrink-0 place-items-center rounded-ctl bg-surface-sunken text-accent">
 					<UiSpinner />
 				</span>
 				<div class="grid min-w-0 gap-0.5">
@@ -139,7 +139,7 @@ async function download() {
 				class="flex items-center gap-3 py-3 text-sm text-ink-muted"
 			>
 				<span
-					class="grid size-9 shrink-0 place-items-center rounded-md border border-dashed border-line-strong text-ink-faint"
+					class="grid size-9 shrink-0 place-items-center rounded-ctl border border-dashed border-line-strong text-ink-faint"
 				>
 					<UiIcon :icon="PackageOpen" />
 				</span>

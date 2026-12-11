@@ -12,6 +12,6 @@ const {t} = useI18n()
 		role="status"
 		:aria-label="t('shell.loading')"
 	>
-		<NornaMark class="size-12 animate-pulse rounded-lg" />
+		<NornaMark class="size-12 animate-pulse rounded-card" />
 	</div>
 </template>

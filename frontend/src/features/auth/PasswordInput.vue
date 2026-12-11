@@ -32,7 +32,7 @@ defineExpose({
 			<button
 				type="button"
 				class="
-					-me-1 grid size-7 shrink-0 cursor-pointer place-items-center rounded-sm text-ink-faint
+					-me-1 grid size-7 shrink-0 cursor-pointer place-items-center rounded-inner text-ink-faint
 					hover:text-ink
 					pointer-coarse:size-9
 				"

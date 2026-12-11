@@ -132,8 +132,8 @@ async function turnOff() {
 			<SettingsSection :title="t('settingsAccount.totp.status')">
 				<div class="flex items-center gap-3 py-3">
 					<span
-						class="grid size-8 shrink-0 place-items-center rounded-md"
-						:class="state === 'on' ? 'bg-success-subtle text-success' : 'bg-canvas-subtle text-ink-muted'"
+						class="grid size-8 shrink-0 place-items-center rounded-ctl"
+						:class="state === 'on' ? 'bg-success-subtle text-success' : 'bg-surface-sunken text-ink-muted'"
 					>
 						<UiIcon :icon="state === 'on' ? ShieldCheck : ShieldOff" />
 					</span>

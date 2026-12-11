@@ -208,7 +208,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 		:data-bucket-id="bucket.id"
 		:aria-label="bucket.title"
 		:class="cn(
-			'flex max-h-full shrink-0 flex-col rounded-lg bg-canvas-subtle transition-opacity duration-150',
+			'flex max-h-full shrink-0 flex-col rounded-card bg-surface-sunken transition-opacity duration-150',
 			collapsed ? 'w-11' : 'w-[86vw] max-md:snap-start md:w-72',
 			blocked && 'opacity-45',
 			'[&.kanban-column-placeholder]:opacity-40 [&.kanban-lift]:-rotate-1 [&.kanban-lift]:shadow-overlay',
@@ -222,7 +222,8 @@ function onTitleKeydown(event: KeyboardEvent) {
 			aria-expanded="false"
 			data-column-handle
 			class="
-				flex cursor-pointer flex-col items-center gap-2.5 rounded-lg px-1 py-3 text-ink-muted transition-colors
+				flex cursor-pointer flex-col items-center gap-2.5 rounded-card px-1 py-3 text-ink-muted
+				transition-colors
 				hover:bg-surface hover:text-ink
 			"
 			@click="board.setCollapsed(bucket.id, false)"
@@ -255,7 +256,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 					enterkeyhint="done"
 					:aria-label="t('kanban.columnTitle')"
 					class="
-						-ms-1.5 h-7 min-w-0 flex-1 rounded-sm border border-accent bg-surface px-1.5 text-sm
+						-ms-1.5 h-7 min-w-0 flex-1 rounded-inner border border-accent bg-surface px-1.5 text-sm
 						font-semibold ring-3 ring-accent/20
 						focus:outline-none
 						pointer-coarse:h-9 pointer-coarse:text-lg
@@ -280,7 +281,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 					/>
 					<span
 						:class="cn(
-							'shrink-0 rounded-sm font-mono text-2xs tabular-nums',
+							'shrink-0 rounded-inner font-mono text-2xs tabular-nums',
 							full ? 'bg-warning-subtle px-1 text-warning' : 'text-ink-faint',
 						)"
 						:title="countTitle"
@@ -331,13 +332,13 @@ function onTitleKeydown(event: KeyboardEvent) {
 						:key="task.id"
 						:data-task-id="task.id"
 						class="
-							list-none rounded-lg transition-transform duration-150
+							list-none rounded-card transition-transform duration-150
 							pointer-coarse:[&.kanban-chosen]:scale-[1.02]
 							[&.kanban-lift]:rotate-[-1.2deg] [&.kanban-lift]:opacity-100!
 							[&.kanban-lift]:transition-none
 							[&.kanban-lift_*]:pointer-events-none!
 							[&.kanban-placeholder]:bg-accent-subtle [&.kanban-placeholder]:outline-1
-							[&.kanban-placeholder]:-outline-offset-1 [&.kanban-placeholder]:outline-accent-line
+							[&.kanban-placeholder]:-outline-offset-1 [&.kanban-placeholder]:outline-accent/40
 							[&.kanban-placeholder]:outline-dashed
 							[&.kanban-placeholder>*]:invisible
 						"
@@ -360,7 +361,7 @@ function onTitleKeydown(event: KeyboardEvent) {
 					type="button"
 					:aria-busy="isLoadingMore || undefined"
 					class="
-						mb-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-md text-xs
+						mb-1 flex h-8 w-full cursor-pointer items-center justify-center gap-2 rounded-ctl text-xs
 						text-ink-muted transition-colors
 						hover:bg-surface hover:text-ink
 						pointer-coarse:h-11 pointer-coarse:text-sm

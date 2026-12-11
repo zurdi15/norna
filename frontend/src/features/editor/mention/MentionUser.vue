@@ -15,7 +15,7 @@ const label = computed(() => String(props.node.attrs.label ?? props.node.attrs.i
 	<NodeViewWrapper
 		as="span"
 		:class="cn(
-			'mx-px inline-flex max-w-full items-center gap-1 rounded-sm bg-accent-subtle py-px ps-0.5 pe-1.5 align-bottom',
+			'mx-px inline-flex max-w-full items-center gap-1 rounded-inner bg-accent-subtle py-px ps-0.5 pe-1.5 align-bottom',
 			'leading-tight font-medium text-accent',
 			selected && 'outline-2 outline-accent',
 		)"

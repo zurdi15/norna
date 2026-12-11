@@ -30,7 +30,7 @@ const {hasFinePointer} = useBreakpoints()
 				:side="side"
 				:side-offset="6"
 				class="
-					z-(--z-tooltip) flex items-center gap-2 rounded-md bg-ink px-2 py-1 text-xs text-canvas
+					z-(--z-tooltip) flex items-center gap-2 rounded-ctl bg-ink px-2 py-1 text-xs text-canvas
 					shadow-overlay
 					data-[state=closed]:animate-fade-out
 					data-[state=delayed-open]:animate-fade-in

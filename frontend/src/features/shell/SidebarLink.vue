@@ -52,7 +52,7 @@ const props = withDefaults(defineProps<{
 				:aria-current="(active ?? (exact ? isExactActive : isActive)) ? 'page' : undefined"
 				:aria-label="collapsed ? label : undefined"
 				:class="cn(
-					'group flex h-8 items-center gap-2.5 rounded-md px-2 text-base text-ink-muted transition-colors duration-150',
+					'group flex h-8 items-center gap-2.5 rounded-ctl px-2 text-base text-ink-muted transition-colors duration-150',
 					'hover:bg-surface hover:text-ink pointer-coarse:h-10',
 					'aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-raised',
 					'aria-[current=page]:ring-1 aria-[current=page]:ring-line',

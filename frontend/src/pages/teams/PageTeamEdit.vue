@@ -259,7 +259,7 @@ async function deleteTeam() {
 						</span>
 						<span
 							v-if="member.admin"
-							class="rounded-sm bg-accent-subtle px-1.5 py-0.5 font-mono text-3xs tracking-wide text-accent uppercase"
+							class="rounded-inner bg-accent-subtle px-1.5 py-0.5 font-mono text-3xs tracking-wide text-accent uppercase"
 						>{{ t('teams.admin') }}</span>
 						<UiMenu
 							v-if="canManage && member.id !== me?.id"

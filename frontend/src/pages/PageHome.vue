@@ -151,9 +151,9 @@ const nothingAtAll = computed(() => groups.value.every(group => group.tasks.leng
 						<RouterLink
 							:to="{name: 'project.index', params: {projectId: project.id}}"
 							class="
-								flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm
+								flex h-9 items-center gap-2 rounded-ctl border border-line bg-surface px-3 text-sm
 								transition-colors
-								hover:bg-canvas-subtle
+								hover:bg-surface-sunken
 								focus-visible:outline-2 focus-visible:outline-accent
 								pointer-coarse:h-11 pointer-coarse:text-md
 							"

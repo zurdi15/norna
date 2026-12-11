@@ -10,7 +10,7 @@ const props = defineProps<{
 
 <template>
 	<div
-		:class="cn('h-4 animate-pulse rounded-md bg-canvas-subtle', props.class)"
+		:class="cn('h-4 animate-pulse rounded-ctl bg-surface-sunken', props.class)"
 		aria-hidden="true"
 	/>
 </template>

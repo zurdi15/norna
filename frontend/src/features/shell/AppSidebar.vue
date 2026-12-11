@@ -51,7 +51,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 	<nav
 		:aria-label="t('shell.navigation')"
 		:class="cn(
-			'flex h-full flex-col bg-canvas-subtle',
+			'flex h-full flex-col bg-surface-sunken',
 			!inDrawer && 'border-e border-line',
 			inDrawer ? 'w-full' : collapsed ? 'w-14' : 'w-64',
 		)"
@@ -69,7 +69,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 			<template v-else>
 				<RouterLink
 					:to="{name: 'home'}"
-					class="flex min-w-0 items-center gap-2.5 rounded-md"
+					class="flex min-w-0 items-center gap-2.5 rounded-ctl"
 				>
 					<NornaMark class="size-6" />
 					<span class="text-md font-semibold tracking-tight">Norna</span>
@@ -100,7 +100,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 					type="button"
 					:aria-label="collapsed ? t('shell.search') : undefined"
 					:class="cn(
-						'mb-2 flex h-8 cursor-pointer items-center gap-2 rounded-md border border-line bg-surface px-2 text-base',
+						'mb-2 flex h-8 cursor-pointer items-center gap-2 rounded-ctl border border-line bg-surface px-2 text-base',
 						'text-ink-faint transition-colors duration-150 hover:border-line-strong hover:text-ink-muted',
 						collapsed ? 'w-9 justify-center px-0' : 'w-full',
 					)"
@@ -134,7 +134,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 					type="button"
 					:aria-label="collapsed ? t('notifications.title') : undefined"
 					:class="cn(
-						'flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 text-base text-ink-muted',
+						'flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-ctl px-2 text-base text-ink-muted',
 						'transition-colors duration-150 hover:bg-surface hover:text-ink pointer-coarse:h-10',
 						collapsed && 'relative justify-center px-0',
 					)"
@@ -205,7 +205,7 @@ const sectionTitle = 'flex items-center gap-2 px-2 pt-4 pb-1.5 caption'
 				<span class="thread" />
 				<RouterLink
 					:to="backdropLink({name: 'project.create'})"
-					class="grid size-5 place-items-center rounded-sm text-ink-faint hover:bg-surface hover:text-ink"
+					class="grid size-5 place-items-center rounded-inner text-ink-faint hover:bg-surface hover:text-ink"
 					:aria-label="t('shell.nav.newProject')"
 				>
 					<UiIcon

@@ -14,10 +14,10 @@ const props = withDefaults(defineProps<{
 	class: undefined,
 })
 
-const alertVariants = cva('flex items-start gap-2.5 rounded-md border px-3 py-2.5 text-sm text-pretty', {
+const alertVariants = cva('flex items-start gap-2.5 rounded-ctl border px-3 py-2.5 text-sm text-pretty', {
 	variants: {
 		tone: {
-			info: 'border-accent-line bg-accent-subtle text-ink',
+			info: 'border-accent/40 bg-accent-subtle text-ink',
 			success: 'border-success/35 bg-success-subtle text-ink',
 			warning: 'border-warning/40 bg-warning-subtle text-ink',
 			danger: 'border-danger/35 bg-danger-subtle text-ink',

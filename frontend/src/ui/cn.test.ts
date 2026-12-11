@@ -13,7 +13,7 @@ describe('cn', () => {
 	})
 
 	it('lets our radius and shadow names replace defaults', () => {
-		expect(cn('rounded-md', 'rounded-sheet')).toBe('rounded-sheet')
+		expect(cn('rounded-ctl', 'rounded-sheet')).toBe('rounded-sheet')
 		expect(cn('shadow-raised', 'shadow-overlay')).toBe('shadow-overlay')
 	})
 

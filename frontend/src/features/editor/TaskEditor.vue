@@ -380,7 +380,7 @@ defineExpose({
 		:class="cn(
 			'relative min-w-0',
 			variant === 'comment' && editable && `
-				rounded-md border border-line-strong bg-surface transition-[border-color,box-shadow] duration-150
+				rounded-ctl border border-line-strong bg-surface transition-[border-color,box-shadow] duration-150
 				focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/20
 			`,
 		)"

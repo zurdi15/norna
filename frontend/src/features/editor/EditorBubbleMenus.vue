@@ -74,7 +74,7 @@ const linkHref = computed(() => String(props.editor.getAttributes('link').href ?
 const textGroups: EditorAction[][] = [markActions, headingActions, blockActions.slice(0, 4)]
 
 const panelClass = cn(
-	'flex items-center gap-0.5 rounded-lg border border-line bg-surface-raised p-1 text-ink shadow-overlay',
+	'flex items-center gap-0.5 rounded-card border border-line bg-surface-raised p-1 text-ink shadow-overlay',
 	'animate-pop-in',
 )
 
@@ -144,7 +144,7 @@ const toolClass = 'aria-pressed:bg-accent-subtle aria-pressed:text-accent'
 				:href="linkHref"
 				target="_blank"
 				rel="noopener noreferrer nofollow"
-				class="flex h-7 max-w-64 min-w-0 items-center gap-1.5 rounded-md px-2 text-sm text-accent hover:bg-canvas-subtle"
+				class="flex h-7 max-w-64 min-w-0 items-center gap-1.5 rounded-ctl px-2 text-sm text-accent hover:bg-surface-sunken"
 			>
 				<span class="truncate">{{ linkHref }}</span>
 				<ArrowUpRight

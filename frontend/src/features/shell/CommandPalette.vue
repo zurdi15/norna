@@ -224,8 +224,8 @@ const listNav = useListNavigation({
 					role="option"
 					:aria-selected="listNav.activeItem.value?.key === command.key"
 					:class="cn(
-						'flex h-9 cursor-pointer items-center gap-3 rounded-md px-2.5 text-base select-none',
-						'aria-selected:bg-canvas-subtle pointer-coarse:h-12 pointer-coarse:text-md',
+						'flex h-9 cursor-pointer items-center gap-3 rounded-ctl px-2.5 text-base select-none',
+						'aria-selected:bg-surface-sunken pointer-coarse:h-12 pointer-coarse:text-md',
 					)"
 					@click="run(command)"
 					@mousemove="listNav.setActive(commands.indexOf(command))"
