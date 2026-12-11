@@ -636,10 +636,6 @@
   "ui": {
     "close": "Close",
     "notifications": "Notifications",
-    "chip": {
-      "remove": "Remove",
-      "removeNamed": "Remove {label}"
-    },
     "color": {
       "none": "No color",
       "custom": "Custom color",
@@ -659,16 +655,11 @@
       }
     },
     "listbox": {
-      "search": "Search…",
-      "empty": "Nothing found",
-      "create": "Create “{query}”"
+      "empty": "Nothing found"
     },
     "calendar": {
       "previous": "Previous month",
       "next": "Next month"
-    },
-    "kbd": {
-      "then": "then"
     },
     "cancel": "Cancel"
   },

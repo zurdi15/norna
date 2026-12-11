@@ -426,10 +426,6 @@
 	"ui": {
 		"close": "Cerrar",
 		"notifications": "Notificaciones",
-		"chip": {
-			"remove": "Quitar",
-			"removeNamed": "Quitar {label}"
-		},
 		"color": {
 			"none": "Sin color",
 			"custom": "Color personalizado",
@@ -449,16 +445,11 @@
 			}
 		},
 		"listbox": {
-			"search": "Buscar…",
-			"empty": "Sin resultados",
-			"create": "Crear «{query}»"
+			"empty": "Sin resultados"
 		},
 		"calendar": {
 			"previous": "Mes anterior",
 			"next": "Mes siguiente"
-		},
-		"kbd": {
-			"then": "y luego"
 		},
 		"cancel": "Cancelar"
 	},
