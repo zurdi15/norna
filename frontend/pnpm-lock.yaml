@@ -110,8 +110,8 @@ importers:
         specifier: 14.4.0
         version: 14.4.0(vue-router@5.3.1(@vue/compiler-sfc@3.5.42)(esbuild@0.28.2)(pinia@4.0.3(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.42(typescript@6.0.3)))(rolldown@1.2.8)(rollup@4.63.3)(vite@8.3.0(@types/node@24.13.4)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.49.0)(yaml@2.9.0))(vue@3.5.42(typescript@6.0.3)))(vue@3.5.42(typescript@6.0.3))
       audhumla:
-        specifier: ^0.8.0
-        version: 0.8.0(tailwindcss@4.3.3)(vue@3.5.42(typescript@6.0.3))
+        specifier: ^0.8.1
+        version: 0.8.1(tailwindcss@4.3.3)(vue@3.5.42(typescript@6.0.3))
       blurhash:
         specifier: 2.0.5
         version: 2.0.5
@@ -1959,6 +1959,7 @@ packages:
   '@sentry/cli@2.58.6':
     resolution: {integrity: sha512-baBcNPLLfUi9WuL+Tpri9BFaAdvugZIKelC5X0tt0Zdy+K0K+PCVSrnNmwMWU/HyaF/SEv6b6UHnXIdqanBlcg==}
     engines: {node: '>= 10'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/conventions@0.16.0':
@@ -2866,8 +2867,8 @@ packages:
   atomically@2.1.1:
     resolution: {integrity: sha512-P4w9o2dqARji6P7MHprklbfiArZAWvo07yW7qs3pdljb3BWr12FIB7W+p0zJiuiVsUpRO0iZn1kFFcpPegg0tQ==}
 
-  audhumla@0.8.0:
-    resolution: {integrity: sha512-3vYLFySn6VJHKmEqaV5+Wktx2mRWDRB2x9sXNDCqqINupeGdX/N9jtPZ5OQh4d+NxatrAgO5Y0CQIZknhZC26g==}
+  audhumla@0.8.1:
+    resolution: {integrity: sha512-tZVaJnhgAgiaIoHlAWbvoUtBYnmadAe4BMJAYNeqSYCuXr8krSlGYHFZYVzXH1sDyCHH77bb4fY05eCSLkz8rA==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -8677,7 +8678,7 @@ snapshots:
       stubborn-fs: 2.0.0
       when-exit: 2.1.5
 
-  audhumla@0.8.0(tailwindcss@4.3.3)(vue@3.5.42(typescript@6.0.3)):
+  audhumla@0.8.1(tailwindcss@4.3.3)(vue@3.5.42(typescript@6.0.3)):
     dependencies:
       '@fontsource-variable/ibm-plex-sans': 5.3.1
       '@fontsource-variable/inter': 5.3.1
