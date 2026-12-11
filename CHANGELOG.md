@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.4.2 - 2026-12-11
+
+### Cambiado
+- Norna usa los componentes y los colores de Audhumla, la misma librería que Muninn y Reorganizer: todo se ve igual que antes, y los menús, diálogos y selectores se comportan igual que en el resto de apps.
+- Los rótulos pequeños de la barra lateral tienen un poco más de contraste en modo claro.
+
 ## 0.4.1 - 2026-12-11
 
 ### Arreglado
